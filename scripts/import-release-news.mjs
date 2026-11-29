@@ -6,6 +6,7 @@ import { developmentDetails } from './development-details.mjs';
 
 const MAX_BYTES = 1024 * 1024;
 const GENERATED = /^auto-(?:(client|launcher)-\d+(?:-\d+){2,3}|development-\d{4}-\d{2}-\d{2})\.md$/;
+const EDITORIAL_WEEKLY = '<!-- Hand-written development update -->';
 const FIRST_WEEK = '2026-11-23';
 const SITE_DATE = new Intl.DateTimeFormat('en-AU', {
   timeZone: 'Australia/Sydney', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -115,6 +116,16 @@ function weeklyArticle(week, entries) {
 export async function importReleaseNews(input, key, output, details = []) {
   const entries = decodeNews(input, key);
   const existing = await readdir(output);
+  const editorial = new Set();
+  const generated = [];
+  for (const filename of existing.filter(name => GENERATED.test(name))) {
+    if (filename.startsWith('auto-development-')
+      && (await readFile(resolve(output, filename), 'utf8')).includes(EDITORIAL_WEEKLY)) {
+      editorial.add(filename);
+    } else {
+      generated.push(filename);
+    }
+  }
   const weeks = new Map();
   const posts = new Map();
   for (const entry of entries) {
@@ -135,9 +146,10 @@ export async function importReleaseNews(input, key, output, details = []) {
     weekly.set(slug(entry), { ...(previous ?? entry), notes: [...earlierNotes, ...entry.notes] });
   }
   for (const [week, releases] of weeks) {
-    posts.set(`auto-development-${week}.md`, weeklyArticle(week, [...releases.values()]));
+    const filename = `auto-development-${week}.md`;
+    if (!editorial.has(filename)) posts.set(filename, weeklyArticle(week, [...releases.values()]));
   }
-  await Promise.all(existing.filter(name => GENERATED.test(name)).map(name => rm(resolve(output, name))));
+  await Promise.all(generated.map(name => rm(resolve(output, name))));
   for (const [filename, content] of posts) await writeFile(resolve(output, filename), content, { flag: 'wx' });
   return posts.size;
 }

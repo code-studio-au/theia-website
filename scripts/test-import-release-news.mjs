@@ -69,4 +69,10 @@ test('groups builds, server updates and website changes in Sydney calendar weeks
   assert.match(post, /## Server\n\n\*\*realm-1 → realm-2\*\*\n\n- Hosted playtest\n- Idle shutdown/);
   assert.match(post, /## Website\n\n\*\*123abc4 → 9bcdef0\*\*\n\n- Playtest downloads\n- Account overview/);
   assert.doesNotMatch(post, /Next week/);
+
+  const editorial = '<!-- Hand-written development update -->\n\nThe road to Stoneford.\n';
+  await writeFile(join(folder, 'auto-development-2026-11-23.md'), editorial);
+  assert.equal(await importReleaseNews(signed(entries), key, folder, details), 1);
+  assert.equal(await readFile(join(folder, 'auto-development-2026-11-23.md'), 'utf8'), editorial);
+  assert.match(await readFile(join(folder, 'auto-development-2026-11-30.md'), 'utf8'), /Next week/);
 });
