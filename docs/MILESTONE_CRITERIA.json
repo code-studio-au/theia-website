@@ -1,0 +1,496 @@
+{
+  "assessmentDate": "2026-12-17",
+  "status": "locked_scopes_assessment_pending_end_to_end_verification",
+  "alphaScope": "LOCKED: complete playable Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold; narrative quest/dialogue/zone continuity plus implemented end-to-end quests, NPCs, combat, progression, multiplayer, persistence, UI, client and launcher. All four zones mandatory.",
+  "scoring": "Current checklist counts are historical draft evidence snapshots and MUST be rebaselined against the locked Alpha and Beta scopes before publishing updated gate percentages. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local unpushed MMO changes are excluded until committed and assessed.",
+  "categories": {
+    "Narrative & Lore": {
+      "World history & lore": {
+        "alpha": [
+          {
+            "requirement": "Core world background documented",
+            "documented": true
+          },
+          {
+            "requirement": "Eight civilizations and alliances established",
+            "documented": true
+          },
+          {
+            "requirement": "Major historical conflicts and migration direction approved",
+            "documented": true
+          },
+          {
+            "requirement": "Core campaign premise documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha-facing lore and terminology checked against playable slice",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 player-facing lore and terminology verified consistently across all four zones",
+            "documented": false
+          }
+        ],
+        "beta": "Player-facing history and lore for the approved Beta scope cross-checked; unresolved details logged.",
+        "release": "All launch-facing facts, terminology and quest-critical history approved; optional history and future-expansion lore may remain open."
+      },
+      "Racial campaigns": {
+        "alpha": [
+          {
+            "requirement": "Eight launch race routes outlined",
+            "documented": true
+          },
+          {
+            "requirement": "Human starter route documented",
+            "documented": true
+          },
+          {
+            "requirement": "First-pass homeland campaign material available",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha route dependencies reviewed",
+            "documented": true
+          },
+          {
+            "requirement": "Exact playable Alpha route sign-off",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 main campaign documented end to end from Millhaven through Tidehold, including prerequisites and completion",
+            "documented": false
+          }
+        ],
+        "beta": "Routes for all races in the approved Beta scope have coherent quest dependencies and transitions.",
+        "release": "Every required launch racial route has approved progression and handoffs; expansion routes deferred."
+      },
+      "Homeland quest authoring": {
+        "alpha": [
+          {
+            "requirement": "Human homeland quest concepts drafted",
+            "documented": true
+          },
+          {
+            "requirement": "First-pass offer and completion text available",
+            "documented": true
+          },
+          {
+            "requirement": "Human dependency graph reviewed",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha quest IDs matched to executable content",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha quest chain handoff and final authoring review",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 critical-path quest chain verified across all four zones, including rewards, dependencies and handoffs",
+            "documented": false
+          }
+        ],
+        "beta": "All quests in the approved Beta homeland scope have reviewed objectives, prerequisites and dialogue references.",
+        "release": "Required launch homeland quests have resolved dependencies and final authoring approval; optional future quests excluded."
+      },
+      "Named quest NPC development": {
+        "alpha": [
+          {
+            "requirement": "Named homeland contact register documented",
+            "documented": true
+          },
+          {
+            "requirement": "Quest giver and turn-in assignments documented",
+            "documented": true
+          },
+          {
+            "requirement": "Individual profile drafting underway",
+            "documented": true
+          },
+          {
+            "requirement": "Required Alpha contact profiles confirmed individually",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha NPC roles cross-checked against runtime placements",
+            "documented": false
+          },
+          {
+            "requirement": "All required Human 1–20 quest givers, turn-in contacts and recurring NPC roles verified across four zones",
+            "documented": false
+          }
+        ],
+        "beta": "Named quest contacts required by Beta have identity, role, location and interaction specifications.",
+        "release": "Every necessary launch NPC is defined and bound to required quest roles; ambient biographies optional."
+      },
+      "Homeland dialogue authoring": {
+        "alpha": [
+          {
+            "requirement": "Human homeland first-pass dialogue documented",
+            "documented": true
+          },
+          {
+            "requirement": "Covenant-specific speakers documented",
+            "documented": true
+          },
+          {
+            "requirement": "Offer and turn-in dialogue available",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha alternative dialogue branches reviewed",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha conversation review and runtime binding verified",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 critical-path dialogue and branch outcomes verified across all four zones",
+            "documented": false
+          }
+        ],
+        "beta": "Player-visible Beta offer, progress, completion and necessary branches reviewed.",
+        "release": "All required launch dialogue, faction alternatives and failure/recovery branches approved; nonessential flavour can be deferred."
+      },
+      "Zone design": {
+        "alpha": [
+          {
+            "requirement": "Millhaven zone brief documented",
+            "documented": true
+          },
+          {
+            "requirement": "Stoneford zone brief documented",
+            "documented": true
+          },
+          {
+            "requirement": "Covenant regional geography documented",
+            "documented": true
+          },
+          {
+            "requirement": "Settlement/service and quest contact layouts drafted",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha boundaries, access and placement signed off",
+            "documented": false
+          },
+          {
+            "requirement": "Millhaven, Stoneford, Valecrown and Tidehold narrative zone plans and inter-zone transitions reviewed for full Human 1–20 route",
+            "documented": false
+          }
+        ],
+        "beta": "Every zone required for Beta has access, settlements, services and encounter/contact placement briefs.",
+        "release": "All launch zones have approved travel, geography and required placement briefs; undocumented flavour beyond launch scope optional."
+      },
+      "Shared campaign": {
+        "alpha": [
+          {
+            "requirement": "Shared campaign route outlined",
+            "documented": true
+          },
+          {
+            "requirement": "Shared quest concepts documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alliance-specific first-pass handoffs drafted",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha spoiler-free references reviewed",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha shared-arc scope and dependencies signed off",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 campaign conclusion and transition to post-20 content documented without requiring shared 40–80 campaign completion",
+            "documented": false
+          }
+        ],
+        "beta": "Shared quest chapters in Beta have aligned faction variants and dependency/access reviews.",
+        "release": "All launch shared chapters have approved outcomes, routes, faction-specific contacts and handoffs; post-launch stories excluded."
+      }
+    },
+    "Implementation": {
+      "World population": {
+        "alpha": [
+          {
+            "requirement": "Representative starter terrain exported",
+            "documented": true
+          },
+          {
+            "requirement": "Millhaven populated development export",
+            "documented": true
+          },
+          {
+            "requirement": "Stoneford populated development export",
+            "documented": true
+          },
+          {
+            "requirement": "Local spawn and collision preflight demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Complete persistent Alpha questing zone qualified",
+            "documented": false
+          },
+          {
+            "requirement": "Native end-to-end travel and quest tour qualified",
+            "documented": false
+          },
+          {
+            "requirement": "All four Human 1–20 zones accessible, populated and connected in a playable build",
+            "documented": false
+          }
+        ],
+        "beta": "Populate all zones in the approved Beta world scope and validate routes and encounters.",
+        "release": "All launch-required regions populated, navigable and checked for encounters, collision, access and performance."
+      },
+      "Quest engine & content": {
+        "alpha": [
+          {
+            "requirement": "Server-owned objectives and journal prototype",
+            "documented": true
+          },
+          {
+            "requirement": "Quest offer and completion interaction demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Quest rewards and persistence in development slice",
+            "documented": true
+          },
+          {
+            "requirement": "Authored quests in settlement export",
+            "documented": true
+          },
+          {
+            "requirement": "Canonical Alpha quest IDs and dependencies crosswalked",
+            "documented": false
+          },
+          {
+            "requirement": "Full Alpha quest chain run through and accepted",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 critical-path quests implemented and completable end to end across all four zones",
+            "documented": false
+          }
+        ],
+        "beta": "Integrate approved Beta quest IDs; validate persistence, rewards, prerequisites and representative chains.",
+        "release": "Required launch quest chains executable and tested end to end; reward and progression balance approved."
+      },
+      "NPCs & dialogue": {
+        "alpha": [
+          {
+            "requirement": "Authored NPC placement exported",
+            "documented": true
+          },
+          {
+            "requirement": "Quest contact interactions demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Modular actor appearance demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "NPC/escort integration demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha actor list and dialogue branches validated",
+            "documented": false
+          },
+          {
+            "requirement": "Complete Alpha zone contact/interaction acceptance",
+            "documented": false
+          },
+          {
+            "requirement": "All required Human 1–20 NPCs placed, interactable and linked to correct dialogue and quest stages",
+            "documented": false
+          }
+        ],
+        "beta": "Integrate Beta required NPCs and branching interactions, vendors and failure cases.",
+        "release": "All launch-required NPC roles, placements and interactions verified against approved content and accessibility requirements."
+      },
+      "Combat & character systems": {
+        "alpha": [
+          {
+            "requirement": "Classic movement and manual facing slice",
+            "documented": true
+          },
+          {
+            "requirement": "Authoritative target and melee damage slice",
+            "documented": true
+          },
+          {
+            "requirement": "Death and respawn demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Character creation and saved appearance demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha combat/progression scope and balance confirmed",
+            "documented": false
+          },
+          {
+            "requirement": "Complete Alpha encounter scenarios qualified",
+            "documented": false
+          },
+          {
+            "requirement": "Human character can progress from level 1 to 20 with encounters, rewards, equipment and death/respawn working",
+            "documented": false
+          }
+        ],
+        "beta": "Implement approved Beta class, equipment, progression and group-combat scope; validate representative encounters.",
+        "release": "Launch class, combat, equipment and progression breadth complete, balanced and qualified against approved encounter scope."
+      },
+      "Multiplayer & persistence": {
+        "alpha": [
+          {
+            "requirement": "Encrypted connected sessions demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Authoritative character state and replication demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "PostgreSQL restart persistence demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Two-account native gameplay demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Complete persistent questing zone reconnect acceptance",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha concurrency, recovery and admission gates verified",
+            "documented": false
+          },
+          {
+            "requirement": "Two or more players can traverse and quest through Human 1–20 content; quest and character state survives reconnect/restart",
+            "documented": false
+          }
+        ],
+        "beta": "Verify Beta concurrency target, durable transactions, party play, reconnect and multi-region behavior required by scope.",
+        "release": "Launch concurrency, recovery, security, transaction integrity and required multi-region behavior qualified."
+      },
+      "Zone editor & authoring": {
+        "alpha": [
+          {
+            "requirement": "Terrain editing save/reload demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Scenery browsing and placement demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "NPC and quest bindings demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Population export and preflight demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha content export reproducibility verified end to end",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha authoring workflow acceptance and handoff",
+            "documented": false
+          },
+          {
+            "requirement": "Playable terrain, transitions and authored content for all four Human zones validated in client",
+            "documented": false
+          }
+        ],
+        "beta": "Demonstrate repeatable production authoring and content validation for Beta scope.",
+        "release": "All required launch content exports reproducible, validated and supportable; tool features beyond launch excluded."
+      },
+      "Client, interface & launcher": {
+        "alpha": [
+          {
+            "requirement": "Native client and character roster demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Native login and character creation demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "HUD, target and journal presentation demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Tester launcher distribution foundation documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha supported-platform qualification complete",
+            "documented": false
+          },
+          {
+            "requirement": "End-to-end tester install and play acceptance",
+            "documented": false
+          },
+          {
+            "requirement": "Launcher, login, character creation and UI support a complete Human 1–20 playthrough",
+            "documented": false
+          }
+        ],
+        "beta": "Approved Beta platforms install, update, authenticate and play through representative gameplay; UI issues tracked.",
+        "release": "All supported launch platforms pass install, patch, recovery, accessibility and complete client regression gates."
+      },
+      "Playtesting & release readiness": {
+        "alpha": [
+          {
+            "requirement": "Automated regression and strict checks documented",
+            "documented": true
+          },
+          {
+            "requirement": "Native Linux development playtest evidence documented",
+            "documented": true
+          },
+          {
+            "requirement": "Tester realm and distribution foundation documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha scope, exit criteria and issue policy approved",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha end-to-end regression passed on supported targets",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha entry go/no-go approved",
+            "documented": false
+          },
+          {
+            "requirement": "End-to-end Human 1–20 acceptance playthrough completed with no critical blockers, including multiplayer and save/reload",
+            "documented": false
+          }
+        ],
+        "beta": "Beta entry criteria, load and soak tests, issue triage, recovery and security checks assessed.",
+        "release": "Launch candidate passes required defect, load, security, operations and go/no-go acceptance criteria."
+      }
+    }
+  },
+  "betaScope": "LOCKED: all eight playable races complete levels 1–40, including each 1–20 starting campaign and 20–40 faction/capital-visit and shared quest routes, with integrated core systems, multiplayer, persistence and broader-test stability.",
+  "releaseScope": "Full 1–80 campaign and launch readiness, including shared 40–80 progression; detailed release criteria subject to review."
+}

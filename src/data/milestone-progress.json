@@ -1,0 +1,118 @@
+{
+  "status": "draft_evidence_snapshot_not_gate_acceptance",
+  "gates": [
+    "Alpha",
+    "Beta",
+    "Release"
+  ],
+  "scope": "Locked Alpha: complete Human 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta: all eight races 1–40. Figures reflect evidence currently recorded in draft checklist; full-route acceptance remains unverified.",
+  "narrative": {
+    "World history & lore": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Racial campaigns": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Homeland quest authoring": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 50,
+      "evidenced": 3,
+      "total": 6
+    },
+    "Named quest NPC development": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 50,
+      "evidenced": 3,
+      "total": 6
+    },
+    "Homeland dialogue authoring": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 50,
+      "evidenced": 3,
+      "total": 6
+    },
+    "Zone design": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Shared campaign": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 50,
+      "evidenced": 3,
+      "total": 6
+    }
+  },
+  "implementation": {
+    "World population": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "Quest engine & content": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "NPCs & dialogue": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "Combat & character systems": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "Multiplayer & persistence": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "Zone editor & authoring": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "Client, interface & launcher": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 57,
+      "evidenced": 4,
+      "total": 7
+    },
+    "Playtesting & release readiness": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 43,
+      "evidenced": 3,
+      "total": 7
+    }
+  }
+}

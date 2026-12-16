@@ -1,0 +1,33 @@
+---
+interface Props {
+  label: string;
+  gates: string[];
+  gateIndex: number;
+  completedGates: number;
+  percentage: number | null;
+  provisional?: boolean;
+  evidenced?: number;
+  total?: number;
+}
+const {label, gates, gateIndex, completedGates, percentage, provisional = false, evidenced, total} = Astro.props;
+const target = gates[gateIndex];
+const descriptor = completedGates >= gates.length ? 'Release criteria met' : percentage === null ? `${target} assessment pending` : `${percentage}% towards ${target}${provisional ? ' (provisional)' : ''}`;
+---
+<div class="gate-chart" role="group" aria-label={`${label}: ${descriptor}`}>
+  <div class="gate-label">{descriptor}</div>
+  <div class="gate-track" aria-hidden="true">
+    {gates.map((_, i) => <div class:list={['gate-segment', {current: i === gateIndex}]}><span style={`width:${i < completedGates ? 100 : i === gateIndex ? percentage ?? 0 : 0}%`}></span></div>)}
+  </div>
+  <div class="gate-axis" aria-hidden="true"><span>Start</span>{gates.map(name => <span>{name}</span>)}</div>
+  {evidenced !== undefined && total !== undefined && <p class="gate-evidence">{evidenced} of {total} proposed milestone checks evidenced</p>}
+</div>
+<style>
+  .gate-chart{margin:14px 0 10px}
+  .gate-label{color:var(--gold);font-weight:600;font-size:15px;margin-bottom:8px}
+  .gate-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .gate-segment{height:12px;border:1px solid #796534;background:#041725;overflow:hidden}
+  .gate-segment span{display:block;height:100%;background:linear-gradient(90deg,#a87935,#edc777)}
+  .gate-segment.current{border-color:var(--gold)}
+  .gate-axis{display:flex;justify-content:space-between;gap:4px;color:var(--muted);font-size:12px;margin-top:5px}
+  .gate-evidence{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
