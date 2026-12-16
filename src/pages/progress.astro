@@ -55,7 +55,7 @@ const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZo
     </section>
     <section aria-labelledby="story-progress">
       <h2 id="story-progress">Story &amp; world development</h2>
-      <p class="explanation">Milestone estimates are relative to the next development gate. The proposed Alpha scope is a representative persistent questing-zone slice; these preliminary checklist scores are not final acceptance or release readiness.</p>
+      <p class="explanation">Milestone estimates are relative to the next development gate. Alpha requires the complete Human level 1–20 campaign across Millhaven, Stoneford, Valecrown and Tidehold. Beta requires all eight races through level 40. Checklist coverage is a provisional evidence snapshot, not confirmation of playable milestone acceptance.</p>
       <div class="metric-grid">
         {metrics.map(metric => {
           const value = percentage(metric);
@@ -89,7 +89,7 @@ const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZo
     </section>
     <section id="panel-implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0">
       <h2>Game implementation</h2>
-      <p class="explanation">Follow progress towards Alpha, Beta and Release. Each milestone has its own acceptance criteria; percentages are relative to the next gate, not overall launch readiness. The segments represent stages, not equal amounts of work. Alpha checklist estimates are provisional until scope and acceptance criteria are approved.</p>
+      <p class="explanation">Follow progress towards Alpha, Beta and Release. Each milestone has its own acceptance criteria; percentages are relative to the next gate, not overall launch readiness. The segments represent stages, not equal amounts of work. Alpha and Beta scopes are approved. Checklist coverage is provisional pending end-to-end verification; newer local implementation changes are not yet included.</p>
       <div class="metric-grid">
         {implementationMetrics.map(metric => {
           const value = implementationPercentage(metric);
