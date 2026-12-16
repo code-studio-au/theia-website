@@ -14,7 +14,7 @@ test('development progress switches independent tabs on desktop and mobile', asy
     await expect(narrativePanel).toBeVisible();
     await expect(implementationPanel).toBeHidden();
     await expect(narrativePanel.locator('.gate-chart')).toHaveCount(7);
-    await expect(narrativePanel.locator('.gate-label').first()).toHaveText('80% towards Alpha (provisional)');
+    await expect(narrativePanel.locator('.gate-label').first()).toHaveText('67% towards Alpha (provisional)');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `narrative ${width}px`).toBe(true);
     await implementation.click();
     await expect(implementation).toHaveAttribute('aria-selected', 'true');
