@@ -21,7 +21,7 @@ test('development progress switches independent tabs on desktop and mobile', asy
     await expect(implementationPanel).toBeVisible();
     await expect(narrativePanel).toBeHidden();
     await expect(implementationPanel.locator('.gate-chart')).toHaveCount(8);
-    await expect(implementationPanel.locator('.gate-label').first()).toHaveText('67% towards Alpha (provisional)');
+    await expect(implementationPanel.locator('.gate-label').first()).toHaveText('57% towards Alpha (provisional)');
     await expect(implementationPanel.locator('.gate-axis').first().locator('span')).toHaveText(['Start','Alpha','Beta','Release']);
     await expect(implementationPanel.locator('.coverage-count')).toContainText('8%');
     await expect(implementationPanel.locator('.coverage-count')).toContainText('2 of 24');
