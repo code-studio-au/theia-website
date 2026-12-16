@@ -1,8 +1,8 @@
 {
   "assessmentDate": "2026-12-17",
-  "status": "proposed_scope_pending_review",
-  "alphaScope": "Representative complete persistent questing-zone slice aligned with the engineering W5 gate and closed-alpha preparation; exact Alpha content and supported-platform scope require approval.",
-  "scoring": "Percentage of documentary checklist criteria evidenced, equal weight per criterion. Unverified criteria receive no credit, not a claim they are absent. These are provisional checklist coverage percentages, not overall readiness or gate acceptance.",
+  "status": "alpha_beta_scope_approved_checklist_rebaseline_pending",
+  "alphaScope": "LOCKED: complete playable Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold; narrative quest/dialogue/zone continuity plus implemented end-to-end quests, NPCs, combat, progression, multiplayer, persistence, UI, client and launcher. All four zones mandatory.",
+  "scoring": "Current checklist counts are historical draft evidence snapshots and MUST be rebaselined against the locked Alpha and Beta scopes before publishing updated gate percentages. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local unpushed MMO changes are excluded until committed and assessed.",
   "categories": {
     "Narrative & Lore": {
       "World history & lore": {
@@ -430,5 +430,7 @@
         "release": "Launch candidate passes required defect, load, security, operations and go/no-go acceptance criteria."
       }
     }
-  }
+  },
+  "betaScope": "LOCKED: all eight playable races complete levels 1–40, including each 1–20 starting campaign and 20–40 faction/capital-visit and shared quest routes, with integrated core systems, multiplayer, persistence and broader-test stability.",
+  "releaseScope": "Full 1–80 campaign and launch readiness, including shared 40–80 progression; detailed release criteria subject to review."
 }
