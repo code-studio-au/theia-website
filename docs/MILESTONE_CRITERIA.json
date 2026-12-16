@@ -1,6 +1,6 @@
 {
   "assessmentDate": "2026-12-17",
-  "status": "alpha_beta_scope_approved_checklist_rebaseline_pending",
+  "status": "locked_scopes_assessment_pending_end_to_end_verification",
   "alphaScope": "LOCKED: complete playable Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold; narrative quest/dialogue/zone continuity plus implemented end-to-end quests, NPCs, combat, progression, multiplayer, persistence, UI, client and launcher. All four zones mandatory.",
   "scoring": "Current checklist counts are historical draft evidence snapshots and MUST be rebaselined against the locked Alpha and Beta scopes before publishing updated gate percentages. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local unpushed MMO changes are excluded until committed and assessed.",
   "categories": {
@@ -25,6 +25,10 @@
           },
           {
             "requirement": "Alpha-facing lore and terminology checked against playable slice",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 player-facing lore and terminology verified consistently across all four zones",
             "documented": false
           }
         ],
@@ -52,6 +56,10 @@
           {
             "requirement": "Exact playable Alpha route sign-off",
             "documented": false
+          },
+          {
+            "requirement": "Human 1–20 main campaign documented end to end from Millhaven through Tidehold, including prerequisites and completion",
+            "documented": false
           }
         ],
         "beta": "Routes for all races in the approved Beta scope have coherent quest dependencies and transitions.",
@@ -77,6 +85,10 @@
           },
           {
             "requirement": "Alpha quest chain handoff and final authoring review",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 critical-path quest chain verified across all four zones, including rewards, dependencies and handoffs",
             "documented": false
           }
         ],
@@ -104,6 +116,10 @@
           {
             "requirement": "Alpha NPC roles cross-checked against runtime placements",
             "documented": false
+          },
+          {
+            "requirement": "All required Human 1–20 quest givers, turn-in contacts and recurring NPC roles verified across four zones",
+            "documented": false
           }
         ],
         "beta": "Named quest contacts required by Beta have identity, role, location and interaction specifications.",
@@ -129,6 +145,10 @@
           },
           {
             "requirement": "Alpha conversation review and runtime binding verified",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 critical-path dialogue and branch outcomes verified across all four zones",
             "documented": false
           }
         ],
@@ -156,6 +176,10 @@
           {
             "requirement": "Alpha boundaries, access and placement signed off",
             "documented": false
+          },
+          {
+            "requirement": "Millhaven, Stoneford, Valecrown and Tidehold narrative zone plans and inter-zone transitions reviewed for full Human 1–20 route",
+            "documented": false
           }
         ],
         "beta": "Every zone required for Beta has access, settlements, services and encounter/contact placement briefs.",
@@ -181,6 +205,10 @@
           },
           {
             "requirement": "Alpha shared-arc scope and dependencies signed off",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 campaign conclusion and transition to post-20 content documented without requiring shared 40–80 campaign completion",
             "documented": false
           }
         ],
@@ -214,6 +242,10 @@
           {
             "requirement": "Native end-to-end travel and quest tour qualified",
             "documented": false
+          },
+          {
+            "requirement": "All four Human 1–20 zones accessible, populated and connected in a playable build",
+            "documented": false
           }
         ],
         "beta": "Populate all zones in the approved Beta world scope and validate routes and encounters.",
@@ -243,6 +275,10 @@
           },
           {
             "requirement": "Full Alpha quest chain run through and accepted",
+            "documented": false
+          },
+          {
+            "requirement": "Human 1–20 critical-path quests implemented and completable end to end across all four zones",
             "documented": false
           }
         ],
@@ -274,6 +310,10 @@
           {
             "requirement": "Complete Alpha zone contact/interaction acceptance",
             "documented": false
+          },
+          {
+            "requirement": "All required Human 1–20 NPCs placed, interactable and linked to correct dialogue and quest stages",
+            "documented": false
           }
         ],
         "beta": "Integrate Beta required NPCs and branching interactions, vendors and failure cases.",
@@ -303,6 +343,10 @@
           },
           {
             "requirement": "Complete Alpha encounter scenarios qualified",
+            "documented": false
+          },
+          {
+            "requirement": "Human character can progress from level 1 to 20 with encounters, rewards, equipment and death/respawn working",
             "documented": false
           }
         ],
@@ -334,6 +378,10 @@
           {
             "requirement": "Alpha concurrency, recovery and admission gates verified",
             "documented": false
+          },
+          {
+            "requirement": "Two or more players can traverse and quest through Human 1–20 content; quest and character state survives reconnect/restart",
+            "documented": false
           }
         ],
         "beta": "Verify Beta concurrency target, durable transactions, party play, reconnect and multi-region behavior required by scope.",
@@ -363,6 +411,10 @@
           },
           {
             "requirement": "Alpha authoring workflow acceptance and handoff",
+            "documented": false
+          },
+          {
+            "requirement": "Playable terrain, transitions and authored content for all four Human zones validated in client",
             "documented": false
           }
         ],
@@ -394,6 +446,10 @@
           {
             "requirement": "End-to-end tester install and play acceptance",
             "documented": false
+          },
+          {
+            "requirement": "Launcher, login, character creation and UI support a complete Human 1–20 playthrough",
+            "documented": false
           }
         ],
         "beta": "Approved Beta platforms install, update, authenticate and play through representative gameplay; UI issues tracked.",
@@ -423,6 +479,10 @@
           },
           {
             "requirement": "Alpha entry go/no-go approved",
+            "documented": false
+          },
+          {
+            "requirement": "End-to-end Human 1–20 acceptance playthrough completed with no critical blockers, including multiplayer and save/reload",
             "documented": false
           }
         ],
