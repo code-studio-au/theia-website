@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+import progress from '../data/story-progress.json';
+interface Coverage { done: number; total: number }
+interface ReviewCheck extends Coverage { label: string; weight: number }
+interface Metric { label: string; scope: string; done: number | null; total: number | null; override: number | null; note: string; assessment: string; countLabel: string; completedStages: number | null; stageCoverage: Coverage[] | null; reviewSubchecks?: ReviewCheck[] }
+const metrics: Metric[] = progress.metrics;
+const percentage = (metric: Metric) => {
+  if (metric.override !== null) return metric.override;
+  if (metric.stageCoverage) {
+    const review = metric.reviewSubchecks;
+    const value = metric.stageCoverage.reduce((sum, stage, index) => sum +
+      (index === 3 && review ? review.reduce((subtotal, check) => subtotal + check.weight * check.done / check.total, 0) :
+      progress.stages[index].weight * stage.done / stage.total), 0);
+    return Math.round(value);
+  }
+  return metric.completedStages !== null
+    ? progress.stages.slice(0, metric.completedStages).reduce((sum, stage) => sum + stage.weight, 0) : null;
+};
+const raceDefault = progress.stages.slice(0, progress.raceCompletedStages).reduce((sum, stage) => sum + stage.weight, 0);
+const raceOverrides: Record<string, number> = progress.raceOverrides;
+const racePercentage = (race: string) => raceOverrides[race] ?? raceDefault;
+const implementationPercentage = (metric: typeof progress.implementation[number]) =>
+  metric.override ?? (metric.done !== null && metric.total !== null && metric.total > 0
+    ? Math.round(metric.done / metric.total * 100) : null);
+const alliances = ['Covenant', 'Dominion'];
+const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
+  .format(new Date(progress.updated + 'T00:00:00Z'));
+---
+<Base title="Development Progress" description="Follow the development of Theia's world, characters and story." image="images/story.webp">
+  <header class="progress-hero ornate-rule" style={`--banner: url('${url('images/story.webp')}')`}>
+    <div class="wrap"><h1>Development Progress</h1><p>Follow the creation of Theia's living world, one milestone at a time.</p>
+    <p class="updated">Last updated <time datetime={progress.updated}>{lastUpdated}</time></p></div>
+  </header>
+  <div class="wrap progress-content">
+    <div class="progress-tabs" role="tablist" aria-label="Development progress categories" hidden>
+      <button type="button" role="tab" id="tab-narrative" aria-controls="panel-narrative" aria-selected="true">Narrative &amp; Lore</button>
+      <button type="button" role="tab" id="tab-implementation" aria-controls="panel-implementation" aria-selected="false" tabindex="-1">Implementation</button>
+    </div>
+    <section id="panel-narrative" role="tabpanel" aria-labelledby="tab-narrative" tabindex="0">
+    <section class="summary" aria-label="World planning in numbers">
+      <div><strong>{progress.summary.races}</strong><span>Playable races</span></div>
+      <div><strong>{progress.summary.homelandZones}</strong><span>Homeland zones</span></div>
+      <div><strong>{progress.summary.homelandQuestConcepts}</strong><span>Homeland quest concepts</span></div>
+      <div><strong>{progress.summary.sharedQuestConcepts}</strong><span>Shared quest concepts</span></div>
+    </section>
+    <section aria-labelledby="story-progress">
+      <h2 id="story-progress">Story &amp; world development</h2>
+      <p class="explanation">Percentages estimate narrative authoring maturity, not the readiness of the game as a whole. Counts beneath each bar show documented content.</p>
+      <div class="metric-grid">
+        {metrics.map(metric => {
+          const value = percentage(metric);
+          return <article class="metric">
+            <div class="metric-heading"><h3>{metric.label}</h3><strong>{value === null ? 'Not scored' : `${value}%`}</strong></div>
+            <p class="scope">{metric.scope}</p>
+            {value !== null ? <><progress value={value} max="100" aria-label={metric.scope}>{value}%</progress>
+              {metric.done !== null && metric.total !== null && <p class="count">{metric.done} of {metric.total} {metric.countLabel}</p>}</> :
+              <p class="unscored">Assessment pending</p>}
+            <p>{metric.note}</p>
+            <p class="count">{metric.assessment}</p>
+          </article>
+        })}
+      </div>
+    </section>
+    <section aria-labelledby="race-progress">
+      <h2 id="race-progress">Racial campaigns</h2>
+      <p class="explanation">Each of the eight races has a documented path from level 1 to 80. Counts below cover unique homeland quest concepts, not shared campaign content.</p>
+      <div class="alliance-grid">
+        {alliances.map(alliance => <article class="alliance">
+          <h3><img src={url(alliance === 'Covenant' ? 'ui/crest.png' : 'ui/dominion-crest.webp')} alt="" width="40" height="40" />{alliance}</h3>
+          <div class="race-table">
+            {progress.races.filter(row=>row[0]===alliance).map(row => <div class="race">
+              <div><strong>{row[1]}</strong><span>{row[2]} quest concepts</span></div><div class="race-status">Narrative authoring · {racePercentage(String(row[1]))}% <progress value={racePercentage(String(row[1]))} max="100" aria-label={`${row[1]} campaign narrative authoring`}>{racePercentage(String(row[1]))}%</progress></div>
+            </div>)}
+          </div>
+        </article>)}
+      </div>
+    </section>
+    </section>
+    <section id="panel-implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0">
+      <h2>Game implementation</h2>
+      <p class="explanation">Follow the playable foundations and content integration of Theia. Where a production denominator is not yet defined, we show the verified development stage instead of a speculative percentage.</p>
+      <div class="metric-grid">
+        {progress.implementation.map(metric => {
+          const value = implementationPercentage(metric);
+          return <article class="metric">
+            <div class="metric-heading"><h3>{metric.label}</h3>{value !== null && <strong>{value}%</strong>}</div>
+            <p class="scope">{metric.scope}</p>
+            {value !== null ? <><progress value={value} max="100" aria-label={metric.scope}>{value}%</progress>
+              <p class="count">{metric.done} of {metric.total} homeland zones with test population</p></> : <p class="unscored">Percentage awaiting assessment</p>}
+            <p class="implementation-status">{metric.status}</p><p>{metric.note}</p>
+          </article>
+        })}
+      </div>
+    </section>
+    <aside class="callout">
+      <h2>How to read this tracker</h2>
+      <p>Story plans and first-pass dialogue are authoring milestones. They do not mean that the quests, characters, zones or encounters are playable yet. Detailed dialogue, XP, travel connections and implementation are reviewed separately.</p>
+      <p class="note">Narrative estimates award credit for completed stages: {progress.stages.map(stage => `${stage.label} (${stage.weight}%)`).join(", ")}. Figures are editorial assessments, not release forecasts. Counts represent planned content and may change.</p>
+    </aside>
+  </div>
+</Base>
+<script>
+  const tabs = document.querySelector<HTMLElement>('.progress-tabs');
+  const buttons = Array.from(tabs?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []);
+  const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls') ?? ''));
+  if (tabs && buttons.length === 2 && panels.every(Boolean)) {
+    tabs.hidden = false;
+    const activate = (index: number, focus = false) => {
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-selected', String(i === index));
+        button.tabIndex = i === index ? 0 : -1;
+        const panel = panels[i];
+        if (panel) panel.hidden = i !== index;
+      });
+      if (focus) buttons[index]?.focus();
+    };
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => activate(index));
+      button.addEventListener('keydown', event => {
+        let target = index;
+        if (event.key === 'ArrowRight') target = (index + 1) % buttons.length;
+        else if (event.key === 'ArrowLeft') target = (index + buttons.length - 1) % buttons.length;
+        else if (event.key === 'Home') target = 0;
+        else if (event.key === 'End') target = buttons.length - 1;
+        else return;
+        event.preventDefault();
+        activate(target, true);
+      });
+    });
+    activate(location.hash === '#panel-implementation' ? 1 : 0);
+  }
+</script>
+<style>
+  [hidden]{display:none!important}
+  .progress-tabs{display:flex;gap:8px;border-bottom:1px solid var(--gold-dim);margin-bottom:25px}
+  .progress-tabs button{flex:1;min-width:0;background:#061c2c;color:var(--muted);font-family:var(--display);font-size:clamp(16px,2.4vw,23px);padding:15px 12px;border:1px solid #a879356e;border-bottom:0}
+  .progress-tabs button[aria-selected="true"]{color:var(--gold);background:#0b2a3e;box-shadow:inset 0 -3px 0 var(--gold)}
+  .progress-tabs button:hover{color:var(--gold)}
+  .implementation-status{color:var(--gold);font-weight:600;margin-top:12px}
+
+  .progress-hero{padding:64px 0 48px;background:linear-gradient(180deg,#031725a8,#031725f0),var(--banner) center/cover;text-align:center}
+  h1{font:400 clamp(32px,5vw,58px)/1.15 var(--display);color:#ffdda0;margin-bottom:14px}
+  .progress-hero p{font-size:22px;color:var(--white)}
+  .progress-hero .updated{font-size:16px;color:var(--muted);margin-top:16px}
+  .progress-content{padding:32px 0 56px}
+  .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:42px}
+  .summary>div,.metric,.alliance{background:linear-gradient(150deg,#0b2a3e,#051a29);border:1px solid #a879356e;padding:18px}
+  .summary>div{text-align:center}
+  .summary strong{display:block;font:400 34px var(--display);color:var(--gold)}
+  .summary span{display:block;color:var(--muted)}
+  h2{font:400 clamp(24px,3vw,32px) var(--display);color:var(--gold);margin-bottom:8px}
+  .explanation{color:var(--muted);max-width:780px;margin-bottom:20px}
+  .metric-grid,.alliance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:40px}
+  .metric-heading{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .metric-heading h3{font-size:21px;min-width:0;overflow-wrap:anywhere}
+  .metric-heading strong{font:400 23px var(--display);color:var(--gold);white-space:nowrap}
+  .scope,.count,.unscored,.race span{color:var(--muted);font-size:15px}
+  progress{display:block;width:100%;height:10px;border:1px solid #796534;background:#041725;appearance:none;accent-color:var(--gold);margin:12px 0 7px}
+  progress::-webkit-progress-bar{background:#041725}
+  progress::-webkit-progress-value{background:linear-gradient(90deg,#a87935,#edc777)}
+  progress::-moz-progress-bar{background:#edc777}
+  .metric>p:last-child{margin-top:10px}
+  .unscored{margin:12px 0 7px;font-style:italic}
+  .alliance h3{display:flex;align-items:center;gap:12px;font:400 24px var(--display);color:var(--gold);border-bottom:1px solid #a879356e;padding-bottom:14px;margin-bottom:6px}
+  .alliance h3 img{object-fit:contain}
+  .race{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #a8793533}
+  .race>div:first-child{display:flex;flex-direction:column}
+  .race-status{font-size:15px;color:var(--muted)}
+  .race-status progress{margin:5px 0}
+  .callout p{max-width:850px;margin-top:8px}
+  @media(max-width:760px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid,.alliance-grid{grid-template-columns:1fr}.progress-content{width:90%}}
+  @media(max-width:420px){.progress-tabs button{font-size:15px;padding:12px 5px}.metric-heading strong{font-size:18px}.metric-heading h3{font-size:19px}.race{grid-template-columns:1fr}}
+</style>

@@ -7,7 +7,7 @@ interface Props { title?: string; description?: string; image?: string; home?: b
 const { title, description = site.description, image = 'images/hero.webp', home = false, noindex = false } = Astro.props;
 const documentTitle = title ? `${title} | Theia Online` : 'Theia Online — Explore a Living World';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const nav = [['Home', ''], ['World', 'world/'], ['Races', 'races/'], ['Story', 'story/'], ['Media', 'media/'], ['News', 'news/']];
+const nav = [['Home', ''], ['World', 'world/'], ['Races', 'races/'], ['Story', 'story/'], ['Progress', 'progress/'], ['Media', 'media/'], ['News', 'news/']];
 const active = (path: string) => path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname === url();
 ---
 <!doctype html>

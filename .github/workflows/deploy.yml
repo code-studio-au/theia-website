@@ -52,6 +52,12 @@ jobs:
             [[ "$status" == 200 ]] || { echo "Missing live Linux download: $path ($status)" >&2; exit 1; }
           done
       - run: npm run build
+      - name: Check progress tabs on desktop and mobile
+        if: github.event_name == 'pull_request'
+        run: |
+          npx playwright install --with-deps chromium
+          export CHROME_PATH="$(node --input-type=module -e 'import { chromium } from "@playwright/test"; console.log(chromium.executablePath())')"
+          npm test -- --grep 'development progress switches independent tabs'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

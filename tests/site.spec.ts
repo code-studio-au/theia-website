@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdir, readFile } from 'node:fs/promises';
 
 test('every page, local link and local image resolves under the configured base path', async ({ page, request, baseURL }) => {
-  const paths = ['', 'world/', 'races/', 'story/', 'gameplay/', 'media/', 'news/', 'download/', 'about/', 'community/', 'support/', 'account/', 'account/profile/', 'news/lore-spotlight-anchors/', 'news/a-world-worth-sharing/'];
+  const paths = ['', 'world/', 'races/', 'story/', 'progress/', 'gameplay/', 'media/', 'news/', 'download/', 'about/', 'community/', 'support/', 'account/', 'account/profile/', 'news/lore-spotlight-anchors/', 'news/a-world-worth-sharing/'];
   const checked = new Set<string>();
   for (const path of paths) {
     const response = await page.goto(path ? `./${path}` : './');
