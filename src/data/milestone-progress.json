@@ -1,0 +1,118 @@
+{
+  "status": "provisional",
+  "gates": [
+    "Alpha",
+    "Beta",
+    "Release"
+  ],
+  "scope": "Representative persistent questing-zone slice; Alpha scope pending approval.",
+  "narrative": {
+    "World history & lore": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 80,
+      "evidenced": 4,
+      "total": 5
+    },
+    "Racial campaigns": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 80,
+      "evidenced": 4,
+      "total": 5
+    },
+    "Homeland quest authoring": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 60,
+      "evidenced": 3,
+      "total": 5
+    },
+    "Named quest NPC development": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 60,
+      "evidenced": 3,
+      "total": 5
+    },
+    "Homeland dialogue authoring": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 60,
+      "evidenced": 3,
+      "total": 5
+    },
+    "Zone design": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 80,
+      "evidenced": 4,
+      "total": 5
+    },
+    "Shared campaign": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 60,
+      "evidenced": 3,
+      "total": 5
+    }
+  },
+  "implementation": {
+    "World population": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Quest engine & content": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "NPCs & dialogue": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Combat & character systems": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Multiplayer & persistence": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Zone editor & authoring": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Client, interface & launcher": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 67,
+      "evidenced": 4,
+      "total": 6
+    },
+    "Playtesting & release readiness": {
+      "gateIndex": 0,
+      "completedGates": 0,
+      "percentage": 50,
+      "evidenced": 3,
+      "total": 6
+    }
+  }
+}

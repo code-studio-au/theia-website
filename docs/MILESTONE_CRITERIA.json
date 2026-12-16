@@ -1,0 +1,434 @@
+{
+  "assessmentDate": "2026-12-17",
+  "status": "proposed_scope_pending_review",
+  "alphaScope": "Representative complete persistent questing-zone slice aligned with the engineering W5 gate and closed-alpha preparation; exact Alpha content and supported-platform scope require approval.",
+  "scoring": "Percentage of documentary checklist criteria evidenced, equal weight per criterion. Unverified criteria receive no credit, not a claim they are absent. These are provisional checklist coverage percentages, not overall readiness or gate acceptance.",
+  "categories": {
+    "Narrative & Lore": {
+      "World history & lore": {
+        "alpha": [
+          {
+            "requirement": "Core world background documented",
+            "documented": true
+          },
+          {
+            "requirement": "Eight civilizations and alliances established",
+            "documented": true
+          },
+          {
+            "requirement": "Major historical conflicts and migration direction approved",
+            "documented": true
+          },
+          {
+            "requirement": "Core campaign premise documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha-facing lore and terminology checked against playable slice",
+            "documented": false
+          }
+        ],
+        "beta": "Player-facing history and lore for the approved Beta scope cross-checked; unresolved details logged.",
+        "release": "All launch-facing facts, terminology and quest-critical history approved; optional history and future-expansion lore may remain open."
+      },
+      "Racial campaigns": {
+        "alpha": [
+          {
+            "requirement": "Eight launch race routes outlined",
+            "documented": true
+          },
+          {
+            "requirement": "Human starter route documented",
+            "documented": true
+          },
+          {
+            "requirement": "First-pass homeland campaign material available",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha route dependencies reviewed",
+            "documented": true
+          },
+          {
+            "requirement": "Exact playable Alpha route sign-off",
+            "documented": false
+          }
+        ],
+        "beta": "Routes for all races in the approved Beta scope have coherent quest dependencies and transitions.",
+        "release": "Every required launch racial route has approved progression and handoffs; expansion routes deferred."
+      },
+      "Homeland quest authoring": {
+        "alpha": [
+          {
+            "requirement": "Human homeland quest concepts drafted",
+            "documented": true
+          },
+          {
+            "requirement": "First-pass offer and completion text available",
+            "documented": true
+          },
+          {
+            "requirement": "Human dependency graph reviewed",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha quest IDs matched to executable content",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha quest chain handoff and final authoring review",
+            "documented": false
+          }
+        ],
+        "beta": "All quests in the approved Beta homeland scope have reviewed objectives, prerequisites and dialogue references.",
+        "release": "Required launch homeland quests have resolved dependencies and final authoring approval; optional future quests excluded."
+      },
+      "Named quest NPC development": {
+        "alpha": [
+          {
+            "requirement": "Named homeland contact register documented",
+            "documented": true
+          },
+          {
+            "requirement": "Quest giver and turn-in assignments documented",
+            "documented": true
+          },
+          {
+            "requirement": "Individual profile drafting underway",
+            "documented": true
+          },
+          {
+            "requirement": "Required Alpha contact profiles confirmed individually",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha NPC roles cross-checked against runtime placements",
+            "documented": false
+          }
+        ],
+        "beta": "Named quest contacts required by Beta have identity, role, location and interaction specifications.",
+        "release": "Every necessary launch NPC is defined and bound to required quest roles; ambient biographies optional."
+      },
+      "Homeland dialogue authoring": {
+        "alpha": [
+          {
+            "requirement": "Human homeland first-pass dialogue documented",
+            "documented": true
+          },
+          {
+            "requirement": "Covenant-specific speakers documented",
+            "documented": true
+          },
+          {
+            "requirement": "Offer and turn-in dialogue available",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha alternative dialogue branches reviewed",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha conversation review and runtime binding verified",
+            "documented": false
+          }
+        ],
+        "beta": "Player-visible Beta offer, progress, completion and necessary branches reviewed.",
+        "release": "All required launch dialogue, faction alternatives and failure/recovery branches approved; nonessential flavour can be deferred."
+      },
+      "Zone design": {
+        "alpha": [
+          {
+            "requirement": "Millhaven zone brief documented",
+            "documented": true
+          },
+          {
+            "requirement": "Stoneford zone brief documented",
+            "documented": true
+          },
+          {
+            "requirement": "Covenant regional geography documented",
+            "documented": true
+          },
+          {
+            "requirement": "Settlement/service and quest contact layouts drafted",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha boundaries, access and placement signed off",
+            "documented": false
+          }
+        ],
+        "beta": "Every zone required for Beta has access, settlements, services and encounter/contact placement briefs.",
+        "release": "All launch zones have approved travel, geography and required placement briefs; undocumented flavour beyond launch scope optional."
+      },
+      "Shared campaign": {
+        "alpha": [
+          {
+            "requirement": "Shared campaign route outlined",
+            "documented": true
+          },
+          {
+            "requirement": "Shared quest concepts documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alliance-specific first-pass handoffs drafted",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha spoiler-free references reviewed",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha shared-arc scope and dependencies signed off",
+            "documented": false
+          }
+        ],
+        "beta": "Shared quest chapters in Beta have aligned faction variants and dependency/access reviews.",
+        "release": "All launch shared chapters have approved outcomes, routes, faction-specific contacts and handoffs; post-launch stories excluded."
+      }
+    },
+    "Implementation": {
+      "World population": {
+        "alpha": [
+          {
+            "requirement": "Representative starter terrain exported",
+            "documented": true
+          },
+          {
+            "requirement": "Millhaven populated development export",
+            "documented": true
+          },
+          {
+            "requirement": "Stoneford populated development export",
+            "documented": true
+          },
+          {
+            "requirement": "Local spawn and collision preflight demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Complete persistent Alpha questing zone qualified",
+            "documented": false
+          },
+          {
+            "requirement": "Native end-to-end travel and quest tour qualified",
+            "documented": false
+          }
+        ],
+        "beta": "Populate all zones in the approved Beta world scope and validate routes and encounters.",
+        "release": "All launch-required regions populated, navigable and checked for encounters, collision, access and performance."
+      },
+      "Quest engine & content": {
+        "alpha": [
+          {
+            "requirement": "Server-owned objectives and journal prototype",
+            "documented": true
+          },
+          {
+            "requirement": "Quest offer and completion interaction demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Quest rewards and persistence in development slice",
+            "documented": true
+          },
+          {
+            "requirement": "Authored quests in settlement export",
+            "documented": true
+          },
+          {
+            "requirement": "Canonical Alpha quest IDs and dependencies crosswalked",
+            "documented": false
+          },
+          {
+            "requirement": "Full Alpha quest chain run through and accepted",
+            "documented": false
+          }
+        ],
+        "beta": "Integrate approved Beta quest IDs; validate persistence, rewards, prerequisites and representative chains.",
+        "release": "Required launch quest chains executable and tested end to end; reward and progression balance approved."
+      },
+      "NPCs & dialogue": {
+        "alpha": [
+          {
+            "requirement": "Authored NPC placement exported",
+            "documented": true
+          },
+          {
+            "requirement": "Quest contact interactions demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Modular actor appearance demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "NPC/escort integration demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha actor list and dialogue branches validated",
+            "documented": false
+          },
+          {
+            "requirement": "Complete Alpha zone contact/interaction acceptance",
+            "documented": false
+          }
+        ],
+        "beta": "Integrate Beta required NPCs and branching interactions, vendors and failure cases.",
+        "release": "All launch-required NPC roles, placements and interactions verified against approved content and accessibility requirements."
+      },
+      "Combat & character systems": {
+        "alpha": [
+          {
+            "requirement": "Classic movement and manual facing slice",
+            "documented": true
+          },
+          {
+            "requirement": "Authoritative target and melee damage slice",
+            "documented": true
+          },
+          {
+            "requirement": "Death and respawn demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Character creation and saved appearance demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha combat/progression scope and balance confirmed",
+            "documented": false
+          },
+          {
+            "requirement": "Complete Alpha encounter scenarios qualified",
+            "documented": false
+          }
+        ],
+        "beta": "Implement approved Beta class, equipment, progression and group-combat scope; validate representative encounters.",
+        "release": "Launch class, combat, equipment and progression breadth complete, balanced and qualified against approved encounter scope."
+      },
+      "Multiplayer & persistence": {
+        "alpha": [
+          {
+            "requirement": "Encrypted connected sessions demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Authoritative character state and replication demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "PostgreSQL restart persistence demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Two-account native gameplay demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Complete persistent questing zone reconnect acceptance",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha concurrency, recovery and admission gates verified",
+            "documented": false
+          }
+        ],
+        "beta": "Verify Beta concurrency target, durable transactions, party play, reconnect and multi-region behavior required by scope.",
+        "release": "Launch concurrency, recovery, security, transaction integrity and required multi-region behavior qualified."
+      },
+      "Zone editor & authoring": {
+        "alpha": [
+          {
+            "requirement": "Terrain editing save/reload demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Scenery browsing and placement demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "NPC and quest bindings demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Population export and preflight demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha content export reproducibility verified end to end",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha authoring workflow acceptance and handoff",
+            "documented": false
+          }
+        ],
+        "beta": "Demonstrate repeatable production authoring and content validation for Beta scope.",
+        "release": "All required launch content exports reproducible, validated and supportable; tool features beyond launch excluded."
+      },
+      "Client, interface & launcher": {
+        "alpha": [
+          {
+            "requirement": "Native client and character roster demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Native login and character creation demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "HUD, target and journal presentation demonstrated",
+            "documented": true
+          },
+          {
+            "requirement": "Tester launcher distribution foundation documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha supported-platform qualification complete",
+            "documented": false
+          },
+          {
+            "requirement": "End-to-end tester install and play acceptance",
+            "documented": false
+          }
+        ],
+        "beta": "Approved Beta platforms install, update, authenticate and play through representative gameplay; UI issues tracked.",
+        "release": "All supported launch platforms pass install, patch, recovery, accessibility and complete client regression gates."
+      },
+      "Playtesting & release readiness": {
+        "alpha": [
+          {
+            "requirement": "Automated regression and strict checks documented",
+            "documented": true
+          },
+          {
+            "requirement": "Native Linux development playtest evidence documented",
+            "documented": true
+          },
+          {
+            "requirement": "Tester realm and distribution foundation documented",
+            "documented": true
+          },
+          {
+            "requirement": "Alpha scope, exit criteria and issue policy approved",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha end-to-end regression passed on supported targets",
+            "documented": false
+          },
+          {
+            "requirement": "Alpha entry go/no-go approved",
+            "documented": false
+          }
+        ],
+        "beta": "Beta entry criteria, load and soak tests, issue triage, recovery and security checks assessed.",
+        "release": "Launch candidate passes required defect, load, security, operations and go/no-go acceptance criteria."
+      }
+    }
+  }
+}

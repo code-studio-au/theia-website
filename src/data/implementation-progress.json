@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-17",
+  "gates": [
+    "Alpha",
+    "Beta",
+    "Release"
+  ],
+  "basis": "Theia MMO current-status documentation and repository overview, reviewed 17 December 2026. Display only scoped verified counts; do not infer feature completion percentages from development-slice availability.",
+  "metrics": [
+    {
+      "label": "World population",
+      "scope": "Homeland test-zone coverage",
+      "done": 2,
+      "total": 24,
+      "override": null,
+      "status": "Populated test zones",
+      "note": "Millhaven and Stoneford have documented populated development exports. This is coverage of planned homelands, not completed playable-zone readiness. The full quest chain and end-to-end travel remain unqualified."
+    },
+    {
+      "label": "Quest engine & content",
+      "scope": "Quest runtime and campaign integration",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Playable development slice",
+      "note": "Quest journals, objectives and rewards exist in prototype scope. Complete launch-campaign import and XP balance are separate."
+    },
+    {
+      "label": "NPCs & dialogue",
+      "scope": "Actor placement and interaction",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Prototype foundation available",
+      "note": "NPC population and interaction exist in authored test content. Full campaign actor placement and dialogue branches remain to be assessed."
+    },
+    {
+      "label": "Combat & character systems",
+      "scope": "Movement, combat, equipment and progression",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Playable development slice",
+      "note": "Movement and combat are available in development builds; class, encounter and progression breadth require separate measurement."
+    },
+    {
+      "label": "Multiplayer & persistence",
+      "scope": "Server authority, networking and saved characters",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Prototype foundation available",
+      "note": "Multiplayer sessions, character persistence and server-owned gameplay are established in development scope. Production and scale testing remain open."
+    },
+    {
+      "label": "Zone editor & authoring",
+      "scope": "Terrain, scenery and content tools",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Development tools available",
+      "note": "Terrain and scenery authoring, NPC bindings and export exist. Production authoring and validation milestones need a separate baseline."
+    },
+    {
+      "label": "Client, interface & launcher",
+      "scope": "Client controls, interface and distribution",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Tester build foundation",
+      "note": "The launcher, native client and themed interface have development features. Broader platform and release readiness remain under assessment."
+    },
+    {
+      "label": "Playtesting & release readiness",
+      "scope": "Content QA and platform qualification",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Development testing underway",
+      "note": "Individual slices have documented verification. Production-scale readiness and complete campaign testing have not yet been scored."
+    }
+  ]
+}

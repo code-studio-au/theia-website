@@ -1,6 +1,6 @@
 # Development progress tracker
 
-The public /progress/ page has separate Narrative & Lore and Implementation tabs. It uses the versioned `src/data/story-progress.json` snapshot. Edit this file for the next update; the page is static and does not fetch repository data at runtime.
+The public /progress/ page has separate Narrative & Lore and Implementation tabs. It uses separate versioned `src/data/story-progress.json` and `src/data/implementation-progress.json` snapshots. Edit the appropriate file for the next update; the page is static and does not fetch repository data at runtime.
 
 ## Scoring and recurring update checklist
 
@@ -22,6 +22,10 @@ Narrative snapshot derives from the story repository's racial campaign overview,
 | Named quest contacts | 110 named; 31 individual profile documents | 738 offer/turn-in slots counted separately; excludes unnamed roles and ambient NPCs |
 | Zones | 24/24 plans; 12/24 separate layout briefs | Not completed terrain or placement |
 | Shared campaign | 119/119 Dominion first-pass quest references | Shared events not counted twice |
-| Implementation | 1/24 homeland test-zone population coverage | Prototype coverage only; other production denominators pending |
+| Implementation | 2/24 homeland test-zone population coverage | Prototype coverage only; other production denominators pending |
 
 Implementation milestones are sourced from the MMO repository README and dated implementation status; do not extrapolate tested prototype slices to launch readiness. Avoid publishing private working notes, character lists or plot details in this public repository. Keep detailed evidence in the story project/context.
+
+Implementation chart design approved for the draft: each category shows Start, Alpha, Beta and Release, with independently assessed next-gate completion. Unassessed gate values remain null. Content coverage is reported separately. Update gateIndex, completedGates and gatePercentage only after acceptance review.
+
+Both tabs now use the shared milestone bar component. The local milestone-gate assessment contains the proposed Alpha checklist for each of 15 public areas. The public-draft aggregate snapshot holds only checklist counts and provisional scores. Keep narrative authoring maturity and test-zone coverage separate. Alpha scope must be ratified before these figures are treated as gate readiness. Category-specific Beta and Release requirements are proposed in docs/MILESTONE_CRITERIA.json. These depend on approved scope and remain unscored until validated.
