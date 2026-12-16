@@ -1,0 +1,397 @@
+{
+  "updated": "2026-12-17",
+  "metrics": [
+    {
+      "label": "World history & lore",
+      "scope": "13 foundational World Bible topics",
+      "done": 13,
+      "total": 13,
+      "override": null,
+      "note": "Core history and canon are extensively documented; some detailed decisions and final checks remain.",
+      "completedStages": 3,
+      "stageCoverage": [
+        {
+          "done": 10,
+          "total": 13
+        },
+        {
+          "done": 13,
+          "total": 13
+        },
+        {
+          "done": 13,
+          "total": 13
+        },
+        {
+          "done": 0,
+          "total": 13
+        },
+        {
+          "done": 0,
+          "total": 13
+        }
+      ],
+      "assessment": "Ten of 13 foundational topics have confirmed direction; detailed decisions and final review remain.",
+      "countLabel": "documented"
+    },
+    {
+      "label": "Racial campaigns",
+      "scope": "Level 1–80 narrative routes",
+      "done": 8,
+      "total": 8,
+      "override": null,
+      "note": "Eight routes documented; full per-stage and regional consistency checks remain.",
+      "completedStages": 3,
+      "stageCoverage": [
+        {
+          "done": 8,
+          "total": 8
+        },
+        {
+          "done": 8,
+          "total": 8
+        },
+        {
+          "done": 8,
+          "total": 8
+        },
+        {
+          "done": 0,
+          "total": 8
+        },
+        {
+          "done": 0,
+          "total": 8
+        }
+      ],
+      "assessment": "Measured documentation coverage; unverified review stages receive no credit",
+      "countLabel": "documented"
+    },
+    {
+      "label": "Homeland quest authoring",
+      "scope": "Homeland quest design and authoring",
+      "done": 369,
+      "total": 369,
+      "override": null,
+      "note": "All 369 homeland quest concepts have matching first-pass sources; detailed per-stage consistency and final approvals are not fully certified.",
+      "completedStages": 3,
+      "stageCoverage": [
+        {
+          "done": 369,
+          "total": 369
+        },
+        {
+          "done": 369,
+          "total": 369
+        },
+        {
+          "done": 369,
+          "total": 369
+        },
+        {
+          "done": 0,
+          "total": 369
+        },
+        {
+          "done": 0,
+          "total": 369
+        }
+      ],
+      "assessment": "369 unique first-pass quest IDs verified across the eight homeland source packs. Human graph audit covers 34 homeland IDs; this is a dependency-only check, not full consistency sign-off.",
+      "reviewSubchecks": [
+        {
+          "label": "Editorial dependency graph",
+          "weight": 10,
+          "done": 34,
+          "total": 369
+        },
+        {
+          "label": "Branch and consistency review",
+          "weight": 10,
+          "done": 0,
+          "total": 369
+        }
+      ],
+      "countLabel": "documented"
+    },
+    {
+      "label": "Named quest NPC development",
+      "scope": "Named homeland quest offer/turn-in contacts",
+      "done": 31,
+      "total": 110,
+      "override": null,
+      "note": "738 quest contact assignments are documented separately. Unnamed supporting NPCs, ambient population and placement remain outside the named-contact denominator.",
+      "completedStages": 2,
+      "stageCoverage": [
+        {
+          "done": 110,
+          "total": 110
+        },
+        {
+          "done": 110,
+          "total": 110
+        },
+        {
+          "done": 31,
+          "total": 110
+        },
+        {
+          "done": 0,
+          "total": 110
+        },
+        {
+          "done": 0,
+          "total": 110
+        }
+      ],
+      "assessment": "110 named contacts documented; 31 individual profile documents verified. Contact roles and profile drafts remain provisional where not explicitly approved.",
+      "countLabel": "individual profiles documented"
+    },
+    {
+      "label": "Homeland dialogue authoring",
+      "scope": "Eight homeland first-pass dialogue packs",
+      "done": 369,
+      "total": 369,
+      "override": null,
+      "note": "First-pass dialogue for all 369 homeland concepts; detailed alternative branches and full sign-off remain.",
+      "completedStages": 3,
+      "stageCoverage": [
+        {
+          "done": 369,
+          "total": 369
+        },
+        {
+          "done": 369,
+          "total": 369
+        },
+        {
+          "done": 369,
+          "total": 369
+        },
+        {
+          "done": 0,
+          "total": 369
+        },
+        {
+          "done": 0,
+          "total": 369
+        }
+      ],
+      "assessment": "148 Covenant and 221 Dominion unique homeland quest IDs confirmed. Faction and shared dialogue are outside this denominator.",
+      "countLabel": "documented"
+    },
+    {
+      "label": "Zone design",
+      "scope": "24 homeland zone plans",
+      "done": 24,
+      "total": 24,
+      "override": null,
+      "note": "Covenant layout briefs drafted; Dominion zone layouts, precise placements and terrain-level checks still need work.",
+      "completedStages": 2,
+      "stageCoverage": [
+        {
+          "done": 24,
+          "total": 24
+        },
+        {
+          "done": 24,
+          "total": 24
+        },
+        {
+          "done": 12,
+          "total": 24
+        },
+        {
+          "done": 0,
+          "total": 24
+        },
+        {
+          "done": 0,
+          "total": 24
+        }
+      ],
+      "assessment": "Every homeland zone has a quest and contact design. Dedicated settlement/service or geography briefs cover 12 Covenant zones; no equivalent separate full Dominion layout briefs verified in the story repository.",
+      "countLabel": "documented"
+    },
+    {
+      "label": "Shared campaign",
+      "scope": "Shared storyline and faction dialogue",
+      "done": 119,
+      "total": 119,
+      "override": null,
+      "note": "119 shared quest references drafted for Dominion; exhaustive branch and access review remains.",
+      "completedStages": 3,
+      "stageCoverage": [
+        {
+          "done": 119,
+          "total": 119
+        },
+        {
+          "done": 119,
+          "total": 119
+        },
+        {
+          "done": 119,
+          "total": 119
+        },
+        {
+          "done": 0,
+          "total": 119
+        },
+        {
+          "done": 0,
+          "total": 119
+        }
+      ],
+      "assessment": "Measured documentation coverage; unverified review stages receive no credit",
+      "countLabel": "documented"
+    }
+  ],
+  "races": [
+    [
+      "Covenant",
+      "Humans",
+      34
+    ],
+    [
+      "Covenant",
+      "Dwarves",
+      40
+    ],
+    [
+      "Covenant",
+      "Aelari",
+      34
+    ],
+    [
+      "Covenant",
+      "Korrath",
+      40
+    ],
+    [
+      "Dominion",
+      "Orcs",
+      60
+    ],
+    [
+      "Dominion",
+      "Vaelari",
+      48
+    ],
+    [
+      "Dominion",
+      "Vorrath",
+      55
+    ],
+    [
+      "Dominion",
+      "Halflings",
+      58
+    ]
+  ],
+  "stages": [
+    {
+      "label": "Concept approval",
+      "weight": 20
+    },
+    {
+      "label": "Detailed design",
+      "weight": 25
+    },
+    {
+      "label": "First authoring pass",
+      "weight": 25
+    },
+    {
+      "label": "Consistency and dependency review",
+      "weight": 20
+    },
+    {
+      "label": "Final sign-off",
+      "weight": 10
+    }
+  ],
+  "raceCompletedStages": 3,
+  "implementation": [
+    {
+      "label": "World population",
+      "scope": "Homeland test-zone coverage",
+      "done": 1,
+      "total": 24,
+      "override": null,
+      "status": "Populated test zone",
+      "note": "Millhaven is the current populated test zone. This is coverage of planned homelands, not completed playable-zone readiness."
+    },
+    {
+      "label": "Quest engine & content",
+      "scope": "Quest runtime and campaign integration",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Playable development slice",
+      "note": "Quest journals, objectives and rewards exist in prototype scope. Complete launch-campaign import and XP balance are separate."
+    },
+    {
+      "label": "NPCs & dialogue",
+      "scope": "Actor placement and interaction",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Prototype foundation available",
+      "note": "NPC population and interaction exist in authored test content. Full campaign actor placement and dialogue branches remain to be assessed."
+    },
+    {
+      "label": "Combat & character systems",
+      "scope": "Movement, combat, equipment and progression",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Playable development slice",
+      "note": "Movement and combat are available in development builds; class, encounter and progression breadth require separate measurement."
+    },
+    {
+      "label": "Multiplayer & persistence",
+      "scope": "Server authority, networking and saved characters",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Prototype foundation available",
+      "note": "Multiplayer sessions, character persistence and server-owned gameplay are established in development scope. Production and scale testing remain open."
+    },
+    {
+      "label": "Zone editor & authoring",
+      "scope": "Terrain, scenery and content tools",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Development tools available",
+      "note": "Terrain and scenery authoring, NPC bindings and export exist. Production authoring and validation milestones need a separate baseline."
+    },
+    {
+      "label": "Client, interface & launcher",
+      "scope": "Client controls, interface and distribution",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Tester build foundation",
+      "note": "The launcher, native client and themed interface have development features. Broader platform and release readiness remain under assessment."
+    },
+    {
+      "label": "Playtesting & release readiness",
+      "scope": "Content QA and platform qualification",
+      "done": null,
+      "total": null,
+      "override": null,
+      "status": "Development testing underway",
+      "note": "Individual slices have documented verification. Production-scale readiness and complete campaign testing have not yet been scored."
+    }
+  ],
+  "implementationBasis": "Theia MMO current-status documentation and repository overview, reviewed 17 December 2026. Display only scoped verified counts; do not infer feature completion percentages from development-slice availability.",
+  "summary": {
+    "races": 8,
+    "homelandZones": 24,
+    "homelandQuestConcepts": 369,
+    "sharedQuestConcepts": 119
+  },
+  "raceOverrides": {}
+}
