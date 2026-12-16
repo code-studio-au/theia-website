@@ -33,13 +33,19 @@ const implementationPercentage = (metric: ImplementationMetric) =>
   metric.override ?? (metric.done !== null && metric.total !== null && metric.total > 0
     ? Math.round(metric.done / metric.total * 100) : null);
 const alliances = ['Covenant', 'Dominion'];
-const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
-  .format(new Date(progress.updated + 'T00:00:00Z'));
+const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
+  .format(new Date(date + 'T00:00:00Z'));
 ---
 <Base title="Development Progress" description="Follow the development of Theia's world, characters and story." image="images/story.webp">
   <header class="progress-hero ornate-rule" style={`--banner: url('${url('images/story.webp')}')`}>
     <div class="wrap"><h1>Development Progress</h1><p>Follow the creation of Theia's living world, one milestone at a time.</p>
-    <p class="updated">Last updated <time datetime={progress.updated}>{lastUpdated}</time></p></div>
+    <p class="updated">
+      {progress.updated === implementation.updated ? (
+        <>Last updated <time datetime={progress.updated}>{formatDate(progress.updated)}</time></>
+      ) : (
+        <>Narrative <time datetime={progress.updated}>{formatDate(progress.updated)}</time> · Implementation <time datetime={implementation.updated}>{formatDate(implementation.updated)}</time></>
+      )}
+    </p></div>
   </header>
   <div class="wrap progress-content">
     <div class="progress-tabs" role="tablist" aria-label="Development progress categories" hidden>
@@ -48,7 +54,7 @@ const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZo
     </div>
     <section id="panel-narrative" role="tabpanel" aria-labelledby="tab-narrative" tabindex="0">
     <section class="summary" aria-label="World planning in numbers">
-      <div><strong>{progress.summary.races}</strong><span>Playable races</span></div>
+      <div><strong>{progress.summary.races}</strong><span>Planned races</span></div>
       <div><strong>{progress.summary.homelandZones}</strong><span>Homeland zones</span></div>
       <div><strong>{progress.summary.homelandQuestConcepts}</strong><span>Homeland quest concepts</span></div>
       <div><strong>{progress.summary.sharedQuestConcepts}</strong><span>Shared quest concepts</span></div>
@@ -89,7 +95,7 @@ const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZo
     </section>
     <section id="panel-implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0">
       <h2>Game implementation</h2>
-      <p class="explanation">Follow progress towards Alpha, Beta and Release. Each milestone has its own acceptance criteria; percentages are relative to the next gate, not overall launch readiness. The segments represent stages, not equal amounts of work. Alpha and Beta scopes are approved. Checklist coverage is provisional pending end-to-end verification; newer local implementation changes are not yet included.</p>
+      <p class="explanation">Each bar shows provisional evidence for the next milestone. Alpha requires the complete Human journey through level 20, including Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. The playtest counts below describe the current build. The earlier checklist scores await a full review against the approved scopes.</p>
       <div class="metric-grid">
         {implementationMetrics.map(metric => {
           const value = implementationPercentage(metric);
@@ -97,7 +103,11 @@ const lastUpdated = new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZo
             <div class="metric-heading"><h3>{metric.label}</h3></div>
             <p class="scope">{metric.scope}</p>
             <MilestoneBar label={metric.label} gates={milestone.gates} {...implementationGates[metric.label]} provisional={true} />
-            {value !== null && <p class="count coverage-count">Test-zone coverage: <strong>{value}%</strong> · {metric.done} of {metric.total} homeland zones populated</p>}
+            {value !== null && <p class="count coverage-count">
+              <strong>{value}%</strong> · {metric.done} of {metric.total} {metric.label === 'World population'
+                ? 'homeland settings have a populated test hub'
+                : metric.scope}
+            </p>}
             <p class="implementation-status">{metric.status}</p><p>{metric.note}</p>
           </article>
         })}

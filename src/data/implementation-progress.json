@@ -5,16 +5,16 @@
     "Beta",
     "Release"
   ],
-  "basis": "Theia MMO current-status documentation and repository overview, reviewed 17 December 2026. Display only scoped verified counts; do not infer feature completion percentages from development-slice availability.",
+  "basis": "Theia MMO 1550d75d, Seven Roads R9 and Linux client 0.1.0.16, reviewed 17 December 2026. Test coverage counts distinct planned homeland settings with a populated settlement in the release. Milestone acceptance is assessed independently.",
   "metrics": [
     {
       "label": "World population",
-      "scope": "Homeland test-zone coverage",
-      "done": 2,
+      "scope": "Homeland test coverage",
+      "done": 6,
       "total": 24,
       "override": null,
-      "status": "Populated test zones",
-      "note": "Millhaven and Stoneford have documented populated development exports. This is coverage of planned homelands, not completed playable-zone readiness. The full quest chain and end-to-end travel remain unqualified."
+      "status": "Seven populated playtest regions",
+      "note": "Six regions include a planned homeland hub. The seventh is a frontier. Millhaven, Stoneford and Valecrown are represented. The required Alpha route through Tidehold still needs to be built and tested end to end."
     },
     {
       "label": "Quest engine & content",
@@ -22,8 +22,8 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Playable development slice",
-      "note": "Quest journals, objectives and rewards exist in prototype scope. Complete launch-campaign import and XP balance are separate."
+      "status": "32 journal quests in the playtest",
+      "note": "The latest client adds 23 quests and revises nine earlier ones. Only three titles match the Human campaign. Matching the full campaign to playable steps and verifying completion remain open."
     },
     {
       "label": "NPCs & dialogue",
@@ -31,8 +31,8 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Prototype foundation available",
-      "note": "NPC population and interaction exist in authored test content. Full campaign actor placement and dialogue branches remain to be assessed."
+      "status": "212 residents with dialogue",
+      "note": "The playtest includes 31 people with a recorded quest role. Residents at farms, work camps and in the capital also tell local stories. Full campaign roles and dialogue branches still need verification."
     },
     {
       "label": "Combat & character systems",
@@ -41,7 +41,7 @@
       "total": null,
       "override": null,
       "status": "Playable development slice",
-      "note": "Movement and combat are available in development builds; class, encounter and progression breadth require separate measurement."
+      "note": "The playtest has 21 enemy camps with named leaders and patrolling guards. Movement, combat and equipment are available. Progression through level 20 needs a complete playthrough."
     },
     {
       "label": "Multiplayer & persistence",
@@ -59,7 +59,7 @@
       "total": null,
       "override": null,
       "status": "Development tools available",
-      "note": "Terrain and scenery authoring, NPC bindings and export exist. Production authoring and validation milestones need a separate baseline."
+      "note": "The editor export includes 42 large stops with access tracks and 65 smaller stops. Full-route authoring and travel checks remain open."
     },
     {
       "label": "Client, interface & launcher",
@@ -67,8 +67,8 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Tester build foundation",
-      "note": "The launcher, native client and themed interface have development features. Broader platform and release readiness remain under assessment."
+      "status": "Linux launcher update tested",
+      "note": "The Linux upgrade from 0.1.0.15 to 0.1.0.16 was tested. A complete Human playthrough on each supported platform remains open."
     },
     {
       "label": "Playtesting & release readiness",
