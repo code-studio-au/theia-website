@@ -1,8 +1,8 @@
 {
-  "assessmentDate": "2026-12-17",
+  "assessmentDate": "2026-12-18",
   "status": "locked_scopes_alpha_evidence_reassessed_acceptance_pending",
   "alphaScope": "LOCKED: complete playable Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold; narrative quest/dialogue/zone continuity plus implemented end-to-end quests, NPCs, combat, progression, multiplayer, persistence, UI, client and launcher. All four zones mandatory.",
-  "scoring": "Alpha checklist evidence was reassessed against the locked scope on 17 December 2026; counts are provisional and not gate acceptance. Beta and Release requirements remain unassessed. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local uncommitted MMO changes are excluded.",
+  "scoring": "Alpha checklist evidence was reassessed against the locked scope on 18 December 2026; counts are provisional and not gate acceptance. Beta and Release requirements remain unassessed. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local uncommitted MMO changes are excluded.",
   "categories": {
     "Narrative & Lore": {
       "World history & lore": {
@@ -25,7 +25,7 @@
           },
           {
             "requirement": "Alpha-facing lore and terminology checked against playable slice",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Human 1–20 player-facing lore and terminology verified consistently across all four zones",
@@ -141,7 +141,7 @@
           },
           {
             "requirement": "Alpha alternative dialogue branches reviewed",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Alpha conversation review and runtime binding verified",
@@ -179,7 +179,7 @@
           },
           {
             "requirement": "Millhaven, Stoneford, Valecrown and Tidehold narrative zone plans and inter-zone transitions reviewed for full Human 1–20 route",
-            "documented": false
+            "documented": true
           }
         ],
         "beta": "Every zone required for Beta has access, settlements, services and encounter/contact placement briefs.",
@@ -201,11 +201,11 @@
           },
           {
             "requirement": "Alpha spoiler-free references reviewed",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Alpha shared-arc scope and dependencies signed off",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Human 1–20 campaign conclusion and transition to post-20 content documented without requiring shared 40–80 campaign completion",
