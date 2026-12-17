@@ -5,13 +5,13 @@
     "Beta",
     "Release"
   ],
-  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. Alpha evidence rechecked against the locked scope on 17 December 2026; milestone acceptance and Beta/Release checklists remain open.",
+  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. Alpha evidence rechecked against the locked scope on 18 December 2026; milestone acceptance and Beta/Release checklists remain open.",
   "narrative": {
     "World history & lore": {
       "completedGates": 0,
       "checks": {
         "Alpha": {
-          "evidenced": 4,
+          "evidenced": 5,
           "total": 6
         },
         "Beta": null,
@@ -55,7 +55,7 @@
       "completedGates": 0,
       "checks": {
         "Alpha": {
-          "evidenced": 3,
+          "evidenced": 4,
           "total": 6
         },
         "Beta": null,
@@ -66,7 +66,7 @@
       "completedGates": 0,
       "checks": {
         "Alpha": {
-          "evidenced": 4,
+          "evidenced": 5,
           "total": 6
         },
         "Beta": null,
@@ -77,7 +77,7 @@
       "completedGates": 0,
       "checks": {
         "Alpha": {
-          "evidenced": 4,
+          "evidenced": 6,
           "total": 6
         },
         "Beta": null,

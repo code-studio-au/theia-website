@@ -129,6 +129,12 @@ Sources: Theia-Story audit at `2be62cfcf45cac68de36979dd1bb7beef3c4e807`, Covena
 
 The internal R9 aggregate is retained as a distinct historical snapshot; R16's 192-quest results are recorded here and in implementation coverage, not inferred objective counts. The full R16 image gallery and client captures are generated locally and are not in the Git repositories. The current committed runtime overview map is included in the weekly news article.
 
+## Human Alpha source evidence review · 18 December 2026
+
+Source: Theia-Story review commit `b19ae030e99b62da430cb51dd721ba4d2ab83c31`; MMO R16 documentation and committed campaign/compiler sources at `ffbb85fe3bc6b609994911f93208b7cb70c7d46b`. The review compared 36 Human and transition quest scripts with 144 narrative stages, examined five explicit choice sets and the four location plans, and reconciled the shared handoff with creator-locked scope. Prior movement qualification and the creator's reported editor walkthrough support accessibility; no tests were re-run.
+
+Record five additional source-level Alpha checklist items: world lore/terminology review (5/6), alternative dialogue review (4/6), four-location narrative zone/transition review (5/6), and the spoiler-free shared-arc scope/dependency review (6/6). Shared campaign's full provisional checklist does **not** constitute milestone acceptance. Racial route, quest authoring, NPC identity/placement, comprehensive dialogue/implementation, and exact scene acceptance retain their outstanding checks. All `completedGates` remain zero; Beta/Release acceptance and coverage counts are unchanged. Detailed review and limits are kept in the story project, including the unavailable generated binding evidence, scene adaptations, and deferred balance. No plot details are published here.
+
 ## Automated playtest results
 
 The progress page omits the Seven Roads playtest results and R9 build details. The first snapshot covers the R9 catalogue shipped with Linux client 0.1.0.16. Two fresh characters each completed the 32 quests and 72 objectives in different orders. Both journals, inventories and XP totals matched after restarting the local simulation and PostgreSQL. Long journeys used accelerated travel.

@@ -70,7 +70,10 @@ test('local checks are separate from the recorded acceptance checklist', () => {
   }
   expect(milestones.narrative['Racial campaigns'].checks.Alpha.evidenced).toBe(5);
   expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(4);
-  expect(milestones.narrative['Shared campaign'].checks.Alpha.evidenced).toBe(4);
+  expect(milestones.narrative['World history & lore'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Homeland dialogue authoring'].checks.Alpha.evidenced).toBe(4);
+  expect(milestones.narrative['Zone design'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Shared campaign'].checks.Alpha.evidenced).toBe(6);
 });
 
 // Independent counts keep the Alpha slice, later campaign inventory and released jobs separate.
