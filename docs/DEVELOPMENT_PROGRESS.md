@@ -39,7 +39,7 @@ the grid highlights the first milestone still awaiting acceptance across that ta
 - **Acceptance** uses the evidenced checks divided by all checks for that
   milestone in `milestone-progress.json`. The three entries under `checks`
   are independent. A later review can start before earlier milestones close.
-  Only Alpha has a recorded checklist today. Beta and Release have proposed
+  Only Alpha has a recorded checklist today. The latest review rechecked that evidence against the locked scope; no gate has been accepted. Beta and Release have proposed
   requirements in [the criteria](MILESTONE_CRITERIA.json).
 - A grey striped **Pending** segment means there is no assessment. Use `null`
   until there is a defined denominator and a measured numerator. A measured
@@ -115,6 +115,19 @@ locked scope before changing the recorded evidence.
 MMO revision `1550d75d` and Linux client `0.1.0.16` supersede the initial 2/24 population snapshot above. Count a homeland once when the export contains its populated settlement. Three Human, one Dwarven and two Aelari settings meet this definition. The seventh region is a frontier outside the homeland denominator. Only three of the four required Alpha locations are represented.
 
 The 6/24 figure (25%) measures test coverage. The draft 4/7 world-population check count belongs to the separate milestone snapshot. The review adds no completed gates. Keep all provisional percentages unchanged pending the fresh assessment required by [the criteria](MILESTONE_CRITERIA.json). The 212 speakers and 32 quests have separate implementation counts. They add no narrative concepts, profile documents or approvals.
+
+## Editorial baseline and full Covenant R16 reassessment · 17 December 2026
+
+Sources: Theia-Story audit at `2be62cfcf45cac68de36979dd1bb7beef3c4e807`, Covenant and Dominion creator decisions of 17 December (editorial only); Theia MMO `dc4e5f322861007711732e0fae1d0c0f744f9401` full-realm merge and `ffbb85fe3bc6b609994911f93208b7cb70c7d46b` launcher merge, including the dated status, continent and qualification documents. Linux client 0.1.0.17 / launcher 0.1.22 download publish run 50043164157 completed successfully.
+
+- Both faction level 1–80 editorial baselines are accepted (8/8 racial routes). The 369 homeland drafts, 119 shared references, 31 profiles and planning denominators are unchanged. Exhaustive branch review, world lore inventory, placements and final authoring certification remain open; do not award the final-sign-off weight.
+- All 12 Covenant homeland settings have populated hubs and exported terrain, up from six. The other eight shared regions do not enter the 24-homeland denominator.
+- The full catalogue has 192 entries. Count only 148 homeland story concepts plus Q035–036, the two Human transition references, against the 497/590 campaign inventories. The other 42 local jobs are excluded. Both full simulations completed and recovered all 150 story-linked entries. The 148 homeland entries have giver and turn-in bindings (296/738 role assignments, not distinct NPCs); 584 speaking posts is a separate export count. Retain the earlier 43/43 scoped Human contacts count until a fresh distinct Alpha contact inventory is verified.
+- Four fresh opening-route simulations reached level 20 and recovered state; two additional full-catalogue simulations recovered journal and inventory. Count six of six local recovery runs, not multiplayer or hosted migration success. The native opening check remains one of two platforms; no progression beyond level 20 is credited.
+
+**Alpha evidence rechecked against locked scope:** Record the Human route and post-20 handoff documentation under Racial campaigns (5/6) and Shared campaign (4/6); the story-to-runtime Alpha quest ID mapping under Homeland quest authoring (4/6). Record the connected and populated four-zone world under World population (5/7) and the source-ref/prerequisite crosswalk under Quest engine & content (5/7), resolving the two formerly striped proposals. The adaptation mapping supports ID/dependency evidence only, not exact scene/reward/branch acceptance. Keep the other Alpha checklist items unchanged: no exhaustive lore, dialogue, contact, placement, native end-to-end, balance, repeatable authoring, supported-platform, party/reconnect or go/no-go qualification has been established. All completedGates remain zero. Beta and Release acceptance remain unassessed.
+
+The internal R9 aggregate is retained as a distinct historical snapshot; R16's 192-quest results are recorded here and in implementation coverage, not inferred objective counts. The full R16 image gallery and client captures are generated locally and are not in the Git repositories. The current committed runtime overview map is included in the weekly news article.
 
 ## Automated playtest results
 

@@ -5,23 +5,23 @@
     "Beta",
     "Release"
   ],
-  "basis": "Theia MMO 1550d75d, Seven Roads R9 and Linux client 0.1.0.16, reviewed 17 December 2026. Test coverage counts distinct planned homeland settings with a populated settlement in the release. Milestone acceptance is assessed independently.",
+  "basis": "Theia MMO full Covenant R16 at dc4e5f322861007711732e0fae1d0c0f744f9401, Linux Development client 0.1.0.17 and launcher 0.1.22 at ffbb85fe3bc6b609994911f93208b7cb70c7d46b; reviewed 17 December 2026. Local simulation and committed release evidence measure implementation coverage, not accepted milestones.",
   "metrics": [
     {
       "label": "World population",
       "scope": "Human starting zones, Tidehold and the wider homelands",
-      "done": 6,
+      "done": 12,
       "total": 24,
       "override": null,
-      "status": "Seven populated playtest regions",
-      "note": "Six R9 regions include a planned homeland hub. The seventh is a frontier. The Human route in this build covers Millhaven, Stoneford and Valecrown. Alpha also requires Tidehold.",
+      "status": "Twenty-region Covenant development realm",
+      "note": "All 12 Covenant homeland hubs and eight shared regions are populated in the full realm. Dominion remains outside this export.",
       "coverage": {
         "subject": "Populated locations",
         "done": 4,
         "total": 4,
         "unit": "locations populated and connected",
-        "detail": "The Human route reaches Tidehold docks. Six homeland hubs are populated across Human, Dwarven and Aelari territory. A continuous client journey with saved progress still needs testing.",
-        "pendingChecks": 1
+        "detail": "Millhaven, Stoneford, Valecrown and Tidehold are populated and connected. The controller independently checked the roads; a continuous native multiplayer journey is still open.",
+        "pendingChecks": 0
       }
     },
     {
@@ -30,15 +30,15 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Human campaign review underway",
-      "note": "To count towards Alpha, a playable quest must follow the Human story plan. We check the characters, objectives and prerequisites, even when the titles match.",
+      "status": "Four Covenant opening campaigns adapted",
+      "note": "The R16 catalogue includes 148 homeland concepts and two Human transition quests mapped to story references. The rest are local prototype and optional jobs; the adapters do not implement every story event literally.",
       "coverage": {
         "subject": "Campaign quests",
         "done": 36,
         "total": 36,
         "unit": "quests in the Human route to Tidehold",
-        "detail": "The draft includes 36 Human and transition quests, three Dwarven quests and four Aelari quests. A fresh character finished the 21 required Human quests in simulation.",
-        "pendingChecks": 1
+        "detail": "All 36 Human and transition quests are included; all four opening itineraries and two complete 192-quest simulations passed. Continuous native play and exact story-event and reward acceptance remain open.",
+        "pendingChecks": 0
       }
     },
     {
@@ -47,14 +47,15 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "212 residents with dialogue",
-      "note": "R9 includes 31 people with a recorded quest role. Residents at farms, work camps and in the capital also tell local stories. Full campaign roles and dialogue branches still need verification.",
+      "status": "584 speaking posts in the full realm",
+      "note": "The 584 posts may represent travelling characters at multiple locations. All 148 homeland quests have mapped giver and turn-in roles; this counts role assignments, not unique people.",
       "coverage": {
         "subject": "Quest contacts",
         "done": 43,
         "total": 43,
         "unit": "scripted Human quest contacts placed",
-        "detail": "Both runs covered all 116 Human dialogue interactions. Across the homelands, 41 quests have both a giver and a turn-in contact placed with dialogue."
+        "detail": "The earlier 43 distinct Human campaign contacts remain the independently assessed Alpha contact count. The R16 compiler binds each of 148 Covenant homeland quests to giver and turn-in dialogue posts; full contact and conditional QA remain open.",
+        "pendingChecks": 0
       }
     },
     {
@@ -63,14 +64,15 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Playable development slice",
-      "note": "R9 has 21 enemy camps with named leaders and patrolling guards. Movement, combat and equipment are available. Progression through level 20 needs a complete playthrough.",
+      "status": "Four racial progression routes tested",
+      "note": "Fresh Human, Dwarf, Aelari and Korrath characters each reached level 20 at 9,650 development XP. Dwarven and Korrath encounter pacing and production balance still need review.",
       "coverage": {
         "subject": "Level progression",
         "done": 19,
         "total": 19,
         "unit": "level gains demonstrated from 1 to 20",
-        "detail": "The required route reached level 20 using development XP values. Encounter difficulty, rewards and respawns still need a full balance pass."
+        "detail": "All four opening itineraries reached level 20 using development thresholds. Continuous native play and full encounter, reward and death/respawn balance remain open.",
+        "pendingChecks": 0
       }
     },
     {
@@ -79,14 +81,15 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Prototype foundation available",
-      "note": "The server manages multiplayer sessions and character saves. We still need to test players questing together, disconnecting and rejoining throughout the Human campaign.",
+      "status": "Six local character recoveries recorded",
+      "note": "Four opening-route characters retained state after PostgreSQL restart. Two full-catalogue runs also restored journal and inventory. This is solo simulation evidence, not party or hosted migration acceptance.",
       "coverage": {
         "subject": "Save recovery",
-        "done": 3,
-        "total": 3,
+        "done": 6,
+        "total": 6,
         "unit": "solo saves restored after a restart",
-        "detail": "Each restart preserved the journal, inventory and XP. Both full runs saved all 43 campaign completions. Party questing and reconnects still need testing."
+        "detail": "Six local fresh-character runs restored state after restart, including two with all 192 quest completions. Hosted legacy reward migration and party play remain open.",
+        "pendingChecks": 0
       }
     },
     {
@@ -95,14 +98,15 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Development tools available",
-      "note": "The editor export includes 42 large stops with access tracks and 65 smaller stops. Full-route authoring and travel checks remain open.",
+      "status": "20-region export with 9 entry points",
+      "note": "The full Covenant realm has 610,310 scenery placements, 508 lights and 192 landmarks. All 12 homeland zones are included.",
       "coverage": {
         "subject": "Exported locations",
         "done": 9,
         "total": 9,
         "unit": "starting locations exported with matching quests",
-        "detail": "The movement tests covered 124 roads in both directions and approaches to 245 contacts. The full authoring workflow still needs review."
+        "detail": "Five capital and three alternate homeland starts match the base export except for spawn. Controller tests passed 278 roads, 110 other routes, 584 contact approaches, ten quest markers and five escorts.",
+        "pendingChecks": 0
       }
     },
     {
@@ -111,14 +115,15 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Linux launcher update tested",
-      "note": "The Linux upgrade from 0.1.0.15 to 0.1.0.16 was tested. A complete Human playthrough on each supported platform remains open.",
+      "status": "Linux client 0.1.0.17 and launcher 0.1.22 published",
+      "note": "The latest signed downloads deployed successfully. Local launcher extraction and verification plus rollback passed; the full Linux native playthrough and Windows are unverified.",
       "coverage": {
         "subject": "Desktop clients",
         "done": 1,
         "total": 2,
         "unit": "platforms tested on the opening quest",
-        "detail": "On Linux the game accepted the quest and recorded the first conversation. Windows and a complete launcher playthrough remain open."
+        "detail": "The native Linux client opened the map and accepted the opening Human quest with keyboard travel and dialogue credit. Windows and a complete launcher-to-finale playthrough are not verified.",
+        "pendingChecks": 0
       }
     },
     {
@@ -127,24 +132,25 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Development testing underway",
-      "note": "Automated quest checks cover the local simulation. The full campaign still needs testing through the launcher and game interface on each supported platform.",
+      "status": "Full R16 local catalogue exercised twice",
+      "note": "The two 192-quest simulations used direct travel between objectives and covered 26 answers at 13 branching stages. Local testing does not establish hosted multiplayer or release readiness.",
       "coverage": {
         "subject": "Quest automation",
-        "done": 75,
-        "total": 75,
+        "done": 192,
+        "total": 192,
         "unit": "journal quests completed in both full runs",
-        "detail": "Both runs used accelerated travel and took different dialogue branches. The next step is a continuous multiplayer playthrough on each supported client."
+        "detail": "Both full runs completed the 192-quest catalogue and restored the journal and inventory. Independent controller navigation and a native opening check passed; end-to-end human play and Windows remain open.",
+        "pendingChecks": 0
       }
     }
   ],
-  "localBuild": "Seven Roads campaign draft",
+  "localBuild": "Full Covenant R16 development realm",
   "localCampaign": {
-    "boundQuests": 43,
-    "completedInBothRuns": 43,
-    "savedInBothRuns": 43,
-    "homelandContactAssignments": 82,
-    "populatedHomelands": 6,
-    "exportedHomelands": 6
+    "boundQuests": 150,
+    "completedInBothRuns": 150,
+    "savedInBothRuns": 150,
+    "homelandContactAssignments": 296,
+    "populatedHomelands": 12,
+    "exportedHomelands": 12
   }
 }
