@@ -3,6 +3,8 @@ title: "Development Update: Covenant Story Review and Quest Progress"
 description: "The Human opening story review is aligned, four Covenant homeland finales are mapped, and the shared summons awaits race-aware quest admission."
 date: 2026-12-18
 category: Development
+image: images/covenant-high-city.webp
+imageAlt: "Concept art of the Covenant coastal capital and harbour"
 draft: false
 ---
 
