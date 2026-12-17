@@ -65,7 +65,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section aria-labelledby="race-progress">
       <h2 id="race-progress">Racial campaigns</h2>
-      <p class="explanation">Each of the eight races has a documented path from level 1 to 80. Counts below cover unique homeland quest concepts, not shared campaign content.</p>
+      <p class="explanation">Both the Covenant and Dominion level 1–80 campaign editorial baselines are approved ({progress.editorialBaseline.approvedRaces} of {progress.editorialBaseline.totalRaces} racial routes). Full conditional dialogue, lore consistency and final production authoring checks remain open. Counts below cover unique homeland quest concepts, not shared campaign content.</p>
       <div class="alliance-grid">
         {alliances.map(alliance => <article class="alliance">
           <h3><img src={url(alliance === 'Covenant' ? 'ui/crest.png' : 'ui/dominion-crest.webp')} alt="" width="40" height="40" />{alliance}</h3>
@@ -80,7 +80,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section id="panel-implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0">
       <h2>Game implementation</h2>
-      <p class="explanation">Coverage counts work in the local build. Acceptance tracks review checks for each milestone.</p>
+      <p class="explanation">Coverage counts work in the local build and published Linux release where evidenced. Acceptance tracks review checks for each milestone. The full Covenant development realm includes all four opening campaigns; native end-to-end multiplayer and Windows still need qualification.</p>
       <ol class="gate-axis" aria-label="Development milestones">
         {roadmap.map((gate, index) => <li aria-current={index === nextGate(implementationGates) ? 'step' : undefined}>{gate}</li>)}
       </ol>

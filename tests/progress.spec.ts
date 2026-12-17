@@ -60,15 +60,17 @@ test('later reviews distinguish unassessed, measured and accepted milestones', (
 
 test('local checks are separate from the recorded acceptance checklist', () => {
   expect(implementationData.metrics.map(({ coverage }) => [coverage.done, coverage.total])).toEqual([
-    [4, 4], [36, 36], [43, 43], [19, 19], [3, 3], [9, 9], [1, 2], [75, 75],
+    [4, 4], [36, 36], [43, 43], [19, 19], [6, 6], [9, 9], [1, 2], [192, 192],
   ]);
   const proposals = implementationData.metrics.filter(metric => metric.coverage.pendingChecks);
-  expect(proposals.map(metric => metric.label)).toEqual(['World population', 'Quest engine & content']);
-  for (const metric of proposals) {
-    const saved = milestones.implementation[metric.label as keyof typeof milestones.implementation].checks.Alpha;
-    expect(acceptanceScore(saved, false)?.value).toBe(57);
-    expect(Math.round(100 * (saved.evidenced + metric.coverage.pendingChecks!) / saved.total)).toBe(71);
+  expect(proposals).toHaveLength(0);
+  for (const label of ['World population', 'Quest engine & content'] as const) {
+    expect(milestones.implementation[label].checks.Alpha).toEqual({ evidenced: 5, total: 7 });
+    expect(acceptanceScore(milestones.implementation[label].checks.Alpha, false)?.value).toBe(71);
   }
+  expect(milestones.narrative['Racial campaigns'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(4);
+  expect(milestones.narrative['Shared campaign'].checks.Alpha.evidenced).toBe(4);
 });
 
 // Independent counts keep the Alpha slice, later campaign inventory and released jobs separate.
@@ -80,14 +82,14 @@ const coverageCounts: Record<string, ([number, number] | null)[]> = {
   'Homeland dialogue authoring': [[34, 34], [369, 369], [369, 369]],
   'Zone design': [[3, 3], [24, 24], [24, 24]],
   'Shared campaign': [[2, 2], [26, 26], [119, 119]],
-  'World population': [[4, 4], [6, 24], [6, 24]],
-  'Quest engine & content': [[36, 36], [43, 497], [43, 590]],
-  'NPCs & dialogue': [[43, 43], [82, 738], [82, 738]],
+  'World population': [[4, 4], [12, 24], [12, 24]],
+  'Quest engine & content': [[36, 36], [150, 497], [150, 590]],
+  'NPCs & dialogue': [[43, 43], [296, 738], [296, 738]],
   'Combat & character systems': [[19, 19], [19, 39], [19, 79]],
-  'Multiplayer & persistence': [[3, 3], [43, 497], [43, 590]],
-  'Zone editor & authoring': [[9, 9], [6, 24], [6, 24]],
+  'Multiplayer & persistence': [[6, 6], [150, 497], [150, 590]],
+  'Zone editor & authoring': [[9, 9], [12, 24], [12, 24]],
   'Client, interface & launcher': [[1, 2], null, null],
-  'Playtesting & release readiness': [[75, 75], [43, 497], [43, 590]],
+  'Playtesting & release readiness': [[192, 192], [150, 497], [150, 590]],
 };
 
 test('each coverage and acceptance bar shows Alpha, Beta and Release independently', async ({ page }) => {
@@ -161,6 +163,7 @@ test('development progress switches independent tabs on desktop and mobile', asy
     await expect(narrativePanel).toBeVisible();
     await expect(implementationPanel).toBeHidden();
     await expect(narrativePanel.locator('.gate-chart')).toHaveCount(7);
+    await expect(narrativePanel).toContainText('campaign editorial baselines are approved (8 of 8 racial routes)');
     await expect(narrativePanel.locator('.gate-axis [aria-current="step"]')).toHaveText('Alpha');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `narrative ${width}px`).toBe(true);
     await implementation.click();
@@ -177,8 +180,8 @@ test('development progress switches independent tabs on desktop and mobile', asy
     const topic = implementationPanel.getByRole('group', {name: 'Quest engine & content', exact: true});
     await topic.locator('summary').click();
     await expect(topic.locator('dt')).toHaveText(['Alpha', 'Beta', 'Release']);
-    await expect(topic.locator('details')).toContainText('43 of 497 identified campaign quests');
-    await expect(topic.locator('details')).toContainText('43 of 590 identified campaign quests');
+    await expect(topic.locator('details')).toContainText('150 of 497 identified campaign quests');
+    await expect(topic.locator('details')).toContainText('150 of 590 identified campaign quests');
     await expect(topic.locator('details')).toContainText(criteria.categories.Implementation['Quest engine & content'].beta);
     await expect(topic.locator('details')).toContainText(criteria.categories.Implementation['Quest engine & content'].release);
     await expect(page.getByRole('heading', { name: 'How to read this tracker' })).toHaveCount(0);
@@ -208,7 +211,7 @@ test('development progress switches independent tabs on desktop and mobile', asy
         };
       }));
     expect(proposals, `Inline proposed Alpha checks at ${width}px`).toEqual(
-      Array(2).fill({ start: 57, end: 71, sameRow: true }));
+      []);
     if (width > 760) {
       const tops = await implementationPanel.locator('.acceptance progress')
         .evaluateAll(elements => elements.map(el => el.getBoundingClientRect().top));

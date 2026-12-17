@@ -36,11 +36,11 @@
     },
     {
       "label": "Racial campaigns",
-      "scope": "Level 1\u201380 narrative routes",
+      "scope": "Level 1–80 narrative routes",
       "done": 8,
       "total": 8,
       "override": null,
-      "note": "Eight routes documented; full per-stage and regional consistency checks remain.",
+      "note": "Covenant and Dominion level 1–80 editorial baselines approved for all eight races. Detailed route, staging and conditional review remain.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -64,7 +64,7 @@
           "total": 8
         }
       ],
-      "assessment": "Measured documentation coverage; unverified review stages receive no credit",
+      "assessment": "Both faction baselines accepted on 17 December; final per-stage and per-route certification remains open. The Human route and Tidehold handoff are documented.",
       "countLabel": "documented"
     },
     {
@@ -73,7 +73,7 @@
       "done": 369,
       "total": 369,
       "override": null,
-      "note": "All 369 homeland quest concepts have matching first-pass sources; detailed per-stage consistency and final approvals are not fully certified.",
+      "note": "All 369 homeland quest concepts have matching first-pass sources. Both faction editorial baselines are accepted; exact per-stage consistency and final approvals remain open.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -153,7 +153,7 @@
       "done": 369,
       "total": 369,
       "override": null,
-      "note": "First-pass dialogue for all 369 homeland concepts; detailed alternative branches and full sign-off remain.",
+      "note": "First-pass dialogue for all 369 homeland concepts is accepted as the narrative baseline. Exhaustive conditional branches and final script sign-off remain open.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -177,7 +177,7 @@
           "total": 369
         }
       ],
-      "assessment": "148 Covenant and 221 Dominion unique homeland quest IDs confirmed. Faction and shared dialogue are outside this denominator.",
+      "assessment": "148 Covenant and 221 Dominion homeland quest IDs; editorial baseline accepted for both factions. No exhaustive dialogue-branch audit.",
       "countLabel": "documented"
     },
     {
@@ -219,7 +219,7 @@
       "done": 119,
       "total": 119,
       "override": null,
-      "note": "119 shared quest references drafted for Dominion; exhaustive branch and access review remains.",
+      "note": "Both faction variants of the shared campaign have approved editorial baselines. The 119 Dominion references were reviewed at source level; full conditional/access verification remains.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -243,7 +243,7 @@
           "total": 119
         }
       ],
-      "assessment": "Measured documentation coverage; unverified review stages receive no credit",
+      "assessment": "Source-level continuity and editorial sign-off recorded; the final exhaustive consistency and branch check is not yet certified.",
       "countLabel": "documented"
     }
   ],
@@ -332,5 +332,13 @@
     "humanZonePlans": 3,
     "sharedDraftsThrough40": 26,
     "handoffDrafts": 2
+  },
+  "editorialBaseline": {
+    "approvedFactions": 2,
+    "totalFactions": 2,
+    "approvedRaces": 8,
+    "totalRaces": 8,
+    "scope": "Level 1–80 campaign editorial baseline",
+    "status": "approved_baseline_not_final_certification"
   }
 }

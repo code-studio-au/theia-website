@@ -1,8 +1,8 @@
 {
   "assessmentDate": "2026-12-17",
-  "status": "locked_scopes_assessment_pending_end_to_end_verification",
+  "status": "locked_scopes_alpha_evidence_reassessed_acceptance_pending",
   "alphaScope": "LOCKED: complete playable Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold; narrative quest/dialogue/zone continuity plus implemented end-to-end quests, NPCs, combat, progression, multiplayer, persistence, UI, client and launcher. All four zones mandatory.",
-  "scoring": "Current checklist counts are historical draft evidence snapshots and MUST be rebaselined against the locked Alpha and Beta scopes before publishing updated gate percentages. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local unpushed MMO changes are excluded until committed and assessed.",
+  "scoring": "Alpha checklist evidence was reassessed against the locked scope on 17 December 2026; counts are provisional and not gate acceptance. Beta and Release requirements remain unassessed. Score Narrative & Lore and Implementation independently; unverified work earns no credit. Local uncommitted MMO changes are excluded.",
   "categories": {
     "Narrative & Lore": {
       "World history & lore": {
@@ -59,7 +59,7 @@
           },
           {
             "requirement": "Human 1–20 main campaign documented end to end from Millhaven through Tidehold, including prerequisites and completion",
-            "documented": false
+            "documented": true
           }
         ],
         "beta": "Routes for all races in the approved Beta scope have coherent quest dependencies and transitions.",
@@ -81,7 +81,7 @@
           },
           {
             "requirement": "Alpha quest IDs matched to executable content",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Alpha quest chain handoff and final authoring review",
@@ -209,7 +209,7 @@
           },
           {
             "requirement": "Human 1–20 campaign conclusion and transition to post-20 content documented without requiring shared 40–80 campaign completion",
-            "documented": false
+            "documented": true
           }
         ],
         "beta": "Shared quest chapters in Beta have aligned faction variants and dependency/access reviews.",
@@ -245,7 +245,7 @@
           },
           {
             "requirement": "All four Human 1–20 zones accessible, populated and connected in a playable build",
-            "documented": false
+            "documented": true
           }
         ],
         "beta": "Populate all zones in the approved Beta world scope and validate routes and encounters.",
@@ -271,7 +271,7 @@
           },
           {
             "requirement": "Canonical Alpha quest IDs and dependencies crosswalked",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Full Alpha quest chain run through and accepted",

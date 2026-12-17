@@ -110,3 +110,8 @@ The homepage uses seven new painterly illustrations in `public/images/home/`: `h
 The homepage Story section reuses `public/images/story/anchor-mystery.webp`. The recently refreshed news images, gold-and-navy pillar icons and Theia logo remain in use. The new hero is also the homepage social-sharing image and preload target. Older shared art remains available for other pages. Existing responsive layouts and CSS shading remain separate from the new artwork.
 
 All project artwork and brand assets retain their original ownership. The repository does not grant a blanket third-party reuse license.
+
+
+## Covenant realm R16 development update · 17 December 2026
+
+`public/images/news/covenant-realm-r16-map.png` is an unmodified 2000 × 2000 PNG exported for the game map, copied from `theia-mmo` commit `ffbb85fe3bc6b609994911f93208b7cb70c7d46b`, path `release/theia/zone-map/overview.png` (identical Git blob `dce4e8bf418aae58f79e743c666db2430d3098e3`). It is release content, not an AI reconstruction or a live gameplay screenshot. The existing Sidekick race lineup (4 December) is reused and dated in its caption; the cover is existing concept art.
