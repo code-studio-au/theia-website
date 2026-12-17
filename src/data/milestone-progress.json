@@ -5,114 +5,174 @@
     "Beta",
     "Release"
   ],
-  "scope": "Locked Alpha: complete Human 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta: all eight races 1–40. Figures reflect evidence currently recorded in draft checklist; full-route acceptance remains unverified.",
+  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. The draft checklist has evidence for Alpha only. Full-route acceptance remains unverified.",
   "narrative": {
     "World history & lore": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 67,
-      "evidenced": 4,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Racial campaigns": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 67,
-      "evidenced": 4,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Homeland quest authoring": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 50,
-      "evidenced": 3,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 3,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Named quest NPC development": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 50,
-      "evidenced": 3,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 3,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Homeland dialogue authoring": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 50,
-      "evidenced": 3,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 3,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Zone design": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 67,
-      "evidenced": 4,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Shared campaign": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 50,
-      "evidenced": 3,
-      "total": 6
+      "checks": {
+        "Alpha": {
+          "evidenced": 3,
+          "total": 6
+        },
+        "Beta": null,
+        "Release": null
+      }
     }
   },
   "implementation": {
     "World population": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Quest engine & content": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "NPCs & dialogue": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Combat & character systems": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Multiplayer & persistence": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Zone editor & authoring": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Client, interface & launcher": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 57,
-      "evidenced": 4,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 4,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     },
     "Playtesting & release readiness": {
-      "gateIndex": 0,
       "completedGates": 0,
-      "percentage": 43,
-      "evidenced": 3,
-      "total": 7
+      "checks": {
+        "Alpha": {
+          "evidenced": 3,
+          "total": 7
+        },
+        "Beta": null,
+        "Release": null
+      }
     }
   }
 }

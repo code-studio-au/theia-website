@@ -4,34 +4,17 @@ import { url } from '../lib/site';
 import progress from '../data/story-progress.json';
 import implementation from '../data/implementation-progress.json';
 import milestone from '../data/milestone-progress.json';
+import { narrativeCoverage, implementationCoverage, type Review } from '../lib/milestone-coverage';
+import criteria from '../../docs/MILESTONE_CRITERIA.json';
 import MilestoneBar from '../components/MilestoneBar.astro';
-interface Gate {gateIndex:number; completedGates:number; percentage:number|null; evidenced:number; total:number}
-const narrativeGates: Record<string,Gate> = milestone.narrative;
-const implementationGates: Record<string,Gate> = milestone.implementation;
-interface Coverage { done: number; total: number }
-interface ReviewCheck extends Coverage { label: string; weight: number }
-interface Metric { label: string; scope: string; done: number | null; total: number | null; override: number | null; note: string; assessment: string; countLabel: string; completedStages: number | null; stageCoverage: Coverage[] | null; reviewSubchecks?: ReviewCheck[] }
-const metrics: Metric[] = progress.metrics;
-const percentage = (metric: Metric) => {
-  if (metric.override !== null) return metric.override;
-  if (metric.stageCoverage) {
-    const review = metric.reviewSubchecks;
-    const value = metric.stageCoverage.reduce((sum, stage, index) => sum +
-      (index === 3 && review ? review.reduce((subtotal, check) => subtotal + check.weight * check.done / check.total, 0) :
-      progress.stages[index].weight * stage.done / stage.total), 0);
-    return Math.round(value);
-  }
-  return metric.completedStages !== null
-    ? progress.stages.slice(0, metric.completedStages).reduce((sum, stage) => sum + stage.weight, 0) : null;
-};
-const raceDefault = progress.stages.slice(0, progress.raceCompletedStages).reduce((sum, stage) => sum + stage.weight, 0);
-const raceOverrides: Record<string, number> = progress.raceOverrides;
-const racePercentage = (race: string) => raceOverrides[race] ?? raceDefault;
-interface ImplementationMetric { label: string; scope: string; done: number | null; total: number | null; override: number | null; note: string; status: string }
-const implementationMetrics: ImplementationMetric[] = implementation.metrics;
-const implementationPercentage = (metric: ImplementationMetric) =>
-  metric.override ?? (metric.done !== null && metric.total !== null && metric.total > 0
-    ? Math.round(metric.done / metric.total * 100) : null);
+type Criteria = Record<string, { beta: string; release: string }>;
+const narrativeCriteria: Criteria = criteria.categories['Narrative & Lore'];
+const implementationCriteria: Criteria = criteria.categories.Implementation;
+const narrativeGates: Record<string, Review> = milestone.narrative;
+const implementationGates: Record<string, Review> = milestone.implementation;
+const implementationMetrics = implementation.metrics;
+const roadmap = ['Start', ...milestone.gates];
+const nextGate = (gates: Record<string, Review>) => Math.min(...Object.values(gates).map(gate => gate.completedGates)) + 1;
 const alliances = ['Covenant', 'Dominion'];
 const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyle: 'long', timeZone: 'UTC' })
   .format(new Date(date + 'T00:00:00Z'));
@@ -61,21 +44,23 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section aria-labelledby="story-progress">
       <h2 id="story-progress">Story &amp; world development</h2>
-      <p class="explanation">Milestone estimates are relative to the next development gate. Alpha requires the complete Human level 1–20 campaign across Millhaven, Stoneford, Valecrown and Tidehold. Beta requires all eight races through level 40. Checklist coverage is a provisional evidence snapshot, not confirmation of playable milestone acceptance.</p>
+      <p class="explanation">Coverage counts the drafts and plans for each milestone. Acceptance shows how many review checks have evidence. Scores are provisional. Stripes mark a pending assessment.</p>
+      <ol class="gate-axis" aria-label="Development milestones">
+        {roadmap.map((gate, index) => <li aria-current={index === nextGate(narrativeGates) ? 'step' : undefined}>{gate}</li>)}
+      </ol>
       <div class="metric-grid">
-        {metrics.map(metric => {
-          const value = percentage(metric);
-          return <article class="metric">
-            <div class="metric-heading"><h3>{metric.label}</h3></div>
-            <p class="scope">{metric.scope}</p>
-            <MilestoneBar label={metric.label} gates={milestone.gates} {...narrativeGates[metric.label]} provisional={true} />
-            {value !== null ? <><p class="count">Overall authoring maturity: {value}%</p>
-              {metric.done !== null && metric.total !== null && <p class="count">{metric.done} of {metric.total} {metric.countLabel}</p>}</> :
-              <p class="unscored">Assessment pending</p>}
-            <p>{metric.note}</p>
-            <p class="count">{metric.assessment}</p>
+        {progress.metrics.map(metric => (
+          <article class="metric">
+            <h3 class="metric-heading">{metric.label}</h3>
+            <MilestoneBar
+              label={metric.label}
+              gates={milestone.gates}
+              coverage={narrativeCoverage(metric)}
+              criteria={narrativeCriteria[metric.label]}
+              {...narrativeGates[metric.label]}
+            />
           </article>
-        })}
+        ))}
       </div>
     </section>
     <section aria-labelledby="race-progress">
@@ -86,7 +71,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
           <h3><img src={url(alliance === 'Covenant' ? 'ui/crest.png' : 'ui/dominion-crest.webp')} alt="" width="40" height="40" />{alliance}</h3>
           <div class="race-table">
             {progress.races.filter(row=>row[0]===alliance).map(row => <div class="race">
-              <div><strong>{row[1]}</strong><span>{row[2]} quest concepts</span></div><div class="race-status">Authoring maturity · {racePercentage(String(row[1]))}%</div>
+              <strong>{row[1]}</strong><span>{row[2]} quest concepts</span>
             </div>)}
           </div>
         </article>)}
@@ -95,29 +80,27 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section id="panel-implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0">
       <h2>Game implementation</h2>
-      <p class="explanation">Each bar shows provisional evidence for the next milestone. Alpha requires the complete Human journey through level 20, including Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. The playtest counts below describe the current build. The earlier checklist scores await a full review against the approved scopes.</p>
+      <p class="explanation">Coverage counts work in the local build. Acceptance tracks review checks for each milestone.</p>
+      <ol class="gate-axis" aria-label="Development milestones">
+        {roadmap.map((gate, index) => <li aria-current={index === nextGate(implementationGates) ? 'step' : undefined}>{gate}</li>)}
+      </ol>
       <div class="metric-grid">
-        {implementationMetrics.map(metric => {
-          const value = implementationPercentage(metric);
-          return <article class="metric">
-            <div class="metric-heading"><h3>{metric.label}</h3></div>
-            <p class="scope">{metric.scope}</p>
-            <MilestoneBar label={metric.label} gates={milestone.gates} {...implementationGates[metric.label]} provisional={true} />
-            {value !== null && <p class="count coverage-count">
-              <strong>{value}%</strong> · {metric.done} of {metric.total} {metric.label === 'World population'
-                ? 'homeland settings have a populated test hub'
-                : metric.scope}
-            </p>}
-            <p class="implementation-status">{metric.status}</p><p>{metric.note}</p>
+        {implementationMetrics.map(metric => (
+          <article class="metric">
+            <h3 class="metric-heading">{metric.label}</h3>
+            <MilestoneBar
+              label={metric.label}
+              gates={milestone.gates}
+              coverage={implementationCoverage(metric)}
+              subject={metric.coverage.subject}
+              criteria={implementationCriteria[metric.label]}
+              pendingChecks={metric.coverage.pendingChecks}
+              {...implementationGates[metric.label]}
+            />
           </article>
-        })}
+        ))}
       </div>
     </section>
-    <aside class="callout">
-      <h2>How to read this tracker</h2>
-      <p>Story plans and first-pass dialogue are authoring milestones. They do not mean that the quests, characters, zones or encounters are playable yet. Detailed dialogue, XP, travel connections and implementation are reviewed separately.</p>
-      <p class="note">Separate overall narrative authoring estimates award credit for completed stages: {progress.stages.map(stage => `${stage.label} (${stage.weight}%)`).join(", ")}. Figures are editorial assessments, not release forecasts. Counts represent planned content and may change.</p>
-    </aside>
   </div>
 </Base>
 <script>
@@ -157,9 +140,9 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
   .progress-tabs button{flex:1;min-width:0;background:#061c2c;color:var(--muted);font-family:var(--display);font-size:clamp(16px,2.4vw,23px);padding:15px 12px;border:1px solid #a879356e;border-bottom:0}
   .progress-tabs button[aria-selected="true"]{color:var(--gold);background:#0b2a3e;box-shadow:inset 0 -3px 0 var(--gold)}
   .progress-tabs button:hover{color:var(--gold)}
-  .coverage-count strong{color:var(--gold)}
-  .implementation-status{color:var(--gold);font-weight:600;margin-top:12px}
-
+  .gate-axis{display:flex;gap:10px;align-items:center;font:600 14px var(--display);color:var(--muted);list-style:none;padding:0;margin:0 0 18px}
+  .gate-axis li[aria-current]{color:var(--gold)}
+  .gate-axis li+li::before{content:"›";color:var(--muted);margin-right:10px}
   .progress-hero{padding:64px 0 48px;background:linear-gradient(180deg,#031725a8,#031725f0),var(--banner) center/cover;text-align:center}
   h1{font:400 clamp(32px,5vw,58px)/1.15 var(--display);color:#ffdda0;margin-bottom:14px}
   .progress-hero p{font-size:22px;color:var(--white)}
@@ -173,23 +156,19 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
   h2{font:400 clamp(24px,3vw,32px) var(--display);color:var(--gold);margin-bottom:8px}
   .explanation{color:var(--muted);max-width:780px;margin-bottom:20px}
   .metric-grid,.alliance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:40px}
-  .metric-heading{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-  .metric-heading h3{font-size:21px;min-width:0;overflow-wrap:anywhere}
-  .metric-heading strong{font:400 23px var(--display);color:var(--gold);white-space:nowrap}
-  .scope,.count,.unscored,.race span{color:var(--muted);font-size:15px}
-  progress{display:block;width:100%;height:10px;border:1px solid #796534;background:#041725;appearance:none;accent-color:var(--gold);margin:12px 0 7px}
-  progress::-webkit-progress-bar{background:#041725}
-  progress::-webkit-progress-value{background:linear-gradient(90deg,#a87935,#edc777)}
-  progress::-moz-progress-bar{background:#edc777}
-  .metric>p:last-child{margin-top:10px}
-  .unscored{margin:12px 0 7px;font-style:italic}
+  @supports (grid-template-rows:subgrid) {
+    @media(min-width:761px) {
+      .metric-grid{row-gap:0;margin-bottom:24px}
+      .metric{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:16px}
+    }
+  }
+  .metric-heading{font-size:21px;min-width:0;overflow-wrap:anywhere}
+  .race span{color:var(--muted);font-size:15px}
   .alliance h3{display:flex;align-items:center;gap:12px;font:400 24px var(--display);color:var(--gold);border-bottom:1px solid #a879356e;padding-bottom:14px;margin-bottom:6px}
   .alliance h3 img{object-fit:contain}
-  .race{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #a8793533}
-  .race>div:first-child{display:flex;flex-direction:column}
-  .race-status{font-size:15px;color:var(--muted)}
-  .race-status progress{margin:5px 0}
-  .callout p{max-width:850px;margin-top:8px}
+  .race{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid #a8793533}
+  .progress-content > section > :last-child{margin-bottom:0}
+  @media(max-width:380px){.metric{padding-inline:10px}}
   @media(max-width:760px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid,.alliance-grid{grid-template-columns:1fr}.progress-content{width:90%}}
-  @media(max-width:420px){.progress-tabs button{font-size:15px;padding:12px 5px}.metric-heading strong{font-size:18px}.metric-heading h3{font-size:19px}.race{grid-template-columns:1fr}}
+  @media(max-width:420px){.progress-tabs button{font-size:15px;padding:12px 5px}.gate-axis{gap:6px;font-size:12px}.gate-axis li+li::before{margin-right:6px}.metric-heading{font-size:19px}}
 </style>

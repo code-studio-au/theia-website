@@ -1,6 +1,6 @@
 # Development progress tracker
 
-The public /progress/ page has separate Narrative & Lore and Implementation tabs. It uses separate versioned `src/data/story-progress.json` and `src/data/implementation-progress.json` snapshots. Edit the appropriate file for the next update; the page is static and does not fetch repository data at runtime.
+The public /progress/ page has separate Narrative & Lore and Implementation tabs. It uses separate versioned `src/data/story-progress.json` and `src/data/implementation-progress.json` snapshots. The page reads review counts from `src/data/milestone-progress.json`. The [automated playtest results](#automated-playtest-results) remain a separate record for maintainers.
 
 ## Scoring and recurring update checklist
 
@@ -26,12 +26,106 @@ Narrative snapshot derives from the story repository's racial campaign overview,
 
 Implementation milestones are sourced from the MMO repository README and dated implementation status; do not extrapolate tested prototype slices to launch readiness. Avoid publishing private working notes, character lists or plot details in this public repository. Keep detailed evidence in the story project/context.
 
-Implementation chart design approved for the draft: each category shows Start, Alpha, Beta and Release, with independently assessed next-gate completion. Unassessed gate values remain null. Content coverage is reported separately. Update gateIndex, completedGates and gatePercentage only after acceptance review.
+## Coverage and acceptance
 
-Both tabs now use the shared milestone bar component. The local milestone-gate assessment contains the proposed Alpha checklist for each of 15 public areas. The public-draft aggregate snapshot holds only checklist counts and provisional scores. Keep narrative authoring maturity and test-zone coverage separate. Alpha and Beta scope are locked: Alpha is the complete Human 1–20 campaign across Millhaven, Stoneford, Valecrown and Tidehold; Beta is all eight races 1–40. These draft checklist figures remain provisional evidence coverage, not gate acceptance. End-to-end verification is required before marking a gate complete. Category-specific Beta and Release requirements are proposed in docs/MILESTONE_CRITERIA.json. These depend on approved scope and remain unscored until validated.
+Each Narrative & Lore and Implementation card uses Alpha, Beta and Release
+as column headers. Coverage and Acceptance label the two rows. Each slim bar
+shows the fraction of work covered, with counts beneath it. The roadmap above
+the grid highlights the first milestone still awaiting acceptance across that tab.
+
+- **Coverage** uses the numerator and denominator for the named work in each
+  segment. Expand *Milestone details* for the units and later review goals.
+  The narrative maturity calculation and the released playtest stay separate.
+- **Acceptance** uses the evidenced checks divided by all checks for that
+  milestone in `milestone-progress.json`. The three entries under `checks`
+  are independent. A later review can start before earlier milestones close.
+  Only Alpha has a recorded checklist today. Beta and Release have proposed
+  requirements in [the criteria](MILESTONE_CRITERIA.json).
+- A grey striped **Pending** segment means there is no assessment. Use `null`
+  until there is a defined denominator and a measured numerator. A measured
+  zero has an empty track and an explicit count. A full checklist is provisional until the review updates
+  `completedGates`. Reassess against the locked scope before publication.
+- Solid gold shows recorded acceptance. Gold stripes extend the same bar from
+  the recorded percentage to the proposed total using `coverage.pendingChecks`.
+  For four of seven Alpha checks with one proposed, the bar fills to 57%
+  and stripes extend to 71%. The progress value stays at 57%. Remove proposals
+  when resolved. Automated results do not grant approval.
+
+Alpha requires the complete Human 1–20 route through Millhaven, Stoneford,
+Valecrown and Tidehold. Beta requires all eight races through level 40.
+Release includes the full campaign through level 80 and launch readiness.
+
+### Milestone counts · 17 December 2026
+
+`src/lib/milestone-coverage.ts` uses the story and implementation snapshots.
+The initial campaign inventory was checked against story revision `928a21e`
+and the local Seven Roads campaign draft based on MMO revision `d0849688`.
+
+- The Human homeland has 34 concepts, three zone plans and 11 character
+  profiles for 15 distinct offer or turn-in contacts. This count uses the
+  Covenant NPC index and individual profiles. It excludes a supporting lead
+  without an independent endpoint. The two Tidehold transition quests form
+  the Alpha handoff. Beta and Release share the full eight-race homeland
+  inventory, including 31 profiles for 110 named contacts.
+- Through level 40, count 369 homeland concepts, 67 Covenant concepts and
+  61 additional Dominion concepts. The Covenant inventory already includes
+  the 26 shared references through 40. Add only the remaining 93 of 119
+  shared references through 80. This gives 497 and 590 identified concepts
+  respectively. Unnumbered briefings and alternative versions add no entries.
+  These are working inventories, subject to change as the story develops.
+- The local campaign bindings contain 36 Human and transition quests, three
+  Dwarven and four Aelari. All 43 appeared in both full simulation results
+  and saved journals. Track the bound, completed and restored counts
+  independently. The 32 local jobs contribute to the 75-quest playtest
+  only. Exclude them from both campaign denominators and numerators.
+- For the 41 homeland quests, both contacts matched exported NPCs with
+  dialogue. That gives 82 of 738 offer and turn-in roles. The 43 distinct
+  Alpha contacts are a separate measure. The six exported homeland hubs
+  count against 24 planned homeland settings in both later milestones.
+  These subsets do not measure the entire launch map or cast.
+- Progression counts level gains from level 1 against 19, 39 and 79 gains.
+  Development XP thresholds still need balancing. The Linux opening test
+  covers one of two desktop platforms for Alpha. Later client coverage is
+  pending a broader test.
+
+### Local campaign coverage · 17 December 2026
+
+The counts below describe the local campaign export and its Linux checks.
+Keep the released R9 figures separate. Each measure has its own scope.
+Do not average these percentages into a readiness score.
+
+| Card | Local coverage measure |
+| --- | --- |
+| World population | 4 of 4 Alpha locations connected, including the provisional Tidehold docks |
+| Quest engine & content | 36 of 36 Human and transition quests in the journal, including 21 required quests |
+| NPCs & dialogue | 43 of 43 distinct NPCs referenced by those quests present in the export |
+| Combat & character systems | 19 of 19 level gains from the required route, checked against the development XP thresholds |
+| Multiplayer & persistence | 3 of 3 solo saves recovered after restart. Party questing remains open |
+| Zone editor & authoring | 9 of 9 starts with matching quest, dialogue and trigger content |
+| Client, interface & launcher | 1 of 2 desktop platforms checked for opening quest input. Linux passed and Windows is unverified |
+| Playtesting & release readiness | 75 of 75 quests completed in both full simulated runs with accelerated travel |
+
+The four connected locations and the mapping of campaign IDs to prerequisites
+each support one proposed check. Both categories still have four of seven
+checks recorded. Review each proposal against the committed build and the
+locked scope before changing the recorded evidence.
 
 ## Seven Roads coverage review · 17 December 2026
 
 MMO revision `1550d75d` and Linux client `0.1.0.16` supersede the initial 2/24 population snapshot above. Count a homeland once when the export contains its populated settlement. Three Human, one Dwarven and two Aelari settings meet this definition. The seventh region is a frontier outside the homeland denominator. Only three of the four required Alpha locations are represented.
 
 The 6/24 figure (25%) measures test coverage. The draft 4/7 world-population check count belongs to the separate milestone snapshot. The review adds no completed gates. Keep all provisional percentages unchanged pending the fresh assessment required by [the criteria](MILESTONE_CRITERIA.json). The 212 speakers and 32 quests have separate implementation counts. They add no narrative concepts, profile documents or approvals.
+
+## Automated playtest results
+
+The progress page omits the Seven Roads playtest results and R9 build details. The first snapshot covers the R9 catalogue shipped with Linux client 0.1.0.16. Two fresh characters each completed the 32 quests and 72 objectives in different orders. Both journals, inventories and XP totals matched after restarting the local simulation and PostgreSQL. Long journeys used accelerated travel.
+
+### Refreshing the results
+
+1. Use a reviewed aggregate from a single Linux simulation build and quest catalogue. Compare the exact quest file with the recorded SHA-256 digest. Keep logs, account data, per-character results and story details in the private project.
+2. Run `npm run progress:import -- /path/to/aggregate.json` here. The [version 1 example](../src/data/playtest-progress.json) shows every accepted field. The [schema](../src/lib/playtest.mjs) checks the metadata and counts on import and in the test suite. The importer writes only the playtest snapshot.
+3. Review the diff and any related implementation notes. Run `npm run check`, `npm run build` and `npm test -- tests/progress.spec.ts`. Review the Implementation tab on desktop and mobile before publishing.
+
+Count distinct quest and objective IDs once per catalogue. A successful entry must have completed in every included run. Count one restart attempt per fresh character, with success requiring the saved journal, inventory and XP to match after reload. Keep failed attempts in the denominator.
+
+Assess the Human campaign separately using the story project's quest references, objectives, contacts and prerequisites. Identical titles alone cannot establish equivalent quests. Alpha also requires supported clients, multiplayer and the full route through Tidehold. Importing local playtest results leaves the milestone checklists and narrative figures unchanged.

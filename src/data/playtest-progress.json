@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "tested": "2026-12-17",
+  "revision": "d0849688",
+  "client": "0.1.0.16",
+  "realm": "R9",
+  "catalogueSha256": "a5077284ac3d5fb1b11863da1aa71b3777d706530e991bb4fae2cabab27f192f",
+  "quests": {
+    "done": 32,
+    "total": 32
+  },
+  "objectives": {
+    "done": 72,
+    "total": 72
+  },
+  "restarts": {
+    "done": 2,
+    "total": 2
+  }
+}

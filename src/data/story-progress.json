@@ -318,5 +318,19 @@
     "homelandQuestConcepts": 369,
     "sharedQuestConcepts": 119
   },
-  "raceOverrides": {}
+  "raceOverrides": {},
+  "campaignInventory": {
+    "covenantThrough40": 67,
+    "dominionAdditionalThrough40": 61,
+    "sharedThrough40": 26,
+    "humanProfiles": 11,
+    "humanContacts": 15,
+    "humanHomelands": 3,
+    "handoffQuests": 2,
+    "humanQuestDrafts": 34,
+    "humanDialogueDrafts": 34,
+    "humanZonePlans": 3,
+    "sharedDraftsThrough40": 26,
+    "handoffDrafts": 2
+  }
 }

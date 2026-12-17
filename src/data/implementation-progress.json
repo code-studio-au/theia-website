@@ -9,12 +9,20 @@
   "metrics": [
     {
       "label": "World population",
-      "scope": "Homeland test coverage",
+      "scope": "Human starting zones, Tidehold and the wider homelands",
       "done": 6,
       "total": 24,
       "override": null,
       "status": "Seven populated playtest regions",
-      "note": "Six regions include a planned homeland hub. The seventh is a frontier. Millhaven, Stoneford and Valecrown are represented. The required Alpha route through Tidehold still needs to be built and tested end to end."
+      "note": "Six R9 regions include a planned homeland hub. The seventh is a frontier. The Human route in this build covers Millhaven, Stoneford and Valecrown. Alpha also requires Tidehold.",
+      "coverage": {
+        "subject": "Populated locations",
+        "done": 4,
+        "total": 4,
+        "unit": "locations populated and connected",
+        "detail": "The Human route reaches Tidehold docks. Six homeland hubs are populated across Human, Dwarven and Aelari territory. A continuous client journey with saved progress still needs testing.",
+        "pendingChecks": 1
+      }
     },
     {
       "label": "Quest engine & content",
@@ -22,8 +30,16 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "32 journal quests in the playtest",
-      "note": "The latest client adds 23 quests and revises nine earlier ones. Only three titles match the Human campaign. Matching the full campaign to playable steps and verifying completion remain open."
+      "status": "Human campaign review underway",
+      "note": "To count towards Alpha, a playable quest must follow the Human story plan. We check the characters, objectives and prerequisites, even when the titles match.",
+      "coverage": {
+        "subject": "Campaign quests",
+        "done": 36,
+        "total": 36,
+        "unit": "quests in the Human route to Tidehold",
+        "detail": "The draft includes 36 Human and transition quests, three Dwarven quests and four Aelari quests. A fresh character finished the 21 required Human quests in simulation.",
+        "pendingChecks": 1
+      }
     },
     {
       "label": "NPCs & dialogue",
@@ -32,7 +48,14 @@
       "total": null,
       "override": null,
       "status": "212 residents with dialogue",
-      "note": "The playtest includes 31 people with a recorded quest role. Residents at farms, work camps and in the capital also tell local stories. Full campaign roles and dialogue branches still need verification."
+      "note": "R9 includes 31 people with a recorded quest role. Residents at farms, work camps and in the capital also tell local stories. Full campaign roles and dialogue branches still need verification.",
+      "coverage": {
+        "subject": "Quest contacts",
+        "done": 43,
+        "total": 43,
+        "unit": "scripted Human quest contacts placed",
+        "detail": "Both runs covered all 116 Human dialogue interactions. Across the homelands, 41 quests have both a giver and a turn-in contact placed with dialogue."
+      }
     },
     {
       "label": "Combat & character systems",
@@ -41,7 +64,14 @@
       "total": null,
       "override": null,
       "status": "Playable development slice",
-      "note": "The playtest has 21 enemy camps with named leaders and patrolling guards. Movement, combat and equipment are available. Progression through level 20 needs a complete playthrough."
+      "note": "R9 has 21 enemy camps with named leaders and patrolling guards. Movement, combat and equipment are available. Progression through level 20 needs a complete playthrough.",
+      "coverage": {
+        "subject": "Level progression",
+        "done": 19,
+        "total": 19,
+        "unit": "level gains demonstrated from 1 to 20",
+        "detail": "The required route reached level 20 using development XP values. Encounter difficulty, rewards and respawns still need a full balance pass."
+      }
     },
     {
       "label": "Multiplayer & persistence",
@@ -50,7 +80,14 @@
       "total": null,
       "override": null,
       "status": "Prototype foundation available",
-      "note": "Multiplayer sessions, character persistence and server-owned gameplay are established in development scope. Production and scale testing remain open."
+      "note": "The server manages multiplayer sessions and character saves. We still need to test players questing together, disconnecting and rejoining throughout the Human campaign.",
+      "coverage": {
+        "subject": "Save recovery",
+        "done": 3,
+        "total": 3,
+        "unit": "solo saves restored after a restart",
+        "detail": "Each restart preserved the journal, inventory and XP. Both full runs saved all 43 campaign completions. Party questing and reconnects still need testing."
+      }
     },
     {
       "label": "Zone editor & authoring",
@@ -59,7 +96,14 @@
       "total": null,
       "override": null,
       "status": "Development tools available",
-      "note": "The editor export includes 42 large stops with access tracks and 65 smaller stops. Full-route authoring and travel checks remain open."
+      "note": "The editor export includes 42 large stops with access tracks and 65 smaller stops. Full-route authoring and travel checks remain open.",
+      "coverage": {
+        "subject": "Exported locations",
+        "done": 9,
+        "total": 9,
+        "unit": "starting locations exported with matching quests",
+        "detail": "The movement tests covered 124 roads in both directions and approaches to 245 contacts. The full authoring workflow still needs review."
+      }
     },
     {
       "label": "Client, interface & launcher",
@@ -68,7 +112,14 @@
       "total": null,
       "override": null,
       "status": "Linux launcher update tested",
-      "note": "The Linux upgrade from 0.1.0.15 to 0.1.0.16 was tested. A complete Human playthrough on each supported platform remains open."
+      "note": "The Linux upgrade from 0.1.0.15 to 0.1.0.16 was tested. A complete Human playthrough on each supported platform remains open.",
+      "coverage": {
+        "subject": "Desktop clients",
+        "done": 1,
+        "total": 2,
+        "unit": "platforms tested on the opening quest",
+        "detail": "On Linux the game accepted the quest and recorded the first conversation. Windows and a complete launcher playthrough remain open."
+      }
     },
     {
       "label": "Playtesting & release readiness",
@@ -77,7 +128,23 @@
       "total": null,
       "override": null,
       "status": "Development testing underway",
-      "note": "Individual slices have documented verification. Production-scale readiness and complete campaign testing have not yet been scored."
+      "note": "Automated quest checks cover the local simulation. The full campaign still needs testing through the launcher and game interface on each supported platform.",
+      "coverage": {
+        "subject": "Quest automation",
+        "done": 75,
+        "total": 75,
+        "unit": "journal quests completed in both full runs",
+        "detail": "Both runs used accelerated travel and took different dialogue branches. The next step is a continuous multiplayer playthrough on each supported client."
+      }
     }
-  ]
+  ],
+  "localBuild": "Seven Roads campaign draft",
+  "localCampaign": {
+    "boundQuests": 43,
+    "completedInBothRuns": 43,
+    "savedInBothRuns": 43,
+    "homelandContactAssignments": 82,
+    "populatedHomelands": 6,
+    "exportedHomelands": 6
+  }
 }

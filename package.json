@@ -9,6 +9,7 @@
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "test": "playwright test",
+    "progress:import": "node scripts/import-playtest.mjs",
     "news:new": "node scripts/new-post.mjs"
   },
   "keywords": [],

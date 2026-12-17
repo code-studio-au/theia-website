@@ -1,33 +1,171 @@
 ---
-interface Props {
+import { acceptanceScore, percent, type Review, type StageCoverage } from '../lib/milestone-coverage';
+
+interface Props extends Review {
   label: string;
+  coverage: StageCoverage;
+  subject?: string;
+  criteria: { beta: string; release: string };
   gates: string[];
-  gateIndex: number;
-  completedGates: number;
-  percentage: number | null;
-  provisional?: boolean;
-  evidenced?: number;
-  total?: number;
+  pendingChecks?: number;
 }
-const {label, gates, gateIndex, completedGates, percentage, provisional = false, evidenced, total} = Astro.props;
-const target = gates[gateIndex];
-const descriptor = completedGates >= gates.length ? 'Release criteria met' : percentage === null ? `${target} assessment pending` : `${percentage}% towards ${target}${provisional ? ' (provisional)' : ''}`;
+
+const { label, coverage, subject, criteria, gates, completedGates, checks, pendingChecks = 0 } = Astro.props;
+if (!Number.isInteger(pendingChecks) || pendingChecks < 0) throw new Error(`Invalid pending checks for ${label}`);
+const projection = pendingChecks && checks.Alpha && completedGates === 0
+  ? percent(checks.Alpha.evidenced + pendingChecks, checks.Alpha.total) : null;
+const proposalLabel = `${pendingChecks} proposed ${pendingChecks === 1 ? 'check' : 'checks'}`;
+const stages = gates.map((name, index) => {
+  if (name !== 'Alpha' && name !== 'Beta' && name !== 'Release') throw new Error(`Unknown milestone ${name}`);
+  const measure = coverage[name];
+  return {
+    name,
+    goal: name === 'Beta' ? criteria.beta : name === 'Release' ? criteria.release : null,
+    coverage: measure && {
+      value: percent(measure.done, measure.total),
+      count: `${measure.done} of ${measure.total}`,
+      unit: null,
+      detail: `${measure.done} of ${measure.total} ${measure.unit}`,
+    },
+    acceptance: acceptanceScore(checks[name], index < completedGates),
+  };
+});
+const rows = [{ kind: 'coverage', title: 'Coverage' }, { kind: 'acceptance', title: 'Acceptance' }] as const;
 ---
-<div class="gate-chart" role="group" aria-label={`${label}: ${descriptor}`}>
-  <div class="gate-label">{descriptor}</div>
-  <div class="gate-track" aria-hidden="true">
-    {gates.map((_, i) => <div class:list={['gate-segment', {current: i === gateIndex}]}><span style={`width:${i < completedGates ? 100 : i === gateIndex ? percentage ?? 0 : 0}%`}></span></div>)}
-  </div>
-  <div class="gate-axis" aria-hidden="true"><span>Start</span>{gates.map(name => <span>{name}</span>)}</div>
-  {evidenced !== undefined && total !== undefined && <p class="gate-evidence">{evidenced} of {total} proposed milestone checks evidenced</p>}
+<div class="gate-chart" role="group" aria-label={label}>
+  <table aria-label={`${label} milestones`}>
+    <thead>
+      <tr>
+        <td></td>
+        {stages.map(stage => <th scope="col">{stage.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(row => (
+        <tr class:list={['measure', row.kind]}>
+          <th scope="row" class="measure-heading">
+            <strong>{row.title}</strong>
+            {row.kind === 'coverage' && subject && <span class="subject">{subject}</span>}
+          </th>
+          {stages.map(stage => {
+            const score = stage[row.kind];
+            const proposed = row.kind === 'acceptance' && stage.name === 'Alpha' ? projection : null;
+            const forecast = proposed === null ? '' : ` · ${proposalLabel}`;
+            return <td class="gate-segment">
+              {score ? (
+                <div class="score-track">
+                  <progress
+                    max="100"
+                    value={score.value}
+                    aria-label={`${label} · ${stage.name} ${row.kind}`}
+                    aria-valuetext={`${score.detail}${forecast}`}
+                  ></progress>
+                  {proposed !== null && (
+                    <span
+                      class="proposed-fill"
+                      title={proposalLabel}
+                      aria-hidden="true"
+                      style={{ marginLeft: `${score.value}%`, width: `${proposed - score.value}%` }}
+                    ></span>
+                  )}
+                </div>
+              ) : (
+                <div class="unscored-track" aria-hidden="true"></div>
+              )}
+              <span class="fraction">
+                {score ? score.count : 'Pending'}
+                {score?.unit && <span class="unit">{` ${score.unit}`}</span>}
+              </span>
+            </td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <details>
+    <summary>Milestone details</summary>
+    <dl>
+      {stages.map(stage => (
+        <div>
+          <dt>{stage.name}</dt>
+          <dd>{stage.coverage ? stage.coverage.detail : 'Coverage pending'}</dd>
+          {stage.goal && <dd class="goal"><strong>Acceptance goal</strong> {stage.goal}</dd>}
+        </div>
+      ))}
+    </dl>
+  </details>
 </div>
 <style>
-  .gate-chart{margin:14px 0 10px}
-  .gate-label{color:var(--gold);font-weight:600;font-size:15px;margin-bottom:8px}
-  .gate-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-  .gate-segment{height:12px;border:1px solid #796534;background:#041725;overflow:hidden}
-  .gate-segment span{display:block;height:100%;background:linear-gradient(90deg,#a87935,#edc777)}
-  .gate-segment.current{border-color:var(--gold)}
-  .gate-axis{display:flex;justify-content:space-between;gap:4px;color:var(--muted);font-size:12px;margin-top:5px}
-  .gate-evidence{font-size:13px;color:var(--muted);margin-top:6px}
+  .gate-chart { container-type: inline-size; min-width: 0; margin-top: 8px; }
+  table {
+    --column-gap: 7px;
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+    text-align: center;
+    line-height: 1.2;
+  }
+  th, td { vertical-align: top; padding: 0; }
+  thead td { width: 120px; }
+  thead th, .gate-segment { padding-left: var(--column-gap); }
+  thead th { color: var(--white); font-size: 16px; font-weight: 600; }
+  tbody th, tbody td { padding-top: 7px; }
+  .acceptance th, .acceptance td { padding-top: 13px; }
+  .coverage { --shine: #80e0d2; --shade: #278d90; }
+  .acceptance { --shine: var(--gold); --shade: #ae7a32; }
+  .measure-heading { text-align: left; font-weight: 400; }
+  .measure-heading strong { display: block; font-size: 18px; color: var(--shine); line-height: 20px; }
+  .fraction { margin-top: 4px; }
+  .subject, .fraction { display: block; font-size: 14px; color: var(--muted); }
+  .score-track, .unscored-track {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    height: 12px;
+    margin-top: 4px;
+    border: 1px solid color-mix(in srgb, var(--shine) 54%, transparent);
+    background: #02121f;
+    padding: 1px;
+  }
+  .score-track > * { grid-area: 1 / 1; }
+  progress {
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    --paint: linear-gradient(90deg, var(--shade), var(--shine));
+  }
+  progress::-webkit-progress-bar { background: transparent; }
+  progress::-webkit-progress-value { background: var(--paint); }
+  progress::-moz-progress-bar { background: var(--paint); }
+  .proposed-fill { background: repeating-linear-gradient(120deg, #785125 0 3px, #ffdda0 3px 5px); }
+  .unscored-track { background: repeating-linear-gradient(115deg, #041725 0 6px, #29404c 6px 8px); border-color: #4a6471; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--gold); font-size: 14px; line-height: 24px; }
+  dl { margin: 6px 0 0; font-size: 16px; }
+  dl div { padding-top: 8px; }
+  dt { color: var(--white); font-weight: 600; }
+  dd { color: var(--muted); margin: 0; }
+  .goal { margin-top: 4px; }
+  .goal strong { color: var(--gold); font-weight: 600; margin-right: 6px; }
+  @container (width < 390px) {
+    table { --column-gap: 5px; }
+    thead td { width: 90px; }
+    .measure-heading strong { font-size: 16px; }
+    .subject, .fraction { font-size: 13px; }
+    .subject { min-height: 2lh; text-wrap: balance; }
+  }
+  @container (width < 340px) {
+    table { --column-gap: 4px; }
+    thead td { width: 78px; }
+    thead th, .measure-heading strong { font-size: 14px; }
+  }
+  @container (width < 290px) {
+    .unit { display: none; }
+  }
+  @media (forced-colors: active) {
+    progress { appearance: auto; }
+    .proposed-fill { border: 1px dashed CanvasText; }
+  }
 </style>
