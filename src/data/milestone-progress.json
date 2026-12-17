@@ -1,11 +1,11 @@
 {
-  "status": "draft_evidence_snapshot_not_gate_acceptance",
+  "status": "alpha_shared_campaign_narrative_editorially_accepted_other_gates_pending",
   "gates": [
     "Alpha",
     "Beta",
     "Release"
   ],
-  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. Alpha evidence rechecked against the locked scope on 18 December 2026; milestone acceptance and Beta/Release checklists remain open.",
+  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. Alpha evidence rechecked against the locked scope on 18 December 2026; milestone acceptance and Beta/Release checklists remain open. Shared campaign Alpha narrative category editorially accepted by creator on 18 December 2026; implementation Alpha and overall Alpha entry are not accepted.",
   "narrative": {
     "World history & lore": {
       "completedGates": 0,
@@ -74,7 +74,7 @@
       }
     },
     "Shared campaign": {
-      "completedGates": 0,
+      "completedGates": 1,
       "checks": {
         "Alpha": {
           "evidenced": 6,
