@@ -148,3 +148,14 @@ The progress page omits the Seven Roads playtest results and R9 build details. T
 Count distinct quest and objective IDs once per catalogue. A successful entry must have completed in every included run. Count one restart attempt per fresh character, with success requiring the saved journal, inventory and XP to match after reload. Keep failed attempts in the denominator.
 
 Assess the Human campaign separately using the story project's quest references, objectives, contacts and prerequisites. Identical titles alone cannot establish equivalent quests. Alpha also requires supported clients, multiplayer and the full route through Tidehold. Importing local playtest results leaves the milestone checklists and narrative figures unchanged.
+
+
+## Narrative milestone reassessment — 18 December 2026
+
+The Human 1–20 editorial consistency review has now addressed Q013 authenticated evidence and the distinct Q022 mandatory/Q025 optional witness roles in committed story authoring reviews. The Q021 Garrick-to-Mara handoff is also committed. Q026–Q034 were reviewed against the approved story, and Q035–Q036 have a confirmed shared Covenant narrative policy. This **strengthens Alpha narrative evidence** but is not proof of runtime acceptance or an exhaustive dialogue, NPC, lore and zone certification.
+
+**Alpha:** The existing narrative *Shared campaign* evidence is already **6/6 checks**, so it must not be incremented beyond its denominator or represented as an accepted Alpha gate. The other narrative categories retain their recorded checklist values until each missing check has independent sign-off. In particular, *World history & lore* remains **5/6**; the core World Bible is documented, but its final Alpha lore verification is not evidenced. Human quest editorial corrections do not automatically close missing named-NPC, dialogue or authoring checks. All `completedGates` remain **0**.
+
+**Beta:** There is genuine **editorial groundwork**, including accepted 1–80 narrative baselines for all eight races, 369 homeland quest concepts, 119 shared campaign references and the Covenant cross-race handoff policy. These overlap Beta's broader eight-race-through-level-40 scope, but do not establish Beta milestone acceptance, end-to-end branch coverage, runtime quest completion or balanced progression. The Beta checklist entries remain **unassessed (`null`)** until an explicit Beta-specific evidence review defines measured numerators and denominators. Do not report a made-up Beta percentage.
+
+**Engineering boundary:** The four-race Q035 eligibility remains unimplemented and untested in the server; source-level finale mapping and regression-test authoring are not equivalent to a passing test run. See [the MMO engineering issue](https://github.com/code-studio-au/theia-mmo/issues/80). This editorial reassessment changes no implementation or release readiness percentage.
