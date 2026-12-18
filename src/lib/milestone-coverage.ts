@@ -69,7 +69,7 @@ export function narrativeCoverage(metric: { label: string; done: number | null; 
 
 // The Covenant inventory already includes the shared level 20–40 references.
 // Count only additional Dominion concepts, then add the shared level 40–80 references once.
-const through40 = summary.homelandQuestConcepts + inventory.covenantThrough40 + inventory.dominionAdditionalThrough40;
+export const through40 = summary.homelandQuestConcepts + inventory.covenantThrough40 + inventory.dominionAdditionalThrough40;
 const through80 = through40 + summary.sharedQuestConcepts - inventory.sharedThrough40;
 
 export function implementationCoverage({ label, coverage: Alpha }: { label: string; coverage: Count }): StageCoverage {

@@ -4,10 +4,11 @@ import { url } from '../lib/site';
 import progress from '../data/story-progress.json';
 import implementation from '../data/implementation-progress.json';
 import milestone from '../data/milestone-progress.json';
-import { narrativeCoverage, implementationCoverage, type Review } from '../lib/milestone-coverage';
+import { narrativeCoverage, implementationCoverage, through40, type Review } from '../lib/milestone-coverage';
 import criteria from '../../docs/MILESTONE_CRITERIA.json';
 import MilestoneBar from '../components/MilestoneBar.astro';
-type Criteria = Record<string, { beta: string; release: string }>;
+import ProgressReview from '../components/ProgressReview.astro';
+type Criteria = Record<string, { alpha: { requirement: string; documented: boolean }[]; beta: string; release: string }>;
 const narrativeCriteria: Criteria = criteria.categories['Narrative & Lore'];
 const implementationCriteria: Criteria = criteria.categories.Implementation;
 const narrativeGates: Record<string, Review> = milestone.narrative;
@@ -44,7 +45,11 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section aria-labelledby="story-progress">
       <h2 id="story-progress">Story &amp; world development</h2>
-      <p class="explanation">Coverage counts the drafts and plans for each milestone. Acceptance shows how many review checks have evidence. Scores are provisional. Stripes mark a pending assessment.</p>
+      <p class="explanation">Coverage counts drafts and plans. Acceptance shows the checks with evidence. Zone design and the shared campaign have received Alpha editorial approval.</p>
+      <ProgressReview reviews={narrativeGates}>
+        {progress.summary.races} racial routes are outlined.
+        The Human review traced {progress.campaignInventory.humanPrerequisiteLinks} prerequisite links across {progress.campaignInventory.humanReferencesThrough40} entries through level 40.
+      </ProgressReview>
       <ol class="gate-axis" aria-label="Development milestones">
         {roadmap.map((gate, index) => <li aria-current={index === nextGate(narrativeGates) ? 'step' : undefined}>{gate}</li>)}
       </ol>
@@ -65,7 +70,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section aria-labelledby="race-progress">
       <h2 id="race-progress">Racial campaigns</h2>
-      <p class="explanation">Both the Covenant and Dominion level 1–80 campaign editorial baselines are approved ({progress.editorialBaseline.approvedRaces} of {progress.editorialBaseline.totalRaces} racial routes). Full conditional dialogue, lore consistency and final production authoring checks remain open. Counts below cover unique homeland quest concepts, not shared campaign content.</p>
+      <p class="explanation">Both the Covenant and Dominion level 1–80 campaign editorial baselines are approved ({progress.editorialBaseline.approvedRaces} of {progress.editorialBaseline.totalRaces} racial routes). Full conditional dialogue, lore consistency and final production authoring checks remain open. Counts below cover unique homeland quest concepts. Shared quests are counted separately.</p>
       <div class="alliance-grid">
         {alliances.map(alliance => <article class="alliance">
           <h3><img src={url(alliance === 'Covenant' ? 'ui/crest.png' : 'ui/dominion-crest.webp')} alt="" width="40" height="40" />{alliance}</h3>
@@ -80,7 +85,12 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
     </section>
     <section id="panel-implementation" role="tabpanel" aria-labelledby="tab-implementation" tabindex="0">
       <h2>Game implementation</h2>
-      <p class="explanation">Coverage counts work in the local build and published Linux release where evidenced. Acceptance tracks review checks for each milestone. The full Covenant development realm includes all four opening campaigns; native end-to-end multiplayer and Windows still need qualification.</p>
+      <p class="explanation">Coverage includes the local build and the published Linux release. In-game travel covered every Covenant zone. Solo server tests reached level 20 with and without optional quests. A complete multiplayer journey and Windows gameplay still need testing.</p>
+      <ProgressReview reviews={implementationGates}>
+        {implementation.localCampaign.routesThrough20} of {progress.summary.races} races verified to level 20 in simulation,
+        {implementation.localCampaign.routesThrough40} of {progress.summary.races} through level 40.
+        Both full runs restored {implementation.localCampaign.savedInBothRuns} of {through40} campaign quests in scope.
+      </ProgressReview>
       <ol class="gate-axis" aria-label="Development milestones">
         {roadmap.map((gate, index) => <li aria-current={index === nextGate(implementationGates) ? 'step' : undefined}>{gate}</li>)}
       </ol>
@@ -93,6 +103,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
               gates={milestone.gates}
               coverage={implementationCoverage(metric)}
               subject={metric.coverage.subject}
+              detail={metric.coverage.detail}
               criteria={implementationCriteria[metric.label]}
               pendingChecks={metric.coverage.pendingChecks}
               {...implementationGates[metric.label]}

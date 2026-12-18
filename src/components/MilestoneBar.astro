@@ -5,13 +5,15 @@ interface Props extends Review {
   label: string;
   coverage: StageCoverage;
   subject?: string;
-  criteria: { beta: string; release: string };
+  detail?: string;
+  criteria: { alpha: { requirement: string; documented: boolean }[]; beta: string; release: string };
   gates: string[];
   pendingChecks?: number;
 }
 
-const { label, coverage, subject, criteria, gates, completedGates, checks, pendingChecks = 0 } = Astro.props;
+const { label, coverage, subject, detail, criteria, gates, completedGates, checks, pendingChecks = 0 } = Astro.props;
 if (!Number.isInteger(pendingChecks) || pendingChecks < 0) throw new Error(`Invalid pending checks for ${label}`);
+const remaining = criteria.alpha.filter(check => !check.documented);
 const projection = pendingChecks && checks.Alpha && completedGates === 0
   ? percent(checks.Alpha.evidenced + pendingChecks, checks.Alpha.total) : null;
 const proposalLabel = `${pendingChecks} proposed ${pendingChecks === 1 ? 'check' : 'checks'}`;
@@ -89,6 +91,13 @@ const rows = [{ kind: 'coverage', title: 'Coverage' }, { kind: 'acceptance', tit
         <div>
           <dt>{stage.name}</dt>
           <dd>{stage.coverage ? stage.coverage.detail : 'Coverage pending'}</dd>
+          {stage.name === 'Alpha' && detail && <dd class="goal">{detail}</dd>}
+          {stage.name === 'Alpha' && remaining.length > 0 && (
+            <dd class="goal">
+              <strong>Still to verify</strong>
+              <ul>{remaining.map(check => <li>{check.requirement}</li>)}</ul>
+            </dd>
+          )}
           {stage.goal && <dd class="goal"><strong>Acceptance goal</strong> {stage.goal}</dd>}
         </div>
       ))}
@@ -148,6 +157,7 @@ const rows = [{ kind: 'coverage', title: 'Coverage' }, { kind: 'acceptance', tit
   dt { color: var(--white); font-weight: 600; }
   dd { color: var(--muted); margin: 0; }
   .goal { margin-top: 4px; }
+  .goal ul { padding-left: 1.25em; margin: 4px 0; }
   .goal strong { color: var(--gold); font-weight: 600; margin-right: 6px; }
   @container (width < 390px) {
     table { --column-gap: 5px; }

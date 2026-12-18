@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "gates": [
     "Alpha",
     "Beta",
     "Release"
   ],
-  "basis": "Theia MMO full Covenant R16 at dc4e5f322861007711732e0fae1d0c0f744f9401, Linux Development client 0.1.0.17 and launcher 0.1.22 at ffbb85fe3bc6b609994911f93208b7cb70c7d46b; reviewed 17 December 2026. Local simulation and committed release evidence measure implementation coverage, not accepted milestones.",
+  "basis": "Covenant R16 candidate 5fa6697da9c45e7c5d3b00c7c2abb5b58eddc2e8, Story d02724a1833ccd78e180f7019c22e4d34d8e18f1, reviewed 18 December 2026. The nine starts remain a separate R16 check at dc4e5f322861007711732e0fae1d0c0f744f9401. Linux Development client 0.1.0.17 and launcher 0.1.22 release evidence comes from ffbb85fe3bc6b609994911f93208b7cb70c7d46b.",
   "metrics": [
     {
       "label": "World population",
@@ -20,7 +20,7 @@
         "done": 4,
         "total": 4,
         "unit": "locations populated and connected",
-        "detail": "Millhaven, Stoneford, Valecrown and Tidehold are populated and connected. The controller independently checked the roads; a continuous native multiplayer journey is still open.",
+        "detail": "The creator travelled all Covenant zones in game without completing quests. The full travel and quest tour remains open.",
         "pendingChecks": 0
       }
     },
@@ -37,7 +37,7 @@
         "done": 36,
         "total": 36,
         "unit": "quests in the Human route to Tidehold",
-        "detail": "All 36 Human and transition quests are included; all four opening itineraries and two complete 192-quest simulations passed. Continuous native play and exact story-event and reward acceptance remain open.",
+        "detail": "All four Covenant races reached the shared handoff with and without optional quests. Each Human run included the 21 required quests. Continuous client play and final rewards still need review.",
         "pendingChecks": 0
       }
     },
@@ -51,10 +51,10 @@
       "note": "The 584 posts may represent travelling characters at multiple locations. All 148 homeland quests have mapped giver and turn-in roles; this counts role assignments, not unique people.",
       "coverage": {
         "subject": "Quest contacts",
-        "done": 43,
-        "total": 43,
+        "done": 44,
+        "total": 44,
         "unit": "scripted Human quest contacts placed",
-        "detail": "The earlier 43 distinct Human campaign contacts remain the independently assessed Alpha contact count. The R16 compiler binds each of 148 Covenant homeland quests to giver and turn-in dialogue posts; full contact and conditional QA remain open.",
+        "detail": "All 43 previously registered actors match their recorded positions. The approved practice role uses one more existing speaker. Linux client tests opened conversations in each Alpha location.",
         "pendingChecks": 0
       }
     },
@@ -71,7 +71,7 @@
         "done": 19,
         "total": 19,
         "unit": "level gains demonstrated from 1 to 20",
-        "detail": "All four opening itineraries reached level 20 using development thresholds. Continuous native play and full encounter, reward and death/respawn balance remain open.",
+        "detail": "The required Human route reached level 20 with equipment, combat and rewards. Each full catalogue run also recorded four respawns outside the Human itinerary. Encounter balance is still under review.",
         "pendingChecks": 0
       }
     },
@@ -81,14 +81,14 @@
       "done": null,
       "total": null,
       "override": null,
-      "status": "Six local character recoveries recorded",
-      "note": "Four opening-route characters retained state after PostgreSQL restart. Two full-catalogue runs also restored journal and inventory. This is solo simulation evidence, not party or hosted migration acceptance.",
+      "status": "Eleven independent solo saves restored",
+      "note": "Eight racial runs, one Human main run and two full catalogue runs restored their state from PostgreSQL. Party play and hosted recovery remain open.",
       "coverage": {
         "subject": "Save recovery",
-        "done": 6,
-        "total": 6,
+        "done": 11,
+        "total": 11,
         "unit": "solo saves restored after a restart",
-        "detail": "Six local fresh-character runs restored state after restart, including two with all 192 quest completions. Hosted legacy reward migration and party play remain open.",
+        "detail": "Eleven fresh characters retained progress after database restart. Two completed all 192 quests. Party play, reconnect during dialogue and legacy saves need separate tests.",
         "pendingChecks": 0
       }
     },
@@ -105,7 +105,7 @@
         "done": 9,
         "total": 9,
         "unit": "starting locations exported with matching quests",
-        "detail": "Five capital and three alternate homeland starts match the base export except for spawn. Controller tests passed 278 roads, 110 other routes, 584 contact approaches, ten quest markers and five escorts.",
+        "detail": "The earlier export checked nine starting points. In-game travel covered every Covenant zone. A separate Linux check verified NPCs and dialogue at all four Alpha locations. Clean export reproduction still needs a local input.",
         "pendingChecks": 0
       }
     },
@@ -122,7 +122,7 @@
         "done": 1,
         "total": 2,
         "unit": "platforms tested on the opening quest",
-        "detail": "The native Linux client opened the map and accepted the opening Human quest with keyboard travel and dialogue credit. Windows and a complete launcher-to-finale playthrough are not verified.",
+        "detail": "The Linux client accepted the opening quest and earned dialogue credit. Separate starting points verified greetings and offer restrictions in the other three locations. A complete client journey and Windows gameplay remain open.",
         "pendingChecks": 0
       }
     },
@@ -139,18 +139,20 @@
         "done": 192,
         "total": 192,
         "unit": "journal quests completed in both full runs",
-        "detail": "Both full runs completed the 192-quest catalogue and restored the journal and inventory. Independent controller navigation and a native opening check passed; end-to-end human play and Windows remain open.",
+        "detail": "Both full runs restored 192 completed quests and exercised all 26 valid answers across 13 decisions. Each also exercised seven retry responses. Full multiplayer and desktop journeys remain open.",
         "pendingChecks": 0
       }
     }
   ],
-  "localBuild": "Full Covenant R16 development realm",
+  "localBuild": "Full Covenant R16 development candidate",
   "localCampaign": {
     "boundQuests": 150,
     "completedInBothRuns": 150,
     "savedInBothRuns": 150,
     "homelandContactAssignments": 296,
     "populatedHomelands": 12,
-    "exportedHomelands": 12
+    "exportedHomelands": 12,
+    "routesThrough20": 4,
+    "routesThrough40": 0
   }
 }

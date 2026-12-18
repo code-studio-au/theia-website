@@ -10,6 +10,31 @@ The public /progress/ page has separate Narrative & Lore and Implementation tabs
 - Implementation percentages require their own agreed denominator. A prototype or a successful isolated test is not a completed production feature. Until assessed, leave the percentage pending. Existing XP values are untouched; campaign XP balancing is deferred.
 - Compare the new snapshot against the previous one, record source revision and date, validate the data and build, and review the desktop/mobile page before publication.
 
+## Current review · 18 December 2026
+
+The [Covenant candidate report](https://github.com/code-studio-au/theia-mmo/tree/5fa6697da9c45e7c5d3b00c7c2abb5b58eddc2e8/docs/gameplay/evidence/covenant-alpha-2026-12-18) and [Story approval record](https://github.com/code-studio-au/theia-story/pull/3) supersede the earlier snapshots below. The export used MMO candidate `5fa6697d` and Story main `d02724a1`. Rebuilding the campaign draft with the approved Story edits at `9c743cd4` produced matching files. The report preserves the original source hash and the status of the practice role at test time.
+
+The tracker sums **checks with evidence** separately from **categories accepted**. Narrative & Lore has 37 of 42 checks, up from 32. The creator accepted Zone design and Shared campaign, two of seven categories. Implementation has 38 of 56 checks, up from 33. All eight implementation categories remain open. Expand any card to see its remaining Alpha requirements. These counts carry no overall readiness percentage.
+
+| Category | Alpha evidence | What changed |
+| --- | --- | --- |
+| Homeland quest authoring | 5 of 6 | The required Human run verified the 21-quest path, including prerequisites, both handoff quests and development rewards. Final authoring review remains open. |
+| Named quest NPC development | 5 of 6 | The creator approved the 15 homeland and two transition identities, roles and locations. The source crosswalk matches 43 exported actors. One additional approved supporting speaker brings the runtime count to 44. Comprehensive interaction review remains open. |
+| Homeland dialogue authoring | 5 of 6 | The four-zone server path verified required conversations and retries. Opposite full runs retained the alternative decisions. Full editorial and conditional conversation review remains open. |
+| Zone design | Accepted | The creator accepted the R16 four-zone boundaries, access and placement. This completes the sixth design check. |
+| Quest engine & content | 6 of 7 | Fresh characters completed the four routes with and without optional quests. The full client journey awaits acceptance. |
+| NPCs & dialogue | 6 of 7 | The actor and branch inventory, exported stage links and server interactions passed. Controller checks reached 584 speakers. Linux client checks sampled all four locations. |
+| Combat & character systems | 5 of 7 | The required Human run reached level 20 with equipment, four kills and rewards. Each full Human catalogue run also verified four respawns outside the Human itinerary. Production balance and scenario qualification remain open. |
+| Zone editor & authoring | 5 of 7 | In-game travel across every Covenant zone and separate client checks of the four locations support terrain, transitions and authored content. Clean export reproduction still depends on a local registry. |
+
+The creator reported travelling to every Covenant zone in game on 17 December and completing no quests. The exact build and platform were unspecified. On 18 December, separate Linux client sessions using a software renderer exercised the opening offer, movement and dialogue credit and checked greetings and locked offers at the other locations. The complete native quest tour, party play, Windows gameplay and legacy saves remain open. All 11 solo PostgreSQL restarts are counted once. The interrupted attempt contributes no result. The older published playtest snapshot remains separate.
+
+The export audit found zero guarded-term matches in 113,298 JSON strings. The final semantic review and explicit lore approval remain open at 5 of 6. The four new homeland cards raise profile coverage from 31 to 35 of 110. The extra transition card stays outside that denominator.
+
+### Beta evidence
+
+The eight homeland registers contain 369 quest concepts and 738 offer and return roles. The Human plan through level 40 contains 91 numbered references with 70 ordinary prerequisite links to earlier entries. The other race variants and all eight full routes still need review. The candidate demonstrated four races to level 20 and none through level 40. Each full simulation completed and restored 150 of the 497 identified campaign concepts through level 40. The 42 local jobs stay outside that count. Beta acceptance remains pending until it has a defined checklist.
+
 ## Initial evidence (17 December 2026)
 
 Narrative snapshot derives from the story repository's racial campaign overview, quest and dialogue packs, NPC contact registers, zone briefs, world bible and authoring reviews. Source revision: 5a1dc8ccfe894a03b0cda93b9a984b13ed7d3263.
@@ -39,7 +64,7 @@ the grid highlights the first milestone still awaiting acceptance across that ta
 - **Acceptance** uses the evidenced checks divided by all checks for that
   milestone in `milestone-progress.json`. The three entries under `checks`
   are independent. A later review can start before earlier milestones close.
-  Only Alpha has a recorded checklist today. The latest review rechecked that evidence against the locked scope; no gate has been accepted. Beta and Release have proposed
+  Only Alpha has a recorded checklist. The creator has accepted Zone design and Shared campaign for Alpha narrative. Beta and Release have proposed
   requirements in [the criteria](MILESTONE_CRITERIA.json).
 - A grey striped **Pending** segment means there is no assessment. Use `null`
   until there is a defined denominator and a measured numerator. A measured
@@ -150,7 +175,7 @@ Count distinct quest and objective IDs once per catalogue. A successful entry mu
 Assess the Human campaign separately using the story project's quest references, objectives, contacts and prerequisites. Identical titles alone cannot establish equivalent quests. Alpha also requires supported clients, multiplayer and the full route through Tidehold. Importing local playtest results leaves the milestone checklists and narrative figures unchanged.
 
 
-## Narrative milestone reassessment — 18 December 2026
+## Earlier narrative milestone reassessment — 18 December 2026
 
 The Human 1–20 editorial consistency review has now addressed Q013 authenticated evidence and the distinct Q022 mandatory/Q025 optional witness roles in committed story authoring reviews. The Q021 Garrick-to-Mara handoff is also committed. Q026–Q034 were reviewed against the approved story, and Q035–Q036 have a confirmed shared Covenant narrative policy. This **strengthens Alpha narrative evidence** but is not proof of runtime acceptance or an exhaustive dialogue, NPC, lore and zone certification.
 
@@ -158,7 +183,7 @@ The Human 1–20 editorial consistency review has now addressed Q013 authenticat
 
 **Beta:** There is genuine **editorial groundwork**, including accepted 1–80 narrative baselines for all eight races, 369 homeland quest concepts, 119 shared campaign references and the Covenant cross-race handoff policy. These overlap Beta's broader eight-race-through-level-40 scope, but do not establish Beta milestone acceptance, end-to-end branch coverage, runtime quest completion or balanced progression. The Beta checklist entries remain **unassessed (`null`)** until an explicit Beta-specific evidence review defines measured numerators and denominators. Do not report a made-up Beta percentage.
 
-**Engineering boundary:** The four-race Q035 eligibility remains unimplemented and untested in the server; source-level finale mapping and regression-test authoring are not equivalent to a passing test run. See [the MMO engineering issue](https://github.com/code-studio-au/theia-mmo/issues/80). This editorial reassessment changes no implementation or release readiness percentage.
+The engineering finding from that review is superseded. [MMO PR #81](https://github.com/code-studio-au/theia-mmo/pull/81) implemented the four-race handoff for [issue #80](https://github.com/code-studio-au/theia-mmo/issues/80). The candidate review below exercised it on all four routes.
 
 ## Creator acceptance — Shared campaign Alpha narrative · 18 December 2026
 
