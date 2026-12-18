@@ -1,17 +1,17 @@
 {
-  "status": "alpha_zone_design_and_shared_campaign_narrative_accepted",
+  "status": "alpha_lore_quest_authoring_zone_design_and_shared_campaign_narrative_accepted",
   "gates": [
     "Alpha",
     "Beta",
     "Release"
   ],
-  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. On 18 December 2026 the creator accepted Zone design and Shared campaign for Alpha narrative. The other categories remain provisional. Beta and Release acceptance checklists remain open.",
+  "scope": "Alpha covers Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold. Beta covers all eight races through level 40. Release covers levels 1–80 and launch readiness. On 18 December 2026 the creator accepted World history & lore, Homeland quest authoring, Zone design and Shared campaign for Alpha narrative. The other categories remain provisional. Beta and Release acceptance checklists remain open.",
   "narrative": {
     "World history & lore": {
-      "completedGates": 0,
+      "completedGates": 1,
       "checks": {
         "Alpha": {
-          "evidenced": 5,
+          "evidenced": 6,
           "total": 6
         },
         "Beta": null,
@@ -30,10 +30,10 @@
       }
     },
     "Homeland quest authoring": {
-      "completedGates": 0,
+      "completedGates": 1,
       "checks": {
         "Alpha": {
-          "evidenced": 5,
+          "evidenced": 6,
           "total": 6
         },
         "Beta": null,

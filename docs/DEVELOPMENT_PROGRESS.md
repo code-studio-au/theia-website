@@ -12,26 +12,27 @@ The public /progress/ page has separate Narrative & Lore and Implementation tabs
 
 ## Current review · 18 December 2026
 
-The [Covenant candidate report](https://github.com/code-studio-au/theia-mmo/tree/5fa6697da9c45e7c5d3b00c7c2abb5b58eddc2e8/docs/gameplay/evidence/covenant-alpha-2026-12-18) and [Story approval record](https://github.com/code-studio-au/theia-story/pull/3) supersede the earlier snapshots below. The export used MMO candidate `5fa6697d` and Story main `d02724a1`. Rebuilding the campaign draft with the approved Story edits at `9c743cd4` produced matching files. The report preserves the original source hash and the status of the practice role at test time.
+The [revision 8 report](https://github.com/code-studio-au/theia-mmo/tree/41b24b0b5cab63a7553251273d89f143d1598a9a/docs/gameplay/evidence/covenant-alpha-2026-12-18), [four-zone editorial review](https://github.com/code-studio-au/theia-story/blob/7633408a4c7b47999792d6be261838371148d8d4/Theia/Campaigns/Human_Alpha_R16_Editorial_Review_2026-12-18.md) and [creator decisions](https://github.com/code-studio-au/theia-story/blob/7633408a4c7b47999792d6be261838371148d8d4/DECISIONS.md) supersede the snapshots below. The candidate used MMO `41b24b0b` and Story inputs `9c743cd4`. The subsequent approvals changed the decision record and review notes only.
 
-The tracker sums **checks with evidence** separately from **categories accepted**. Narrative & Lore has 37 of 42 checks, up from 32. The creator accepted Zone design and Shared campaign, two of seven categories. Implementation has 39 of 56 checks, up from 33. All eight implementation categories remain open. Expand any card to see its remaining Alpha requirements. These counts carry no overall readiness percentage.
+Narrative & Lore has **39 of 42 checks** with evidence, up from 32. The creator accepted four of seven categories for Alpha. Implementation has **39 of 56 checks**, up from 33, with all eight categories still open. Each chart distinguishes coverage from acceptance. The totals describe the checklists and carry no overall readiness percentage.
 
-| Category | Alpha evidence | What changed |
+| Category | Alpha evidence | What the review established |
 | --- | --- | --- |
-| Homeland quest authoring | 5 of 6 | The required Human run verified the 21-quest path, including prerequisites, both handoff quests and development rewards. Final authoring review remains open. |
-| Named quest NPC development | 5 of 6 | The creator approved the 15 homeland and two transition identities, roles and locations. The source crosswalk matches 43 exported actors. One additional approved supporting speaker brings the runtime count to 44. Comprehensive interaction review remains open. |
-| Homeland dialogue authoring | 5 of 6 | The four-zone server path verified required conversations and retries. Opposite full runs retained the alternative decisions. Full editorial and conditional conversation review remains open. |
-| Zone design | Accepted | The creator accepted the R16 four-zone boundaries, access and placement. This completes the sixth design check. |
-| Quest engine & content | 6 of 7 | Fresh characters completed the four routes with and without optional quests. The full client journey awaits acceptance. |
-| NPCs & dialogue | 6 of 7 | The actor and branch inventory, exported stage links and server interactions passed. Controller checks reached 584 speakers. Linux client checks sampled all four locations. |
-| Combat & character systems | 5 of 7 | The required Human run reached level 20 with equipment, four kills and rewards. Each full Human catalogue run also verified four respawns outside the Human itinerary. Production balance and scenario qualification remain open. |
-| Zone editor & authoring | 6 of 7 | In-game travel across every Covenant zone and separate client checks of the four locations support terrain, transitions and authored content. Two complete exports matched with pinned local inputs. The authoring workflow handoff remains open. |
+| World history & lore | Accepted | The creator accepted the reviewed four-zone vocabulary and lore, including two corrected bounty texts. Image text and runtime-only prompts remain outside scope. |
+| Racial campaigns | 5 of 6 | The server completed the 21-quest required Human path. The exact playable route still needs sign-off. |
+| Homeland quest authoring | Accepted | The creator accepted 34 Human homeland quests and two shared handoffs. The review reconciled 144 actions and the adapted movement, evacuation and arrest scenes. |
+| Named quest NPC development | 5 of 6 | The creator approved 15 homeland and two transition profiles. The export matches 43 registered actors plus the separately approved practice speaker. All 44 need interaction coverage in play. |
+| Homeland dialogue authoring | 5 of 6 | Both catalogue runs together exercised all 299 campaign interactions. The client still needs checks of incomplete stages, return visits, choices and reconnects. |
+| Zone design | Accepted | The creator accepted the four-zone boundaries, access and placement. |
+| Shared campaign | Accepted | The previously accepted handoff and briefing remain within their original scope. |
+| Quest engine & content | 6 of 7 | Each race completed its required and full routes. The complete client journey awaits acceptance. |
+| NPCs & dialogue | 6 of 7 | Controller checks reached 584 speakers. Linux checks sampled four locations and found a view where scenery obscured a speaker. The greeting and interaction worked. |
+| Combat & character systems | 5 of 7 | The required Human run reached level 20 with four kills. Both full catalogues recorded four respawns outside that itinerary. Production balance and scenario qualification remain open. |
+| Zone editor & authoring | 6 of 7 | The creator travelled all Covenant zones. Two earlier exports matched with the same prepared inputs. The authoring workflow handoff remains open. |
 
-The second export used a fresh campaign draft and output directory on the same Linux workstation. Of 35,965 files compared across both exports, 35,964 were byte-identical, including all 28 files in the text scan and the server route cache. Only two absolute output paths in the export report differed. Both runs used the prepared terrain, assets, navigation cache and a pinned local bindings registry. Reproduction on an unprepared checkout remains unverified.
+The earlier repeat export matched 35,964 of 35,965 files byte for byte. Two absolute paths differed in one report. The revised audit then identified three obsolete scope references in two local bounties. In revision 8 only the quest catalogue and two export reports changed. The audit found zero matches across 113,298 JSON values. Reproduction still needs local terrain, assets and a pinned bindings registry.
 
-The creator reported travelling to every Covenant zone in game on 17 December and completing no quests. The exact build and platform were unspecified. On 18 December, separate Linux client sessions using a software renderer exercised the opening offer, movement and dialogue credit and checked greetings and locked offers at the other locations. The complete native quest tour, party play, Windows gameplay and legacy saves remain open. All 11 solo PostgreSQL restarts are counted once. The interrupted attempt contributes no result. The older published playtest snapshot remains separate.
-
-The export audit found zero guarded-term matches in 113,298 JSON strings. The final semantic review and explicit lore approval remain open at 5 of 6. The four new homeland cards raise profile coverage from 31 to 35 of 110. The extra transition card stays outside that denominator.
+The creator visited every Covenant zone on 17 December without completing quests. Separate Linux client runs completed the opening quest, awarded 100 XP, accepted the next quest and checked greetings and locked offers at three other starting positions. Continuous client progression, party play, Windows gameplay and legacy saves remain open. The 11 independent solo server recoveries count once each. The published playtest snapshot remains separate.
 
 ### Beta evidence
 
@@ -66,7 +67,7 @@ the grid highlights the first milestone still awaiting acceptance across that ta
 - **Acceptance** uses the evidenced checks divided by all checks for that
   milestone in `milestone-progress.json`. The three entries under `checks`
   are independent. A later review can start before earlier milestones close.
-  Only Alpha has a recorded checklist. The creator has accepted Zone design and Shared campaign for Alpha narrative. Beta and Release have proposed
+  Only Alpha has a recorded checklist. The creator has accepted World history & lore, Homeland quest authoring, Zone design and Shared campaign for Alpha narrative. Beta and Release have proposed
   requirements in [the criteria](MILESTONE_CRITERIA.json).
 - A grey striped **Pending** segment means there is no assessment. Use `null`
   until there is a defined denominator and a measured numerator. A measured

@@ -19,7 +19,9 @@ function verifyAlphaEvidence() {
       expect(gate.checks.Alpha, name).toEqual({ evidenced, total: entry.alpha.length });
       expect(gate.checks.Beta, name).toBeNull();
       expect(gate.checks.Release, name).toBeNull();
-      const accepted = snapshot === milestones.narrative && ['Shared campaign', 'Zone design'].includes(name);
+      const accepted = snapshot === milestones.narrative && [
+        'World history & lore', 'Homeland quest authoring', 'Zone design', 'Shared campaign',
+      ].includes(name);
       expect(gate.completedGates, name).toBe(accepted ? 1 : 0);
       if (accepted) expect(evidenced).toBe(entry.alpha.length);
     }
@@ -74,8 +76,8 @@ test('local checks are separate from the recorded acceptance checklist', () => {
   }
   expect(milestones.narrative['Named quest NPC development'].checks.Alpha.evidenced).toBe(5);
   expect(milestones.narrative['Racial campaigns'].checks.Alpha.evidenced).toBe(5);
-  expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(5);
-  expect(milestones.narrative['World history & lore'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(6);
+  expect(milestones.narrative['World history & lore'].checks.Alpha.evidenced).toBe(6);
   expect(milestones.narrative['Homeland dialogue authoring'].checks.Alpha.evidenced).toBe(5);
   expect(milestones.narrative['Zone design'].checks.Alpha.evidenced).toBe(6);
   expect(milestones.narrative['Shared campaign'].checks.Alpha.evidenced).toBe(6);

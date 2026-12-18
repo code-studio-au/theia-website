@@ -5,7 +5,7 @@
     "Beta",
     "Release"
   ],
-  "basis": "Covenant R16 candidate 5fa6697da9c45e7c5d3b00c7c2abb5b58eddc2e8, Story d02724a1833ccd78e180f7019c22e4d34d8e18f1, reviewed 18 December 2026. The nine starts remain a separate R16 check at dc4e5f322861007711732e0fae1d0c0f744f9401. Linux Development client 0.1.0.17 and launcher 0.1.22 release evidence comes from ffbb85fe3bc6b609994911f93208b7cb70c7d46b.",
+  "basis": "Covenant R16 candidate 41b24b0b5cab63a7553251273d89f143d1598a9a, Story inputs 9c743cd41c0f66506ab489aa6c5da897f9e9932d, creator decisions 7633408a4c7b47999792d6be261838371148d8d4, reviewed 18 December 2026. The nine starts remain a separate R16 check at dc4e5f322861007711732e0fae1d0c0f744f9401. Linux Development client 0.1.0.17 and launcher 0.1.22 release evidence comes from ffbb85fe3bc6b609994911f93208b7cb70c7d46b.",
   "metrics": [
     {
       "label": "World population",
@@ -54,7 +54,7 @@
         "done": 44,
         "total": 44,
         "unit": "scripted Human quest contacts placed",
-        "detail": "All 43 previously registered actors match their recorded positions. The approved practice role uses one more existing speaker. Linux client tests opened conversations in each Alpha location.",
+        "detail": "All 44 campaign actors match their recorded locations. The server verified all 299 campaign dialogue actions across two runs. Linux checks covered all four locations and found one camera angle that obscures a speaker.",
         "pendingChecks": 0
       }
     },
@@ -105,7 +105,7 @@
         "done": 9,
         "total": 9,
         "unit": "starting locations exported with matching quests",
-        "detail": "Nine starting points were checked in the earlier export. In-game travel and client checks covered all four Alpha locations. Two fresh exports matched on the same prepared workstation. The authoring handoff still needs review.",
+        "detail": "Nine starting points were checked in the earlier export. The creator travelled all Covenant zones. Repeated exports matched on one prepared workstation. A later rebuild corrected two bounty texts. The authoring handoff remains open.",
         "pendingChecks": 0
       }
     },
@@ -122,7 +122,7 @@
         "done": 1,
         "total": 2,
         "unit": "platforms tested on the opening quest",
-        "detail": "The Linux client accepted the opening quest and earned dialogue credit. Separate starting points verified greetings and offer restrictions in the other three locations. A complete client journey and Windows gameplay remain open.",
+        "detail": "The Linux client completed the opening quest, earned 100 XP and accepted the next quest. Separate starts verified greetings and locked offers in the other three locations. Full client travel with quests and Windows gameplay remain open.",
         "pendingChecks": 0
       }
     },
