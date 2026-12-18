@@ -20,7 +20,7 @@ function verifyAlphaEvidence() {
       expect(gate.checks.Beta, name).toBeNull();
       expect(gate.checks.Release, name).toBeNull();
       const accepted = snapshot === milestones.narrative && [
-        'World history & lore', 'Homeland quest authoring', 'Zone design', 'Shared campaign',
+        'World history & lore', 'Racial campaigns', 'Homeland quest authoring', 'Zone design', 'Shared campaign',
       ].includes(name);
       expect(gate.completedGates, name).toBe(accepted ? 1 : 0);
       if (accepted) expect(evidenced).toBe(entry.alpha.length);
@@ -75,7 +75,7 @@ test('local checks are separate from the recorded acceptance checklist', () => {
     expect(acceptanceScore(milestones.implementation[label].checks.Alpha, false)?.value).toBe(86);
   }
   expect(milestones.narrative['Named quest NPC development'].checks.Alpha.evidenced).toBe(5);
-  expect(milestones.narrative['Racial campaigns'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Racial campaigns'].checks.Alpha).toEqual({ evidenced: 6, total: 6 });
   expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(6);
   expect(milestones.narrative['World history & lore'].checks.Alpha.evidenced).toBe(6);
   expect(milestones.narrative['Homeland dialogue authoring'].checks.Alpha.evidenced).toBe(5);
@@ -126,6 +126,8 @@ test('each coverage and acceptance bar shows Alpha, Beta and Release independent
       await expect(group.locator('details li')).toHaveText(outstanding);
       if ('coverage' in metric) await expect(group.locator('details')).toContainText(metric.coverage.detail);
       if (metric.label === 'Racial campaigns') {
+        await expect(group.locator('details')).toContainText('21 required quests through Tidehold');
+        await expect(group.locator('details')).toContainText('Continuous client play remains open');
         await expect(group.locator('details')).toContainText('70 prerequisite links across 91 entries');
       }
       if (metric.label === 'Combat & character systems') {

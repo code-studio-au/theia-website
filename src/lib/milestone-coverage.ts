@@ -40,7 +40,7 @@ export function narrativeCoverage(metric: { label: string; done: number | null; 
     }
     case 'Racial campaigns':
       return {
-        Alpha: count(1, 1, 'Human route outlined through level 20'),
+        Alpha: count(1, 1, 'Human route through level 20. The creator approved the 21 required quests through Tidehold for Alpha narrative. Continuous client play remains open.'),
         Beta: documents(`racial routes outlined through level 40. The Human review traced ${inventory.humanPrerequisiteLinks} prerequisite links across ${inventory.humanReferencesThrough40} entries.`),
         Release: documents('racial routes outlined through level 80'),
       };

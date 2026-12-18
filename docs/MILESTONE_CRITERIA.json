@@ -1,6 +1,6 @@
 {
   "assessmentDate": "2026-12-18",
-  "status": "alpha_lore_quest_authoring_zone_design_and_shared_campaign_narrative_accepted",
+  "status": "alpha_five_narrative_categories_accepted",
   "alphaScope": "LOCKED: complete playable Human levels 1–20 through Millhaven, Stoneford, Valecrown and Tidehold; narrative quest/dialogue/zone continuity plus implemented end-to-end quests, NPCs, combat, progression, multiplayer, persistence, UI, client and launcher. All four zones mandatory.",
   "scoring": "Count each documented Alpha check once. Only a recorded decision accepts a category. The 18 December review includes the committed Covenant candidate. Beta and Release have coverage targets and await separate acceptance checklists.",
   "categories": {
@@ -55,7 +55,7 @@
           },
           {
             "requirement": "Exact playable Alpha route sign-off",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Human 1–20 main campaign documented end to end from Millhaven through Tidehold, including prerequisites and completion",

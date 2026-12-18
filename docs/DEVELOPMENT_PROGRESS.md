@@ -12,14 +12,14 @@ The public /progress/ page has separate Narrative & Lore and Implementation tabs
 
 ## Current review · 18 December 2026
 
-The [revision 8 report](https://github.com/code-studio-au/theia-mmo/tree/41b24b0b5cab63a7553251273d89f143d1598a9a/docs/gameplay/evidence/covenant-alpha-2026-12-18), [four-zone editorial review](https://github.com/code-studio-au/theia-story/blob/7633408a4c7b47999792d6be261838371148d8d4/Theia/Campaigns/Human_Alpha_R16_Editorial_Review_2026-12-18.md) and [creator decisions](https://github.com/code-studio-au/theia-story/blob/7633408a4c7b47999792d6be261838371148d8d4/DECISIONS.md) supersede the snapshots below. The candidate used MMO `41b24b0b` and Story inputs `9c743cd4`. The subsequent approvals changed the decision record and review notes only.
+The [revision 8 report](https://github.com/code-studio-au/theia-mmo/tree/41b24b0b5cab63a7553251273d89f143d1598a9a/docs/gameplay/evidence/covenant-alpha-2026-12-18), [four-zone editorial review](https://github.com/code-studio-au/theia-story/blob/2cf5dfc2a36adacfeb2f721ab1586fb77658285e/Theia/Campaigns/Human_Alpha_R16_Editorial_Review_2026-12-18.md) and [creator decisions](https://github.com/code-studio-au/theia-story/blob/2cf5dfc2a36adacfeb2f721ab1586fb77658285e/DECISIONS.md) supersede the snapshots below. The candidate used MMO `41b24b0b` and Story inputs `9c743cd4`. The subsequent approvals changed the decision record and review notes only.
 
-Narrative & Lore has **39 of 42 checks** with evidence, up from 32. The creator accepted four of seven categories for Alpha. Implementation has **39 of 56 checks**, up from 33, with all eight categories still open. Each chart distinguishes coverage from acceptance. The totals describe the checklists and carry no overall readiness percentage.
+Narrative & Lore has **40 of 42 checks** with evidence, up from 32. The creator accepted five of seven categories for Alpha. Implementation has **39 of 56 checks**, up from 33, with all eight categories still open. Each chart distinguishes coverage from acceptance. The totals describe the checklists and carry no overall readiness percentage.
 
 | Category | Alpha evidence | What the review established |
 | --- | --- | --- |
 | World history & lore | Accepted | The creator accepted the reviewed four-zone vocabulary and lore, including two corrected bounty texts. Image text and runtime-only prompts remain outside scope. |
-| Racial campaigns | 5 of 6 | The server completed the 21-quest required Human path. The exact playable route still needs sign-off. |
+| Racial campaigns | Accepted | The creator approved the [exact 21-quest Human route](https://github.com/code-studio-au/theia-story/blob/2cf5dfc2a36adacfeb2f721ab1586fb77658285e/Theia/Campaigns/Human_Alpha_R16_Editorial_Review_2026-12-18.md#approved-human-route). The server used development travel and restored all required quests at level 20. Continuous client play remains open. |
 | Homeland quest authoring | Accepted | The creator accepted 34 Human homeland quests and two shared handoffs. The review reconciled 144 actions and the adapted movement, evacuation and arrest scenes. |
 | Named quest NPC development | 5 of 6 | The creator approved 15 homeland and two transition profiles. The export matches 43 registered actors plus the separately approved practice speaker. All 44 need interaction coverage in play. |
 | Homeland dialogue authoring | 5 of 6 | Both catalogue runs together exercised all 299 campaign interactions. The client still needs checks of incomplete stages, return visits, choices and reconnects. |
@@ -28,11 +28,11 @@ Narrative & Lore has **39 of 42 checks** with evidence, up from 32. The creator 
 | Quest engine & content | 6 of 7 | Each race completed its required and full routes. The complete client journey awaits acceptance. |
 | NPCs & dialogue | 6 of 7 | Controller checks reached 584 speakers. Linux checks sampled four locations and found a view where scenery obscured a speaker. The greeting and interaction worked. |
 | Combat & character systems | 5 of 7 | The required Human run reached level 20 with four kills. Both full catalogues recorded four respawns outside that itinerary. Production balance and scenario qualification remain open. |
-| Zone editor & authoring | 6 of 7 | The creator travelled all Covenant zones. Two earlier exports matched with the same prepared inputs. The authoring workflow handoff remains open. |
+| Zone editor & authoring | 6 of 7 | All nine revision 8 starts matched the quest and dialogue catalogues. A second local workspace reproduced all 26 gameplay files from the bundled inputs. The authoring workflow handoff remains open. |
 
 The earlier repeat export matched 35,964 of 35,965 files byte for byte. Two absolute paths differed in one report. The revised audit then identified three obsolete scope references in two local bounties. In revision 8 only the quest catalogue and two export reports changed. The audit found zero matches across 113,298 JSON values. Reproduction still needs local terrain, assets and a pinned bindings registry.
 
-The creator visited every Covenant zone on 17 December without completing quests. Separate Linux client runs completed the opening quest, awarded 100 XP, accepted the next quest and checked greetings and locked offers at three other starting positions. Continuous client progression, party play, Windows gameplay and legacy saves remain open. The 11 independent solo server recoveries count once each. The published playtest snapshot remains separate.
+The creator visited every Covenant zone on 17 December without completing quests. Separate Linux client runs completed the opening quest, awarded 100 XP, accepted the next quest and checked greetings and locked offers at three other starting positions. A separate Linux client run completed the optional interview, including a rejected answer with no credit, the corrected response and a 75 XP turn-in. Continuous client progression, party play, Windows gameplay and legacy saves remain open. The 11 independent solo server recoveries count once each. The published playtest snapshot remains separate.
 
 ### Beta evidence
 
