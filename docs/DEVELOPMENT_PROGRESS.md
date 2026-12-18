@@ -14,7 +14,7 @@ The public /progress/ page has separate Narrative & Lore and Implementation tabs
 
 The [Covenant candidate report](https://github.com/code-studio-au/theia-mmo/tree/5fa6697da9c45e7c5d3b00c7c2abb5b58eddc2e8/docs/gameplay/evidence/covenant-alpha-2026-12-18) and [Story approval record](https://github.com/code-studio-au/theia-story/pull/3) supersede the earlier snapshots below. The export used MMO candidate `5fa6697d` and Story main `d02724a1`. Rebuilding the campaign draft with the approved Story edits at `9c743cd4` produced matching files. The report preserves the original source hash and the status of the practice role at test time.
 
-The tracker sums **checks with evidence** separately from **categories accepted**. Narrative & Lore has 37 of 42 checks, up from 32. The creator accepted Zone design and Shared campaign, two of seven categories. Implementation has 38 of 56 checks, up from 33. All eight implementation categories remain open. Expand any card to see its remaining Alpha requirements. These counts carry no overall readiness percentage.
+The tracker sums **checks with evidence** separately from **categories accepted**. Narrative & Lore has 37 of 42 checks, up from 32. The creator accepted Zone design and Shared campaign, two of seven categories. Implementation has 39 of 56 checks, up from 33. All eight implementation categories remain open. Expand any card to see its remaining Alpha requirements. These counts carry no overall readiness percentage.
 
 | Category | Alpha evidence | What changed |
 | --- | --- | --- |
@@ -25,7 +25,9 @@ The tracker sums **checks with evidence** separately from **categories accepted*
 | Quest engine & content | 6 of 7 | Fresh characters completed the four routes with and without optional quests. The full client journey awaits acceptance. |
 | NPCs & dialogue | 6 of 7 | The actor and branch inventory, exported stage links and server interactions passed. Controller checks reached 584 speakers. Linux client checks sampled all four locations. |
 | Combat & character systems | 5 of 7 | The required Human run reached level 20 with equipment, four kills and rewards. Each full Human catalogue run also verified four respawns outside the Human itinerary. Production balance and scenario qualification remain open. |
-| Zone editor & authoring | 5 of 7 | In-game travel across every Covenant zone and separate client checks of the four locations support terrain, transitions and authored content. Clean export reproduction still depends on a local registry. |
+| Zone editor & authoring | 6 of 7 | In-game travel across every Covenant zone and separate client checks of the four locations support terrain, transitions and authored content. Two complete exports matched with pinned local inputs. The authoring workflow handoff remains open. |
+
+The second export used a fresh campaign draft and output directory on the same Linux workstation. Of 35,965 files compared across both exports, 35,964 were byte-identical, including all 28 files in the text scan and the server route cache. Only two absolute output paths in the export report differed. Both runs used the prepared terrain, assets, navigation cache and a pinned local bindings registry. Reproduction on an unprepared checkout remains unverified.
 
 The creator reported travelling to every Covenant zone in game on 17 December and completing no quests. The exact build and platform were unspecified. On 18 December, separate Linux client sessions using a software renderer exercised the opening offer, movement and dialogue credit and checked greetings and locked offers at the other locations. The complete native quest tour, party play, Windows gameplay and legacy saves remain open. All 11 solo PostgreSQL restarts are counted once. The interrupted attempt contributes no result. The older published playtest snapshot remains separate.
 

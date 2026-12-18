@@ -67,9 +67,8 @@ test('local checks are separate from the recorded acceptance checklist', () => {
   const proposals = implementationData.metrics.filter(metric => metric.coverage.pendingChecks);
   expect(proposals).toHaveLength(0);
   expect(milestones.implementation['World population'].checks.Alpha.evidenced).toBe(5);
-  expect(milestones.implementation['Zone editor & authoring'].checks.Alpha.evidenced).toBe(5);
   expect(milestones.implementation['Combat & character systems'].checks.Alpha.evidenced).toBe(5);
-  for (const label of ['NPCs & dialogue', 'Quest engine & content'] as const) {
+  for (const label of ['NPCs & dialogue', 'Quest engine & content', 'Zone editor & authoring'] as const) {
     expect(milestones.implementation[label].checks.Alpha).toEqual({ evidenced: 6, total: 7 });
     expect(acceptanceScore(milestones.implementation[label].checks.Alpha, false)?.value).toBe(86);
   }

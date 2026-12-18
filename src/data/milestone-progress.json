@@ -145,7 +145,7 @@
       "completedGates": 0,
       "checks": {
         "Alpha": {
-          "evidenced": 5,
+          "evidenced": 6,
           "total": 7
         },
         "Beta": null,

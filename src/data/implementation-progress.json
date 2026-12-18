@@ -105,7 +105,7 @@
         "done": 9,
         "total": 9,
         "unit": "starting locations exported with matching quests",
-        "detail": "The earlier export checked nine starting points. In-game travel covered every Covenant zone. A separate Linux check verified NPCs and dialogue at all four Alpha locations. Clean export reproduction still needs a local input.",
+        "detail": "Nine starting points were checked in the earlier export. In-game travel and client checks covered all four Alpha locations. Two fresh exports matched on the same prepared workstation. The authoring handoff still needs review.",
         "pendingChecks": 0
       }
     },

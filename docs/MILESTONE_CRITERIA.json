@@ -407,7 +407,7 @@
           },
           {
             "requirement": "Alpha content export reproducibility verified end to end",
-            "documented": false
+            "documented": true
           },
           {
             "requirement": "Alpha authoring workflow acceptance and handoff",
