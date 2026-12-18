@@ -40,8 +40,8 @@ export function narrativeCoverage(metric: { label: string; done: number | null; 
     }
     case 'Racial campaigns':
       return {
-        Alpha: count(1, 1, 'Human route outlined through level 20'),
-        Beta: documents('racial routes outlined through level 40'),
+        Alpha: count(1, 1, 'Human route through level 20. The creator approved the 21 required quests through Tidehold for Alpha narrative. Continuous client play remains open.'),
+        Beta: documents(`racial routes outlined through level 40. The Human review traced ${inventory.humanPrerequisiteLinks} prerequisite links across ${inventory.humanReferencesThrough40} entries.`),
         Release: documents('racial routes outlined through level 80'),
       };
     case 'Homeland quest authoring':
@@ -90,7 +90,7 @@ export function implementationCoverage({ label, coverage: Alpha }: { label: stri
     case 'Combat & character systems':
       return {
         Alpha,
-        Beta: count(Alpha.done, 40 - 1, 'level gains demonstrated from 1 to 40'),
+        Beta: count(Alpha.done, 40 - 1, `level gains demonstrated from 1 to 40. Solo runs verified ${local.routesThrough20} of ${summary.races} races to level 20 and ${local.routesThrough40} of ${summary.races} through level 40.`),
         Release: count(Alpha.done, 80 - 1, 'level gains demonstrated from 1 to 80'),
       };
     case 'Multiplayer & persistence':

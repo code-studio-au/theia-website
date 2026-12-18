@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "metrics": [
     {
       "label": "World history & lore",
@@ -7,7 +7,7 @@
       "done": 13,
       "total": 13,
       "override": null,
-      "note": "Core history and canon are extensively documented; some detailed decisions and final checks remain.",
+      "note": "The creator accepted the four-zone Human Alpha lore and terminology review. The wider history and later revelations still need final review.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -31,7 +31,7 @@
           "total": 13
         }
       ],
-      "assessment": "Ten of 13 foundational topics have confirmed direction; detailed decisions and final review remain.",
+      "assessment": "The reviewed Alpha export includes two corrected local bounties. Image text and prompts created only at runtime remain outside scope. Ten of 13 foundational topics have confirmed direction for the wider story.",
       "countLabel": "documented"
     },
     {
@@ -40,7 +40,7 @@
       "done": 8,
       "total": 8,
       "override": null,
-      "note": "Covenant and Dominion level 1–80 editorial baselines approved for all eight races. Detailed route, staging and conditional review remain.",
+      "note": "The creator accepted the Human Alpha route through Tidehold. All eight races have approved level 1–80 editorial baselines. The remaining routes need detailed review.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -64,7 +64,7 @@
           "total": 8
         }
       ],
-      "assessment": "Both faction baselines accepted on 17 December; final per-stage and per-route certification remains open. The Human route and Tidehold handoff are documented.",
+      "assessment": "The creator approved the 21 required Human quests through Tidehold on 18 December. The server completed the route with development travel and restored it after restart. Continuous client play remains open.",
       "countLabel": "documented"
     },
     {
@@ -73,7 +73,7 @@
       "done": 369,
       "total": 369,
       "override": null,
-      "note": "All 369 homeland quest concepts have matching first-pass sources. Both faction editorial baselines are accepted; exact per-stage consistency and final approvals remain open.",
+      "note": "All 369 homeland concepts have first drafts. The creator accepted the 34 Human homeland quests and their two shared handoffs for Alpha.",
       "completedStages": 3,
       "stageCoverage": [
         {
@@ -97,7 +97,7 @@
           "total": 369
         }
       ],
-      "assessment": "369 unique first-pass quest IDs verified across the eight homeland source packs. Human graph audit covers 34 homeland IDs; this is a dependency-only check, not full consistency sign-off.",
+      "assessment": "The Alpha review matched all 144 source actions in order and confirmed the adapted handoffs. The full branch and consistency review across eight races remains open.",
       "reviewSubchecks": [
         {
           "label": "Editorial dependency graph",
@@ -116,8 +116,8 @@
     },
     {
       "label": "Named quest NPC development",
-      "scope": "Named homeland quest offer/turn-in contacts",
-      "done": 31,
+      "scope": "Named homeland contacts in the planning registers",
+      "done": 35,
       "total": 110,
       "override": null,
       "note": "738 quest contact assignments are documented separately. Unnamed supporting NPCs, ambient population and placement remain outside the named-contact denominator.",
@@ -132,7 +132,7 @@
           "total": 110
         },
         {
-          "done": 31,
+          "done": 35,
           "total": 110
         },
         {
@@ -144,7 +144,7 @@
           "total": 110
         }
       ],
-      "assessment": "110 named contacts documented; 31 individual profile documents verified. Contact roles and profile drafts remain provisional where not explicitly approved.",
+      "assessment": "The creator approved the names, roles and locations of 15 homeland and two transition contacts. The wider homeland register has 35 of 110 profiles. The client still needs a full interaction review across 44 campaign actors.",
       "countLabel": "individual profiles documented"
     },
     {
@@ -177,7 +177,7 @@
           "total": 369
         }
       ],
-      "assessment": "148 Covenant and 221 Dominion homeland quest IDs; editorial baseline accepted for both factions. No exhaustive dialogue-branch audit.",
+      "assessment": "First drafts cover 148 Covenant and 221 Dominion homeland quests. Server runs exercised the Human choices and retries. The client review still needs incomplete objectives, return visits and reconnects.",
       "countLabel": "documented"
     },
     {
@@ -210,7 +210,7 @@
           "total": 24
         }
       ],
-      "assessment": "Every homeland zone has a quest and contact design. Dedicated settlement/service or geography briefs cover 12 Covenant zones; no equivalent separate full Dominion layout briefs verified in the story repository.",
+      "assessment": "The creator accepted the layout, boundaries, access and placement of the four Alpha locations. Remaining geography and other regions have separate reviews.",
       "countLabel": "documented"
     },
     {
@@ -323,7 +323,7 @@
     "covenantThrough40": 67,
     "dominionAdditionalThrough40": 61,
     "sharedThrough40": 26,
-    "humanProfiles": 11,
+    "humanProfiles": 15,
     "humanContacts": 15,
     "humanHomelands": 3,
     "handoffQuests": 2,
@@ -331,7 +331,9 @@
     "humanDialogueDrafts": 34,
     "humanZonePlans": 3,
     "sharedDraftsThrough40": 26,
-    "handoffDrafts": 2
+    "handoffDrafts": 2,
+    "humanReferencesThrough40": 91,
+    "humanPrerequisiteLinks": 70
   },
   "editorialBaseline": {
     "approvedFactions": 2,

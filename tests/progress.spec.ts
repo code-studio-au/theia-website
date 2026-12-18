@@ -19,7 +19,11 @@ function verifyAlphaEvidence() {
       expect(gate.checks.Alpha, name).toEqual({ evidenced, total: entry.alpha.length });
       expect(gate.checks.Beta, name).toBeNull();
       expect(gate.checks.Release, name).toBeNull();
-      expect(gate.completedGates, name).toBe(0);
+      const accepted = snapshot === milestones.narrative && [
+        'World history & lore', 'Racial campaigns', 'Homeland quest authoring', 'Zone design', 'Shared campaign',
+      ].includes(name);
+      expect(gate.completedGates, name).toBe(accepted ? 1 : 0);
+      if (accepted) expect(evidenced).toBe(entry.alpha.length);
     }
   }
 }
@@ -60,19 +64,22 @@ test('later reviews distinguish unassessed, measured and accepted milestones', (
 
 test('local checks are separate from the recorded acceptance checklist', () => {
   expect(implementationData.metrics.map(({ coverage }) => [coverage.done, coverage.total])).toEqual([
-    [4, 4], [36, 36], [43, 43], [19, 19], [6, 6], [9, 9], [1, 2], [192, 192],
+    [4, 4], [36, 36], [44, 44], [19, 19], [11, 11], [9, 9], [1, 2], [192, 192],
   ]);
   const proposals = implementationData.metrics.filter(metric => metric.coverage.pendingChecks);
   expect(proposals).toHaveLength(0);
-  for (const label of ['World population', 'Quest engine & content'] as const) {
-    expect(milestones.implementation[label].checks.Alpha).toEqual({ evidenced: 5, total: 7 });
-    expect(acceptanceScore(milestones.implementation[label].checks.Alpha, false)?.value).toBe(71);
+  expect(milestones.implementation['World population'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.implementation['Combat & character systems'].checks.Alpha.evidenced).toBe(5);
+  for (const label of ['NPCs & dialogue', 'Quest engine & content', 'Zone editor & authoring'] as const) {
+    expect(milestones.implementation[label].checks.Alpha).toEqual({ evidenced: 6, total: 7 });
+    expect(acceptanceScore(milestones.implementation[label].checks.Alpha, false)?.value).toBe(86);
   }
-  expect(milestones.narrative['Racial campaigns'].checks.Alpha.evidenced).toBe(5);
-  expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(4);
-  expect(milestones.narrative['World history & lore'].checks.Alpha.evidenced).toBe(5);
-  expect(milestones.narrative['Homeland dialogue authoring'].checks.Alpha.evidenced).toBe(4);
-  expect(milestones.narrative['Zone design'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Named quest NPC development'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Racial campaigns'].checks.Alpha).toEqual({ evidenced: 6, total: 6 });
+  expect(milestones.narrative['Homeland quest authoring'].checks.Alpha.evidenced).toBe(6);
+  expect(milestones.narrative['World history & lore'].checks.Alpha.evidenced).toBe(6);
+  expect(milestones.narrative['Homeland dialogue authoring'].checks.Alpha.evidenced).toBe(5);
+  expect(milestones.narrative['Zone design'].checks.Alpha.evidenced).toBe(6);
   expect(milestones.narrative['Shared campaign'].checks.Alpha.evidenced).toBe(6);
 });
 
@@ -81,15 +88,15 @@ const coverageCounts: Record<string, ([number, number] | null)[]> = {
   'World history & lore': [[13, 13], [13, 13], [13, 13]],
   'Racial campaigns': [[1, 1], [8, 8], [8, 8]],
   'Homeland quest authoring': [[34, 34], [369, 369], [369, 369]],
-  'Named quest NPC development': [[11, 15], [31, 110], [31, 110]],
+  'Named quest NPC development': [[15, 15], [35, 110], [35, 110]],
   'Homeland dialogue authoring': [[34, 34], [369, 369], [369, 369]],
   'Zone design': [[3, 3], [24, 24], [24, 24]],
   'Shared campaign': [[2, 2], [26, 26], [119, 119]],
   'World population': [[4, 4], [12, 24], [12, 24]],
   'Quest engine & content': [[36, 36], [150, 497], [150, 590]],
-  'NPCs & dialogue': [[43, 43], [296, 738], [296, 738]],
+  'NPCs & dialogue': [[44, 44], [296, 738], [296, 738]],
   'Combat & character systems': [[19, 19], [19, 39], [19, 79]],
-  'Multiplayer & persistence': [[6, 6], [150, 497], [150, 590]],
+  'Multiplayer & persistence': [[11, 11], [150, 497], [150, 590]],
   'Zone editor & authoring': [[9, 9], [12, 24], [12, 24]],
   'Client, interface & launcher': [[1, 2], null, null],
   'Playtesting & release readiness': [[192, 192], [150, 497], [150, 590]],
@@ -102,6 +109,8 @@ test('each coverage and acceptance bar shows Alpha, Beta and Release independent
     await page.locator('#tab-' + tab).click();
     const panel = page.locator('#panel-' + tab);
     await expect(panel).not.toContainText('%');
+    await expect(panel.locator('.review, h2 + .explanation + .gate-axis')).toHaveCount(0);
+    await expect(panel.locator('h2 + .gate-axis + .metric-grid')).toHaveCount(1);
     const metrics = tab === 'narrative' ? narrativeData.metrics : implementationData.metrics;
     const snapshot: Record<string, Review> = milestones[tab];
     for (const metric of metrics) {
@@ -111,8 +120,19 @@ test('each coverage and acceptance bar shows Alpha, Beta and Release independent
       await expect(card.locator('.scope')).toHaveCount(0);
       await expect(group.locator('table + details > summary')).toHaveText('Milestone details');
       await expect(card.locator('p:visible')).toHaveCount(0);
-      const status = 'coverage' in metric ? [metric.coverage.detail] : [metric.note, metric.assessment];
-      for (const text of status) await expect(card.getByText(text, { exact: true })).toHaveCount(0);
+      const checklist = tab === 'narrative' ? criteria.categories['Narrative & Lore'] : criteria.categories.Implementation;
+      const entry = Object.entries(checklist).find(([key]) => key === metric.label)![1];
+      const outstanding = entry.alpha.filter(item => !item.documented).map(item => item.requirement);
+      await expect(group.locator('details li')).toHaveText(outstanding);
+      if ('coverage' in metric) await expect(group.locator('details')).toContainText(metric.coverage.detail);
+      if (metric.label === 'Racial campaigns') {
+        await expect(group.locator('details')).toContainText('21 required quests through Tidehold');
+        await expect(group.locator('details')).toContainText('Continuous client play remains open');
+        await expect(group.locator('details')).toContainText('70 prerequisite links across 91 entries');
+      }
+      if (metric.label === 'Combat & character systems') {
+        await expect(group.locator('details')).toContainText('4 of 8 races to level 20 and 0 of 8 through level 40');
+      }
       const table = group.getByRole('table', { name: metric.label + ' milestones' });
       await expect(table.getByRole('columnheader')).toHaveText(['Alpha', 'Beta', 'Release']);
       await expect(table.getByRole('rowheader').locator('strong')).toHaveText(['Coverage', 'Acceptance']);
@@ -122,6 +142,12 @@ test('each coverage and acceptance bar shows Alpha, Beta and Release independent
         for (const [i, stage] of milestones.gates.entries()) {
           const segment = bar.locator('.gate-segment').nth(i);
           const progress = segment.getByRole('progressbar');
+          if (kind === 'acceptance' && i < snapshot[metric.label].completedGates) {
+            await expect(segment.locator('.fraction')).toHaveText('Accepted');
+            await expect(progress).toHaveAttribute('value', '100');
+            await expect(progress).toHaveAttribute('aria-valuetext', 'Criteria met');
+            continue;
+          }
           const pair = kind === 'coverage' ? coverageCounts[metric.label][i]
             : i === 0 ? [alpha.evidenced, alpha.total] : null;
           if (pair === null) {
@@ -176,7 +202,6 @@ test('development progress switches independent tabs on desktop and mobile', asy
     await expect(implementationPanel.locator('.gate-chart')).toHaveCount(8);
     await expect(implementationPanel.locator('.gate-axis li')).toHaveText(['Start','Alpha','Beta','Release']);
     await expect(implementationPanel.locator('.gate-axis [aria-current="step"]')).toHaveText('Alpha');
-    await expect(implementationPanel.locator('.explanation')).toContainText('local build');
     await expect(implementationPanel).not.toContainText('Seven Roads');
     await expect(implementationPanel).not.toContainText('R9 implementation details');
     await expect(implementationPanel.locator('.playtest')).toHaveCount(0);
