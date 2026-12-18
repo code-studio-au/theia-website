@@ -41,7 +41,7 @@ export function narrativeCoverage(metric: { label: string; done: number | null; 
     case 'Racial campaigns':
       return {
         Alpha: count(1, 1, 'Human route outlined through level 20'),
-        Beta: documents('racial routes outlined through level 40'),
+        Beta: documents(`racial routes outlined through level 40. The Human review traced ${inventory.humanPrerequisiteLinks} prerequisite links across ${inventory.humanReferencesThrough40} entries.`),
         Release: documents('racial routes outlined through level 80'),
       };
     case 'Homeland quest authoring':
@@ -69,7 +69,7 @@ export function narrativeCoverage(metric: { label: string; done: number | null; 
 
 // The Covenant inventory already includes the shared level 20–40 references.
 // Count only additional Dominion concepts, then add the shared level 40–80 references once.
-export const through40 = summary.homelandQuestConcepts + inventory.covenantThrough40 + inventory.dominionAdditionalThrough40;
+const through40 = summary.homelandQuestConcepts + inventory.covenantThrough40 + inventory.dominionAdditionalThrough40;
 const through80 = through40 + summary.sharedQuestConcepts - inventory.sharedThrough40;
 
 export function implementationCoverage({ label, coverage: Alpha }: { label: string; coverage: Count }): StageCoverage {
@@ -90,7 +90,7 @@ export function implementationCoverage({ label, coverage: Alpha }: { label: stri
     case 'Combat & character systems':
       return {
         Alpha,
-        Beta: count(Alpha.done, 40 - 1, 'level gains demonstrated from 1 to 40'),
+        Beta: count(Alpha.done, 40 - 1, `level gains demonstrated from 1 to 40. Solo runs verified ${local.routesThrough20} of ${summary.races} races to level 20 and ${local.routesThrough40} of ${summary.races} through level 40.`),
         Release: count(Alpha.done, 80 - 1, 'level gains demonstrated from 1 to 80'),
       };
     case 'Multiplayer & persistence':

@@ -108,6 +108,8 @@ test('each coverage and acceptance bar shows Alpha, Beta and Release independent
     await page.locator('#tab-' + tab).click();
     const panel = page.locator('#panel-' + tab);
     await expect(panel).not.toContainText('%');
+    await expect(panel.locator('.review, h2 + .explanation + .gate-axis')).toHaveCount(0);
+    await expect(panel.locator('h2 + .gate-axis + .metric-grid')).toHaveCount(1);
     const metrics = tab === 'narrative' ? narrativeData.metrics : implementationData.metrics;
     const snapshot: Record<string, Review> = milestones[tab];
     for (const metric of metrics) {
@@ -122,6 +124,12 @@ test('each coverage and acceptance bar shows Alpha, Beta and Release independent
       const outstanding = entry.alpha.filter(item => !item.documented).map(item => item.requirement);
       await expect(group.locator('details li')).toHaveText(outstanding);
       if ('coverage' in metric) await expect(group.locator('details')).toContainText(metric.coverage.detail);
+      if (metric.label === 'Racial campaigns') {
+        await expect(group.locator('details')).toContainText('70 prerequisite links across 91 entries');
+      }
+      if (metric.label === 'Combat & character systems') {
+        await expect(group.locator('details')).toContainText('4 of 8 races to level 20 and 0 of 8 through level 40');
+      }
       const table = group.getByRole('table', { name: metric.label + ' milestones' });
       await expect(table.getByRole('columnheader')).toHaveText(['Alpha', 'Beta', 'Release']);
       await expect(table.getByRole('rowheader').locator('strong')).toHaveText(['Coverage', 'Acceptance']);
@@ -181,9 +189,6 @@ test('development progress switches independent tabs on desktop and mobile', asy
     await expect(narrativePanel).toBeVisible();
     await expect(implementationPanel).toBeHidden();
     await expect(narrativePanel.locator('.gate-chart')).toHaveCount(7);
-    await expect(narrativePanel.locator('.review')).toContainText('37 of 42 checks have evidence. 2 of 7 categories accepted.');
-    await expect(narrativePanel.locator('.review')).toContainText('70 prerequisite links across 91 entries');
-    await expect(narrativePanel.locator('.review')).toContainText('Acceptance review pending.');
     await expect(narrativePanel).toContainText('campaign editorial baselines are approved (8 of 8 racial routes)');
     await expect(narrativePanel.locator('.gate-axis [aria-current="step"]')).toHaveText('Alpha');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `narrative ${width}px`).toBe(true);
@@ -194,11 +199,6 @@ test('development progress switches independent tabs on desktop and mobile', asy
     await expect(implementationPanel.locator('.gate-chart')).toHaveCount(8);
     await expect(implementationPanel.locator('.gate-axis li')).toHaveText(['Start','Alpha','Beta','Release']);
     await expect(implementationPanel.locator('.gate-axis [aria-current="step"]')).toHaveText('Alpha');
-    await expect(implementationPanel.locator('.explanation')).toContainText('local build');
-    await expect(implementationPanel.locator('.review')).toContainText('38 of 56 checks have evidence. 0 of 8 categories accepted.');
-    await expect(implementationPanel.locator('.review')).toContainText('4 of 8 races verified to level 20');
-    await expect(implementationPanel.locator('.review')).toContainText('0 of 8 through level 40');
-    await expect(implementationPanel.locator('.review')).toContainText('150 of 497 campaign quests');
     await expect(implementationPanel).not.toContainText('Seven Roads');
     await expect(implementationPanel).not.toContainText('R9 implementation details');
     await expect(implementationPanel.locator('.playtest')).toHaveCount(0);
