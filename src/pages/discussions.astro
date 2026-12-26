@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import RoadmapDiscussion from '../components/RoadmapDiscussion.astro';
+import { url } from '../lib/site';
+const discussions = 'https://github.com/code-studio-au/theia-community/discussions';
+---
+<Base title="Community Discussions" description="Join the public Theia Online community discussion, share ideas, and explore development conversations." image="images/story.webp">
+  <header class="discussion-hero ornate-rule" style={'--banner: url(' + url('images/story.webp') + ')'}>
+    <div class="wrap">
+      <h1>Community Discussions</h1>
+      <p>Talk about Theia, share ideas and follow the game's development.</p>
+      <div class="discussion-links">
+        <Button href={discussions}>Browse all discussions</Button>
+        <Button href={url('roadmap/')}>Development roadmap</Button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap discussion-content">
+    <div class="prose">
+      <p>This is the general public conversation. For a particular feature, open its roadmap card to join its dedicated discussion. To start a new topic or browse other conversations, visit Theia Community on GitHub.</p>
+      <RoadmapDiscussion general />
+    </div>
+  </div>
+</Base>
+<style>
+  .discussion-hero{padding:52px 0 38px;background:linear-gradient(180deg,#031725ad,#031725f5),var(--banner) center/cover;text-align:center}
+  h1{font:400 clamp(30px,5vw,54px)/1.15 var(--display);color:#ffdda0;line-height:1.15;margin-bottom:12px}
+  .discussion-hero p{font-size:21px;max-width:660px;margin:0 auto 18px;color:var(--white)}
+  .discussion-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .discussion-content{padding:36px 0 64px}
+</style>
