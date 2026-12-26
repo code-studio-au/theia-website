@@ -44,6 +44,18 @@ test('public roadmap renders published cards, category filtering, responsive lay
       await expect(page.locator('.roadmap-card:visible')).toHaveCount(published);
     }
   }
+  const discussionResponse = await request.get('discussions/');
+  expect(discussionResponse.status()).toBe(200);
+  const discussionHtml = await discussionResponse.text();
+  expect(discussionHtml).toContain('data-category="General"');
+  expect(discussionHtml).toContain('data-category-id="DIC_kwDOWi8oes4DOclJ"');
+  expect(discussionHtml).not.toContain('DIC_kwDOWi8oes4DOclI');
+  await page.goto('./discussions/');
+  await expect(page.getByRole('heading', { name: 'Community Discussions' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'General discussion' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse all discussions' })).toHaveAttribute('href', 'https://github.com/code-studio-au/theia-community/discussions');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.goto('./roadmap/');
   if (published) {
     const first = page.locator('.roadmap-card a').first();
     const href = await first.getAttribute('href');

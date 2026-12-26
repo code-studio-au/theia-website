@@ -7,7 +7,7 @@ interface Props { title?: string; description?: string; image?: string; home?: b
 const { title, description = site.description, image = 'images/hero.webp', home = false, noindex = false } = Astro.props;
 const documentTitle = title ? `${title} | Theia Online` : 'Theia Online — Explore a Living World';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const nav = [['Home', ''], ['World', 'world/'], ['Races', 'races/'], ['Story', 'story/'], ['Progress', 'progress/'], ['Roadmap', 'roadmap/'], ['Media', 'media/'], ['News', 'news/']];
+const nav = [['Home', ''], ['World', 'world/'], ['Races', 'races/'], ['Story', 'story/'], ['Progress', 'progress/'], ['Roadmap', 'roadmap/'], ['Discussions', 'discussions/'], ['Media', 'media/'], ['News', 'news/']];
 const active = (path: string) => path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname === url();
 ---
 <!doctype html>
@@ -59,7 +59,7 @@ const active = (path: string) => path ? Astro.url.pathname.startsWith(url(path))
       toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation'); nav?.classList.toggle('is-open', open); });
       document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
       nav?.addEventListener('click', (event) => { if ((event.target as HTMLElement).closest('a')) closeMenu(); });
-      window.matchMedia('(min-width: 981px)').addEventListener('change', closeMenu);
+      window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
     </script>
   </body>
 </html>

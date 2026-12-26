@@ -1,16 +1,20 @@
 ---
+interface Props { general?: boolean }
+const { general = false } = Astro.props;
+const category = general ? 'General' : 'Announcements';
+const categoryId = general ? 'DIC_kwDOWi8oes4DOclJ' : 'DIC_kwDOWi8oes4DOclI';
 const discussionRepository = 'https://github.com/code-studio-au/theia-community/discussions';
 ---
 <section class="task-discussion" aria-labelledby="task-discussion-title">
-  <h2 id="task-discussion-title">Community discussion</h2>
+  <h2 id="task-discussion-title">{general ? "General discussion" : "Community discussion"}</h2>
   <p class="discussion-note">Read comments and reactions below. Sign in with GitHub to participate. Comments are public and stored in <a href={discussionRepository}>Theia Community on GitHub</a>.</p>
   <div class="giscus"></div>
   <script is:inline
     src="https://giscus.app/client.js"
     data-repo="code-studio-au/theia-community"
     data-repo-id="R_kgDOWi8oeg"
-    data-category="Announcements"
-    data-category-id="DIC_kwDOWi8oes4DOclI"
+    data-category={category}
+    data-category-id={categoryId}
     data-mapping="pathname"
     data-strict="1"
     data-reactions-enabled="1"
