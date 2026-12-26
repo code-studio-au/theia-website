@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedRoadmap, columns } from '../../lib/roadmap';
+import { url } from '../../lib/site';
+const tasks = await publishedRoadmap();
+const categories = [...new Set(tasks.map(task => task.data.category))].sort();
+---
+<Base title="Development Roadmap" description="Explore planned features, ongoing development and validation for Theia Online." image="images/story.webp">
+  <header class="roadmap-hero ornate-rule" style={'--banner: url(' + url('images/story.webp') + ')'}>
+    <div class="wrap">
+      <p class="eyebrow">Alpha Validation</p>
+      <h1>Development Roadmap</h1>
+      <p>Follow the features and world improvements we are working towards. Plans may evolve as we playtest.</p>
+      <a href={url('progress/')}>View milestone progress →</a>
+    </div>
+  </header>
+  <div class="roadmap-wrap">
+    <div class="roadmap-toolbar">
+      <p role="status" id="roadmap-count">{tasks.length} tasks</p>
+      <div hidden id="roadmap-filter"><label for="roadmap-category">Category</label>
+        <select id="roadmap-category"><option value="">All categories</option>{categories.map(category => <option value={category}>{category}</option>)}</select>
+      </div>
+    </div>
+    <div class="roadmap-board" aria-label="Development tasks">
+      {columns.map(column => {
+        const items = tasks.filter(task => task.data.status === column.id);
+        return <section class="roadmap-column" data-column={column.id} aria-labelledby={'heading-' + column.id}>
+          <div class="column-head"><h2 id={'heading-' + column.id}>{column.label}</h2><span data-count aria-label={items.length + ' tasks'}>{items.length}</span></div>
+          <ul>{items.map(task => <li class="roadmap-card" data-category={task.data.category}>
+            <a href={url('roadmap/' + task.id + '/')}>
+              <div class="card-meta"><span>{task.data.category}</span>{task.data.priority !== 'unassigned' && <span>{task.data.priority} priority</span>}</div>
+              <h3>{task.data.title}</h3><p>{task.data.description}</p>
+            </a>
+          </li>)}</ul>
+          <p class="empty-column" data-empty hidden={items.length !== 0}>No tasks in this column.</p>
+        </section>;
+      })}
+    </div>
+  </div>
+</Base>
+<script>
+  const filter = document.querySelector<HTMLSelectElement>('#roadmap-category');
+  const toolbar = document.querySelector<HTMLElement>('#roadmap-filter');
+  const count = document.querySelector<HTMLElement>('#roadmap-count');
+  const columns = Array.from(document.querySelectorAll<HTMLElement>('[data-column]'));
+  if (filter && toolbar && count) {
+    toolbar.hidden = false;
+    const apply = () => {
+      let total = 0;
+      for (const column of columns) {
+        const cards = Array.from(column.querySelectorAll<HTMLElement>('.roadmap-card'));
+        let visible = 0;
+        for (const card of cards) {
+          card.hidden = Boolean(filter.value && card.dataset.category !== filter.value);
+          if (!card.hidden) visible++;
+        }
+        total += visible;
+        const number = column.querySelector<HTMLElement>('[data-count]');
+        if (number) { number.textContent = String(visible); number.setAttribute('aria-label', visible + ' tasks'); }
+        const empty = column.querySelector<HTMLElement>('[data-empty]');
+        if (empty) empty.hidden = visible !== 0;
+      }
+      count.textContent = total + (total === 1 ? ' task' : ' tasks');
+    };
+    filter.addEventListener('change', apply);
+    apply();
+  }
+</script>
+<style>
+  .roadmap-hero{padding:52px 0 38px;background:linear-gradient(180deg,#031725ad,#031725f5),var(--banner) center/cover;text-align:center}
+  h1{font:400 clamp(30px,5vw,54px)/1.15 var(--display);color:#ffdda0;margin-bottom:12px}
+  .roadmap-hero p:not(.eyebrow){font-size:21px;max-width:660px;margin:0 auto 12px;color:var(--white)}
+  .roadmap-hero a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+  .roadmap-wrap{width:min(94%,1480px);margin:auto;padding:32px 0 64px}
+  .roadmap-toolbar,.roadmap-toolbar div{display:flex;align-items:center;gap:12px}
+  .roadmap-toolbar{justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;color:var(--muted)}
+  .roadmap-toolbar select{font:inherit;background:#0b2a3d;color:var(--white);border:1px solid var(--gold-dim);padding:7px 10px;max-width:100%}
+  .roadmap-toolbar select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .roadmap-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+  .roadmap-column{min-width:0;background:#071f30;border:1px solid #a8793566;border-top:3px solid var(--column-accent,#b5c5cd);padding:12px}
+  [data-column="in-progress"]{--column-accent:#86bce1}
+  [data-column="validation"]{--column-accent:var(--gold)}
+  [data-column="completed"]{--column-accent:#8dc7a1}
+  .column-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 14px}
+  .column-head h2{font:600 clamp(16px,1.5vw,20px)/1.2 var(--display);color:var(--column-accent,#c1cbd0)}
+  .column-head span{font:600 15px var(--body);color:var(--muted);padding:2px 9px;border:1px solid #a8793566}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .roadmap-card a{display:block;height:100%;padding:15px;border:1px solid #9b793d99;background:linear-gradient(145deg,#0b2a3d,#041a28);overflow-wrap:anywhere}
+  .roadmap-card a:hover,.roadmap-card a:focus-visible{border-color:var(--gold);background:#103448}
+  .card-meta{display:flex;flex-wrap:wrap;gap:6px;color:var(--gold);font-size:14px;margin-bottom:8px}
+  .card-meta span{padding:2px 6px;border:1px solid #a8793566}
+  .roadmap-card h3{color:var(--white);font-size:21px;line-height:1.2;margin-bottom:8px}
+  .roadmap-card p{color:var(--muted);font-size:16px;line-height:1.4}
+  .empty-column{color:var(--muted);font-size:16px;padding:15px 4px;text-align:center}
+  @media(max-width:1050px){.roadmap-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.roadmap-board{grid-template-columns:1fr}.roadmap-wrap{width:90%}.roadmap-toolbar div{flex-wrap:wrap}.roadmap-hero{padding:40px 0 28px}}
+</style>
