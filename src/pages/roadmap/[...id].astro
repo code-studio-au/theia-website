@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import RoadmapDiscussion from '../../components/RoadmapDiscussion.astro';
 import { columns, publishedRoadmap } from '../../lib/roadmap';
 import { url } from '../../lib/site';
 export async function getStaticPaths() {
@@ -24,6 +25,7 @@ const status = columns.find(column => column.id === task.data.status)?.label;
     <div class="article-body prose">
       <Content />
       {related.length > 0 && <section aria-labelledby="dependencies"><h2 id="dependencies">Related prerequisites</h2><ul>{related.map(item => <li><a href={url('roadmap/' + item.id + '/')}>{item.data.title}</a></li>)}</ul></section>}
+      <RoadmapDiscussion />
       <footer class="article-footer"><a href={url('roadmap/')}>Return to the roadmap</a></footer>
     </div>
   </article>

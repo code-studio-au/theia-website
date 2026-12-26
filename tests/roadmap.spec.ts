@@ -2,14 +2,29 @@ import { test, expect } from '@playwright/test';
 import { readdir, readFile } from 'node:fs/promises';
 
 test('public roadmap renders published cards, category filtering, responsive layout and task routes', async ({ page, request }) => {
+  // Keep CI independent of a real community discussion and third-party network.
+  await page.route('https://giscus.app/**', route => route.abort());
   const files = (await readdir('src/content/roadmap')).filter(file => file.endsWith('.md'));
   let published = 0;
   for (const file of files) {
     const source = await readFile('src/content/roadmap/' + file, 'utf8');
     const path = 'roadmap/' + file.replace(/\.md$/, '') + '/';
     const draft = !/^draft: false$/m.test(source);
-    expect((await request.get(path)).status(), path).toBe(draft ? 404 : 200);
-    if (!draft) published++;
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(draft ? 404 : 200);
+    if (!draft) {
+      published++;
+      const html = await response.text();
+      for (const marker of [
+        'https://giscus.app/client.js',
+        'data-repo="code-studio-au/theia-community"',
+        'data-repo-id="R_kgDOWi8oeg"',
+        'data-category-id="DIC_kwDOWi8oes4DOclI"',
+        'data-mapping="pathname"',
+        'data-strict="1"',
+        'data-loading="lazy"',
+      ]) expect(html, path).toContain(marker);
+    }
   }
   for (const width of [1440, 1024, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -35,6 +50,8 @@ test('public roadmap renders published cards, category filtering, responsive lay
     await first.click();
     expect(new URL(page.url()).pathname).toBe(href);
     await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'Community discussion' })).toBeVisible();
+    await expect(page.locator('script[src="https://giscus.app/client.js"]')).toHaveCount(1);
     await page.getByRole('link', { name: 'Return to the roadmap' }).click();
     await expect(page.locator('.roadmap-card')).toHaveCount(published);
   }
