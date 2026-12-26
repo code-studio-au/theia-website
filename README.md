@@ -66,16 +66,15 @@ After the first verified game download release, set the website repository
 variable `THEIA_RELEASE_PUBLIC_KEY` to the game release signing public key
 in base64 DER form. Set `ENABLE_RELEASE_NEWS=true` and dispatch
 **Build and deploy to GitHub Pages** once. The workflow imports the signed
-release archive from the fixed game Pages origin. Earlier releases remain in
+release archive from the public theia-releases Pages origin. Earlier releases remain in
 the archive. A hand-written `client-<version>.md` or `launcher-<version>.md`
 (with dots replaced by hyphens) takes precedence over a generated post.
 Generated posts are build files and are included in the news page and RSS.
 
-To trigger later website builds automatically, configure the game publishing
-workflow to dispatch this website workflow after it verifies a live release.
-The website needs the public key only. See the
-[game publishing runbook](https://github.com/code-studio-au/theia-mmo/blob/main/docs/GAME_LAUNCHER.md)
-for the website-only Actions credential and manual retry.
+After verifying each [public release](https://github.com/code-studio-au/theia-releases),
+run the website deployment on main. Retrying the deployment is safe. Only the
+public verification key is needed here. See the
+[game publishing runbook](https://github.com/code-studio-au/theia-mmo/blob/main/docs/operations/GAME_LAUNCHER.md).
 
 ## GitHub Pages deployment
 
@@ -111,7 +110,7 @@ References: [VentraIP DNS management](https://ventraip.com.au/support-centre/add
 - The Linux launcher button appears in the account profile of users in the
   Cognito `theia-testers` group when `ENABLE_LINUX_DOWNLOADS` is `true`.
   The public download page directs testers to sign in. The workflow verifies
-  the launcher and update feed on the separate `theia-mmo` Pages project.
+  the launcher and update feed on the separate `theia-releases` Pages project.
   The underlying installer and feed URLs are public.
 - The header's **Account** link opens `/account/` for invited testers. Set GitHub Pages variables `THEIA_ACCOUNT_POOL_ID` and `THEIA_ACCOUNT_CLIENT_ID` to the account client outputs from the existing Cognito stack. The site uses Cognito SRP for setup, verifies a recovery email, offers optional authenticator setup and handles password reset codes. Invite and approve testers in Cognito. The browser keeps its account session in memory.
 - The **Request Access** form on `/download/` sends requests to a Formspree inbox. Create the form with a verified target email and set the website Actions variable `THEIA_PLAYTEST_FORM_ID` to the ID shown in its Integration tab. For local builds, set `PUBLIC_THEIA_PLAYTEST_FORM_ID`. The form collects an email address and platform. Review requests privately and send invitations through Cognito.

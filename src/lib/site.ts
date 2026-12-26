@@ -6,7 +6,7 @@ export const site = {
     windows: '',
     macos: '',
     linux: import.meta.env.PUBLIC_LINUX_DOWNLOADS === 'true'
-      ? 'https://code-studio-au.github.io/theia-mmo/downloads/theia-launcher_amd64.deb'
+      ? 'https://code-studio-au.github.io/theia-releases/downloads/theia-launcher_amd64.deb'
       : '',
   },
 };
