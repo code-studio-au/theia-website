@@ -5,7 +5,7 @@ category: "Visuals & Atmosphere"
 status: planned
 priority: unassigned
 dependencies: []
-draft: true
+draft: false
 ---
 
 Review each zone and place atmospheric effects appropriate to its environment, including torches, braziers, campfires, swamp effects and magical trees.

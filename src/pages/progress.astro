@@ -28,7 +28,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat('en-AU', { dateStyl
       ) : (
         <>Narrative <time datetime={progress.updated}>{formatDate(progress.updated)}</time> · Implementation <time datetime={implementation.updated}>{formatDate(implementation.updated)}</time></>
       )}
-    </p></div>
+    </p><p><a href={url('roadmap/')} style="color:var(--gold);text-decoration:underline;text-underline-offset:4px">View the development roadmap →</a></p></div>
   </header>
   <div class="wrap progress-content">
     <div class="progress-tabs" role="tablist" aria-label="Development progress categories" hidden>

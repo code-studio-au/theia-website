@@ -5,7 +5,7 @@ category: "Combat & Classes"
 status: planned
 priority: unassigned
 dependencies: ["class-system"]
-draft: true
+draft: false
 ---
 
 Expand the current three-strike attack and single magic spell into a broader set of class-appropriate combat abilities and magical spells.

@@ -5,7 +5,7 @@ category: "Combat & Classes"
 status: planned
 priority: unassigned
 dependencies: []
-draft: true
+draft: false
 ---
 
 Define the playable class roster, class identities and associated skills, building on the established racial roster. Explore possible summoner archetypes, including Necromancer, Demonologist and Warlock; none of these candidates is confirmed yet.

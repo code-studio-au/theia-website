@@ -15,4 +15,16 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+const roadmap = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/roadmap' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    category: z.string().min(1),
+    status: z.enum(['planned', 'in-progress', 'validation', 'completed']),
+    priority: z.enum(['unassigned', 'low', 'medium', 'high']).default('unassigned'),
+    dependencies: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).default([]),
+    draft: z.boolean().default(true),
+  }),
+});
+export const collections = { news, roadmap };

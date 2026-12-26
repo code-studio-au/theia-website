@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { columns, publishedRoadmap } from '../../lib/roadmap';
+import { url } from '../../lib/site';
+export async function getStaticPaths() {
+  const tasks = await publishedRoadmap();
+  return tasks.map(task => ({ params: { id: task.id }, props: { task, related: tasks.filter(other => task.data.dependencies.includes(other.id)) } }));
+}
+interface Props { task: CollectionEntry<'roadmap'>; related: CollectionEntry<'roadmap'>[] }
+const { task, related } = Astro.props;
+const { Content } = await render(task);
+const status = columns.find(column => column.id === task.data.status)?.label;
+---
+<Base title={task.data.title} description={task.data.description} image="images/story.webp">
+  <article>
+    <header class="article-header">
+      <a class="article-back" href={url('roadmap/')}>← Development Roadmap</a>
+      <p class="eyebrow">{task.data.category}</p>
+      <h1>{task.data.title}</h1>
+      <div class="task-meta"><span>{status}</span>{task.data.priority !== 'unassigned' && <span>{task.data.priority} priority</span>}</div>
+    </header>
+    <div class="article-body prose">
+      <Content />
+      {related.length > 0 && <section aria-labelledby="dependencies"><h2 id="dependencies">Related prerequisites</h2><ul>{related.map(item => <li><a href={url('roadmap/' + item.id + '/')}>{item.data.title}</a></li>)}</ul></section>}
+      <footer class="article-footer"><a href={url('roadmap/')}>Return to the roadmap</a></footer>
+    </div>
+  </article>
+</Base>
+<style>
+  .task-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .task-meta span{color:var(--gold);border:1px solid var(--gold-dim);padding:4px 12px;font-size:16px}
+  .task-meta span:nth-child(2){text-transform:capitalize}
+</style>
