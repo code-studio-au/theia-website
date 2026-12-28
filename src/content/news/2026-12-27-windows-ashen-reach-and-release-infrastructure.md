@@ -33,8 +33,6 @@ Theia now has a dedicated release and distribution platform, establishing a more
 
 The projects are now coordinated through a consolidated development workspace that records the exact revisions of the game, launcher, story, website and release components. This makes it easier to reproduce a specific release while preserving each project's independent development history.
 
-The latest verified Linux release, client **0.1.0.18** with launcher **0.1.23**, completed a clean installation of 42,781 files. Existing Linux testers using an older launcher should install the current launcher once to switch to the new update feed, keeping their existing game folder. See the [current Linux installer](https://code-studio-au.github.io/theia-releases/downloads/theia-launcher_amd64.deb).
-
 ## Sydney server deployment
 
 The Theia realm hosted in Sydney has been updated to the R17 world revision. The packaged Linux client matched the deployed world identity, the account service passed its encrypted readiness check and the existing database was backed up and retained.
