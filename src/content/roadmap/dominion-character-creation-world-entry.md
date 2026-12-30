@@ -1,11 +1,15 @@
 ---
 title: "Enable Dominion character creation with world-entry restriction"
-description: "Support creating Dominion characters while preventing them from entering the game world until their starting regions are ready."
+description: "Verify that Dominion characters stay on the roster while access to their starting regions remains closed."
 category: "Combat & Classes"
-status: in-progress
+status: validation
 priority: unassigned
-dependencies: ["dominion-terrain-and-zones"]
+dependencies: []
 draft: false
 ---
 
-Allow the four Dominion races to be created and saved through character creation, independently of their world-entry availability. Enforce the temporary world-entry restriction on the server and communicate availability clearly in the launcher/client character-selection flow. Verify that the restriction cannot be bypassed, does not affect Covenant characters, and can be lifted through a reviewed deployment when Dominion starting regions are ready.
+The character selection screen explains why Dominion characters cannot enter the world yet. The server also checks entry independently. Covenant characters on the same account should remain playable.
+
+Create and save a character from each Dominion race, sign out and check the roster again. Try to enter with each one, then switch to a Covenant character and join the world. Check that a refused entry leaves the saved character intact.
+
+Opening Dominion play will require its [starting regions](../dominion-terrain-and-zones/) and a separate review of the entry restriction.

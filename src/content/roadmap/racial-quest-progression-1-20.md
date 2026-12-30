@@ -1,6 +1,6 @@
 ---
 title: "Align racial quest progression through level 20"
-description: "Implement and validate quest unlocks, branching objectives and journal pacing for all eight racial opening campaigns."
+description: "Check that all eight racial campaigns offer a clear route to level 20 while leaving room for optional quests."
 category: "Quests & Progression"
 status: in-progress
 priority: unassigned
@@ -8,10 +8,8 @@ dependencies: []
 draft: false
 ---
 
-The first-pass alignment covers 369 quest concepts across 24 homeland zones: 148 Covenant quests and 221 Dominion quests.
+The first design covers 369 quest concepts across 24 homeland zones, with 148 Covenant and 221 Dominion quests. The client now brings the map and journal together. The next check is whether each route offers the right quests at the right time.
 
-- Stagger quest availability around appropriate story milestones, with parallel optional quests and overlapping objectives where appropriate.
-- Aim for one to three active quests most of the time, with a maximum of five unfinished quests through level 20.
-- Preserve stable quest identities and existing character progress. Keep optional content optional.
-- Verify main-story-only progression to level 20 without grinding, as well as mixed and completionist routes.
-- Reconcile the local quest bindings and validate the exported runtime catalogue before deployment. The design pass is complete; implementation and playtesting are outstanding.
+- Follow only the main story, then repeat with a mix of optional quests and finally with every available quest. Check that the main route reaches level 20 without grinding.
+- Aim for one to three active quests most of the time, with at most five unfinished through level 20. Check that overlapping objectives and turn-ins point to the right contact.
+- Match each contact to the correct homeland and verify the exported quest list. Reopen an existing character to confirm completed quests stay complete and partial progress survives.

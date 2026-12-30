@@ -1,6 +1,6 @@
 ---
 title: "Keep NPC pursuit responsive during mass aggro"
-description: "Test large groups of hostile NPCs chasing players and improve how the server handles simultaneous path requests before alpha."
+description: "Test whether large groups of enemies can chase, change course and return home promptly."
 category: "Combat & Classes"
 status: planned
 priority: low
@@ -8,6 +8,6 @@ dependencies: []
 draft: false
 ---
 
-When players run through a crowded area, many hostile NPCs can give chase at once. We’ll test how quickly they react, change direction and return home as players move out of range.
+A change under review helps enemies return to their patrols when a path is blocked. We still need to test a crowd chasing players at once, including a workload of 200 path requests per second.
 
-The server currently starts up to about 200 pursuit path requests per second. That’s enough for pre-alpha. Before alpha, we’ll address that limit and repeat the tests to check that NPCs respond promptly even when many groups join the chase at once.
+Run the same route with one player drawing a crowd and with several players pulling different groups. Compare reaction times near the front and back of each group, then check for stranded enemies after everyone leaves. This needs a dedicated chase test even when ordinary multiplayer sessions run smoothly.

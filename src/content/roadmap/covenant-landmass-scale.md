@@ -1,6 +1,6 @@
 ---
 title: "Validate Covenant landmass scale"
-description: "Playtest the current 16 × 16 km Covenant landmass and evaluate travel times, content density and the feeling of world scale. Reduce the landmass if playtesting shows that the current dimensions are unnecessarily large."
+description: "Measure travel across the 16 × 16 km Covenant map before deciding whether the world needs to shrink."
 category: "World & Environment"
 status: validation
 priority: unassigned
@@ -8,4 +8,6 @@ dependencies: []
 draft: false
 ---
 
-Playtest the current 16 × 16 km Covenant landmass and evaluate travel times, content density and the feeling of world scale. Reduce the landmass if playtesting shows that the current dimensions are unnecessarily large.
+Time walks from each arrival point to the first quest, between neighbouring settlements and across longer stretches of open land. Record where a player finds a landmark, an encounter or a meaningful choice of route.
+
+Compare new players following signs with returning players who know the shortcuts. If a journey feels empty, try improving the route or moving objectives closer before changing the scale of the entire map.
