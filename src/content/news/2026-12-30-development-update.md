@@ -5,7 +5,7 @@ date: 2026-12-30
 category: Development
 image: images/covenant-high-city.webp
 imageAlt: "Concept art of the Covenant coastal capital and harbour"
-draft: true
+draft: false
 ---
 
 Since our [27 December development update](/news/2026-12-27-windows-ashen-reach-and-release-infrastructure/), development has accelerated across Theia Online's gameplay, story, client, launcher and server. We are ending the year with a first complete design for all ten playable classes, a much more rigorous approach to combat balance, significant improvements to world startup and a new way for approved testers to install the game on Windows and Linux.
