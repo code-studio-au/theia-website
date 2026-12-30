@@ -72,14 +72,14 @@ export function startAccountPage(root: HTMLElement) {
     try {
       const { tokens } = await fetchAuthSession();
       if (!tokens) throw new Error();
-      const response = await fetch('undefined/alpha/' + platform, {
+      const response = await fetch('https://o5s1hvk2q1.execute-api.ap-southeast-2.amazonaws.com/alpha/' + platform, {
         headers: { Authorization: 'Bearer ' + tokens.accessToken.toString() },
         cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000),
       });
       if (!response.ok) throw new Error();
       const link = new URL((await response.json()).url);
       const file = platform === 'windows' ? 'Theia-R17I-Windows-Alpha.zip' : 'Theia-R17I-Linux.tar.zst';
-      if (link.origin !== 'https://undefined.s3.ap-southeast-2.amazonaws.com' ||
+      if (link.origin !== 'https://theiaalphadownloadsr17i-bundles-i5eibmwdwv5m.s3.ap-southeast-2.amazonaws.com' ||
           link.pathname !== '/' + file || !link.searchParams.has('X-Amz-Signature')) throw new Error();
       if (!button.isConnected) return;
       message.textContent = 'Check your browser downloads. If interrupted, click again for a new link.';
