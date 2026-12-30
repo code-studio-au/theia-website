@@ -8,15 +8,15 @@ interface Props {
 const inAccount = Astro.props.context === 'account';
 const Heading = inAccount ? 'h3' : 'h2';
 const platforms = [
-  { id: 'windows', name: 'Windows', format: 'Setup · 59 MB', version: '0.1.37',
+  { id: 'windows', name: 'Windows', format: 'Setup · 59 MB', version: '0.1.38',
     description: 'Windows x64. Run TheiaSetup.exe to install for your account. This alpha installer is unsigned, so Windows may show “Unknown publisher”.' },
-  { id: 'linux', name: 'Linux', format: 'DEB · 8.3 MB', version: '0.1.28',
+  { id: 'linux', name: 'Linux', format: 'DEB · 8.3 MB', version: '0.1.29',
     description: 'Ubuntu 24.04+ or Debian 13, AMD64. Open the .deb in your software centre and install Theia Online. A Vulkan driver is required.' },
 ] as const;
 const checksums = {
-  windows: '91a138473e5f6541ee436e420da728e84adb69db8aa933323a0137230cd9483b',
-  linux: '3c121d1cacbcbf28ea84d3d33aa0f3e1e70855bac2f6f2eaddf4001647f129d3',
-  appimage: '85a72eec89d2973e1f0cc64badaaa0543851c8fa0e69b6d34f4a17184b71a25b',
+  windows: '85de52ccbfae6b47899e3154b915f39d4813b6b93d40946759b9dd7fe5209e2f',
+  linux: '997d20200f6c90e4fba788705e3d673490383e3bbf150bfc3b8c8aed904e2542',
+  appimage: '5eb1c29e061d2c3be8d9dbf18100f5a148d914ed1ffe53e6357a3aadac0a5ec3',
 };
 ---
 <p>Open the launcher, sign in with your approved tester account and choose Install Game. Allow 10 GB free for the game and updates.</p>
