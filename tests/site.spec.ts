@@ -147,15 +147,17 @@ test('mobile menu opens, closes with Escape and navigates', async ({ page }) => 
   await expect(page).toHaveURL(/\/world\/$/);
 });
 
-test('Public downloads direct Linux testers to their account', async ({ page }) => {
+test('Public downloads direct both alpha platforms to their account', async ({ page }) => {
   await page.goto('./download/');
-  const linux = page.locator('.linux-platform');
-  await expect(linux.getByText('Available - Pre-Alpha Testers Only')).toBeVisible();
-  await expect(linux.getByRole('button', { name: 'Download Launcher' })).toBeDisabled();
-  await expect(page.locator('a[href$=".deb"]')).toHaveCount(0);
-  await linux.getByRole('link', { name: 'Sign in to your account' }).click();
+  for (const platform of ['Windows', 'Linux']) {
+    const card = page.locator('.' + platform.toLowerCase() + '-platform');
+    await expect(card.getByText('Alpha testers only')).toBeVisible();
+    await expect(card.getByRole('link', { name: 'Sign in to download ' + platform })).toHaveAttribute('href', /\/account\/$/);
+  }
+  await expect(page.locator('a[href$=".deb"], a[href$=".zip"], a[href$=".zst"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Sign in to download Windows' }).click();
   await expect(page).toHaveURL(/\/account\/$/);
-  await expect(page.locator('a[href$=".deb"]')).toHaveCount(0);
+  await expect(page.locator('[data-alpha-platform]')).toHaveCount(0);
 });
 
 test('Playtest access requests complete on the download page', async ({ page }) => {

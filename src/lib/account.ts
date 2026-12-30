@@ -60,6 +60,37 @@ export function startAccountPage(root: HTMLElement) {
   const profileDownload = root.querySelector<HTMLElement>('[data-profile-download]')!;
   const downloadOptions = profileDownload.querySelector<HTMLElement>('[data-profile-download-options]')!;
   const platformCards = profileDownload.querySelector<HTMLTemplateElement>('[data-profile-platforms]')!.content;
+  downloadOptions.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('button[data-alpha-platform]');
+    if (!button || button.disabled) return;
+    const platform = button.dataset.alphaPlatform;
+    if (platform !== 'windows' && platform !== 'linux') return;
+    const message = button.parentElement!.querySelector<HTMLElement>('[data-download-status]')!;
+    button.disabled = true;
+    message.textContent = 'Preparing your download…';
+    try {
+      const { tokens } = await fetchAuthSession();
+      if (!tokens) throw new Error();
+      const response = await fetch('undefined/alpha/' + platform, {
+        headers: { Authorization: 'Bearer ' + tokens.accessToken.toString() },
+        cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw new Error();
+      const link = new URL((await response.json()).url);
+      const file = platform === 'windows' ? 'Theia-R17I-Windows-Alpha.zip' : 'Theia-R17I-Linux.tar.zst';
+      if (link.origin !== 'https://undefined.s3.ap-southeast-2.amazonaws.com' ||
+          link.pathname !== '/' + file || !link.searchParams.has('X-Amz-Signature')) throw new Error();
+      if (!button.isConnected) return;
+      message.textContent = 'Check your browser downloads. If interrupted, click again for a new link.';
+      window.location.assign(link.href);
+    } catch {
+      message.textContent = 'Download unavailable. Sign in again with your approved tester account and retry.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   const pageTitle = document.querySelector<HTMLHeadingElement>('.inner-hero h1')!;
   const signInTitle = pageTitle.textContent;
   const rosterStatus = root.querySelector<HTMLElement>('[data-roster-status]')!;
