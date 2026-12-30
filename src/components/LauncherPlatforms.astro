@@ -8,18 +8,33 @@ interface Props {
 const inAccount = Astro.props.context === 'account';
 const Heading = inAccount ? 'h3' : 'h2';
 const platforms = [
-  { id: 'windows', name: 'Windows', format: 'ZIP', description: 'Windows x64. Allow 10 GB free. Extract the entire ZIP to a new folder such as C:\\TheiaAlpha. Run Start-Theia.cmd and select Install Game.' },
-  { id: 'linux', name: 'Linux', format: 'tar.zst', description: 'Ubuntu 24.04+ AMD64 with Vulkan, GTK 3, Python GI, Cairo and Node 18+. Extract with tar --zstd -xf Theia-R17I-Linux.tar.zst and run ./Start-Theia.sh in the extracted folder.' },
+  { id: 'windows', name: 'Windows', format: 'Setup · 59 MB', version: '0.1.37',
+    description: 'Windows x64. Run TheiaSetup.exe to install for your account. This alpha installer is unsigned, so Windows may show “Unknown publisher”.' },
+  { id: 'linux', name: 'Linux', format: 'DEB · 8.3 MB', version: '0.1.28',
+    description: 'Ubuntu 24.04+ or Debian 13, AMD64. Open the .deb in your software centre and install Theia Online. A Vulkan driver is required.' },
 ] as const;
+const checksums = {
+  windows: '91a138473e5f6541ee436e420da728e84adb69db8aa933323a0137230cd9483b',
+  linux: '3c121d1cacbcbf28ea84d3d33aa0f3e1e70855bac2f6f2eaddf4001647f129d3',
+  appimage: '85a72eec89d2973e1f0cc64badaaa0543851c8fa0e69b6d34f4a17184b71a25b',
+};
 ---
+<p>Open the launcher, sign in with your approved tester account and choose Install Game. Allow 10 GB free for the game and updates.</p>
 <div class:list={['content-grid', 'platform-grid', { 'account-platforms': inAccount }]}>
   {platforms.map((platform) => <section class:list={['content-panel', 'alpha-platform', platform.id + '-platform']}>
     <span class="status-label">Alpha testers only</span>
     <Heading>{platform.name}</Heading>
-    <p>R17I · Launcher and game client · Unsigned alpha build</p>
+    <p>R17J · Launcher {platform.version} · x64</p>
     {inAccount ? <>
       <p>{platform.description}</p>
       <button class="button button-primary launcher-button" type="button" data-alpha-platform={platform.id}><span>Download {platform.name} ({platform.format})</span></button>
+      {platform.id === 'linux' && <>
+        <button class="button launcher-button" type="button" data-alpha-platform="appimage"><span>AppImage · 9.4 MB</span></button>
+        <p>Portable option. Make the AppImage executable before opening it. Requires GTK 3, Python GI and GI Cairo, OpenSSL 3 and Node.js 18+.</p>
+      </>}
+      <details><summary>Verify SHA-256</summary><code>{checksums[platform.id]}</code>
+        {platform.id === 'linux' && <p>AppImage <code>{checksums.appimage}</code></p>}
+      </details>
       <p role="status" data-download-status></p>
     </> : <Button primary href={url('account/')}>Sign in to download {platform.name}</Button>}
   </section>)}
@@ -30,6 +45,10 @@ const platforms = [
   </section>
 </div>
 <style>
+  code { overflow-wrap: anywhere; }
+  details { margin-top: 1rem; }
+  summary { cursor: pointer; }
+  .launcher-button { margin-top: .5rem; max-width: 100%; }
   .platform-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .account-platforms { margin-block: 0; }
   .alpha-platform {
