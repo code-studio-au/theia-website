@@ -14,7 +14,7 @@ Meanwhile, a group of 128 made it through the whole fight. How could a bigger gr
 
 ## A crowded fight on an uneven connection
 
-We loaded the full Covenant world on our Sydney test server. Each simulated player moved, picked nearby enemies and cast spells. We varied the travel time of messages and dropped packets in short bursts to see what happens when updates arrive late or out of order.
+We loaded the full Covenant world on our Theia test server. Each simulated player moved, picked nearby enemies and cast spells. We varied the travel time of messages and dropped packets in short bursts to see what happens when updates arrive late or out of order.
 
 In both 96-player runs, a client ran out of room for incoming events that have to arrive in order. We know where the disconnect happened. We still need to find out which messages piled up and why.
 

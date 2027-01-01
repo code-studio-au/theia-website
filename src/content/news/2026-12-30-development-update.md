@@ -22,7 +22,7 @@ These are different kinds of milestones: some changes are available in the teste
 | Linux launcher | 0.1.23 | **0.1.29** (R17J Debian / AppImage) |
 | Windows client | R17 preview (0.1.0.18 compatibility) | **0.1.0.18** (R17I client in R17J tester channel) |
 | Linux client | 0.1.0.18 (R17) | **0.1.0.18** (R17I client in R17J tester channel) |
-| Sydney server | R17 (numeric server release not listed in last news) | **0.1.0.19** (R17; R17J compatibility record) |
+| Theia server | R17 (numeric server release not listed in last news) | **0.1.0.19** (R17; R17J compatibility record) |
 
 The December 27 news item did not publish a numeric Windows launcher version or a numeric server release; the early Windows QA record identifies launcher 0.1.29. Client versions in this table are the admitted game-release identifiers. Although the client retains 0.1.0.18 compatibility, its R17I review build includes substantial client changes. The R17J launcher packages move these builds into the approved-tester distribution channel; this is not a public release or promotion of every engineering candidate described below.
 
@@ -154,9 +154,9 @@ Successive R17 review builds have made substantial improvements to the game expe
 
 The R17I client review passed 433 automated Linux client tests, with nine ignored by default, and the separate verified-path test passed. Native interaction and visual regression checks continue; we have not used concept mock-ups as evidence of a finished interface.
 
-## A faster and more predictable Sydney realm
+## A faster and more predictable Theia realm
 
-Server work has concentrated on predictable startup, safe shutdown and preserving the world's authored population. The main game repository now contains verified field-spawn reuse, parallel cached collision loading, and a shutdown change which waits for the service to finish persistence before exiting. The R17J review documentation identifies Sydney server compatibility version 0.1.0.19 with client compatibility version 0.1.0.18.
+Server work has concentrated on predictable startup, safe shutdown and preserving the world's authored population. The main game repository now contains verified field-spawn reuse, parallel cached collision loading, and a shutdown change which waits for the service to finish persistence before exiting. The R17J review documentation identifies Theia server compatibility version 0.1.0.19 with client compatibility version 0.1.0.18.
 
 A further engineering candidate moves expensive, deterministic calculations into reusable preparation artifacts. The server can reuse field spawn and patrol products, navigation data, collision checks, placements, travel checks and quest/dialogue catalogue preparation when the exact corresponding inputs match. Products are separately verified and invalidated when their source or build changes; incompatible or corrupted data must not silently enter the world.
 

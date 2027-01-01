@@ -1,6 +1,6 @@
 ---
 title: "Development Update: Windows Previews, Ashen Reach and Release Infrastructure"
-description: "Windows launcher and client previews, the R17 Sydney deployment, Ashen Reach, NPC interaction and a new verified game distribution pipeline."
+description: "Windows launcher and client previews, the R17 deployment on Theia, Ashen Reach, NPC interaction and a new verified game distribution pipeline."
 date: 2026-12-27
 category: Development
 image: images/covenant-high-city.webp
@@ -8,7 +8,7 @@ imageAlt: "Concept art of the Covenant coastal capital and harbour"
 draft: false
 ---
 
-Theia Online has reached another important development milestone. Alongside our ongoing Alpha validation, we have expanded platform support, updated the Sydney-hosted realm, introduced a new expedition region and strengthened the infrastructure that delivers the game to testers.
+Theia Online has reached another important development milestone. Alongside our ongoing Alpha validation, we have expanded platform support, updated the Theia realm, introduced a new expedition region and strengthened the infrastructure that delivers the game to testers.
 
 ## Windows launcher and game client
 
@@ -33,9 +33,9 @@ Theia now has a dedicated release and distribution platform, establishing a more
 
 The projects are now coordinated through a consolidated development workspace that records the exact revisions of the game, launcher, story, website and release components. This makes it easier to reproduce a specific release while preserving each project's independent development history.
 
-## Sydney server deployment
+## Theia server deployment
 
-The Theia realm hosted in Sydney has been updated to the R17 world revision. The packaged Linux client matched the deployed world identity, the account service passed its encrypted readiness check and the existing database was backed up and retained.
+The Theia realm has been updated to the R17 world revision. The packaged Linux client matched the deployed world identity, the account service passed its encrypted readiness check and the existing database was backed up and retained.
 
 These checks establish deployment readiness and package compatibility. A complete live player sign-in and gameplay session on this release remains to be validated.
 
