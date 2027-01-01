@@ -2,22 +2,20 @@
 title: "Keep players connected during crowded fights"
 description: "Investigate disconnects during bursts of combat events and measure how much traffic each player needs."
 category: "Client & Performance"
-status: planned
+status: in-progress
 priority: medium
 dependencies: []
 draft: false
 ---
 
-Two 96-player simulations lost a client when reliable events filled its receive buffer. Smaller runs completed, but a delayed connection can also build up a backlog in a smaller group.
+Two early 96-player tests exposed a disconnect when combat messages arrived in bursts. We moved the simulated players onto separate machines and tested how clients catch up when their queues fill.
 
-## First priority
+In a 15-minute test across 16 locations, all 160 players stayed connected and reloaded at their saved positions. Traffic fell 32% compared with the previous run. The busiest queue used six of 16 slots across the world and 15 of 16 during a concentrated boss fight.
 
-Measure queued bytes by event type and how long the client waits for missing messages. Reproduce the disconnect with different patterns of latency and loss. Test a bounded fix that preserves event order, then check for missing or duplicate combat outcomes and verify saved positions after restart.
+## What we’re checking next
 
-## Before expanding the playtest
+- Trace where the western group stopped and confirm that players approaching from every direction can land hits.
+- Repeat longer 160-player fights under uneven network conditions. Track late simulation steps, queue depth and missing or duplicate combat events.
+- Check saved progress after each restart before considering any change to live capacity.
 
-- Keep 80 simulated players as the comparison point. Repeat the 96-player test with the simulated clients on a separate machine.
-- Measure how much traffic we can save by sending only relevant nearby changes and encoding differences from confirmed snapshots.
-- Compare batched UDP sends with the current approach. Check packet counts, bandwidth, missed deadlines and the age of updates players receive.
-
-Use repeated runs to decide when to raise the test target. The [December multiplayer tests](/news/2026-12-31-multiplayer-testing/) explain why a single large run can be misleading.
+Read the [R17L multiplayer results](/news/2027-01-01-r17l-live/) for the full comparison.
