@@ -5,9 +5,7 @@ export const site = {
   downloads: {
     windows: '',
     macos: '',
-    linux: import.meta.env.PUBLIC_LINUX_DOWNLOADS === 'true'
-      ? 'https://code-studio-au.github.io/theia-releases/downloads/theia-launcher_amd64.deb'
-      : '',
+    linux: '',
   },
 };
 

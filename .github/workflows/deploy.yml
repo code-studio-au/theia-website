@@ -23,7 +23,6 @@ jobs:
       PUBLIC_THEIA_ACCOUNT_CLIENT_ID: ${{ vars.THEIA_ACCOUNT_CLIENT_ID }}
       PUBLIC_THEIA_CHARACTER_API_ORIGIN: ${{ vars.THEIA_CHARACTER_API_ORIGIN }}
       PUBLIC_THEIA_PLAYTEST_FORM_ID: ${{ vars.THEIA_PLAYTEST_FORM_ID }}
-      PUBLIC_LINUX_DOWNLOADS: ${{ vars.ENABLE_LINUX_DOWNLOADS }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -42,15 +41,6 @@ jobs:
             "$base/release-news.json?build=$GITHUB_RUN_ID" --output "$RUNNER_TEMP/release-news.json"
           node scripts/import-release-news.mjs "$RUNNER_TEMP/release-news.json"
       - run: npm run check
-      - name: Verify Linux downloads before website deployment
-        if: github.event_name != 'pull_request' && vars.ENABLE_PAGES == 'true' && vars.ENABLE_LINUX_DOWNLOADS == 'true'
-        run: |
-          base=https://code-studio-au.github.io/theia-releases/downloads
-          for path in development.json theia-launcher_amd64.deb; do
-            status=$(curl --silent --show-error --head --retry 3 --max-time 20 \
-              --output /dev/null --write-out '%{http_code}' "$base/$path")
-            [[ "$status" == 200 ]] || { echo "Missing live Linux download: $path ($status)" >&2; exit 1; }
-          done
       - run: npm run build
       - name: Check progress tabs and public roadmap
         if: github.event_name == 'pull_request'

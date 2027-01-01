@@ -79,8 +79,10 @@ export function startAccountPage(root: HTMLElement) {
       });
       if (!response.ok) throw new Error();
       const link = new URL((await response.json()).url);
-      if (link.origin !== 'https://theiaalphadownloadsr17i-bundles-i5eibmwdwv5m.s3.ap-southeast-2.amazonaws.com' ||
-          link.pathname !== '/r17j/' + file || !link.searchParams.has('X-Amz-Signature')) throw new Error();
+      if (link.origin !== 'https://release-assets.githubusercontent.com' ||
+          link.username || link.password || link.hash ||
+          !/^[/]github-production-release-asset[/]1471589828[/][0-9a-f-]{36}$/.test(link.pathname) ||
+          !link.searchParams.get('sig')) throw new Error();
       if (!button.isConnected) return;
       message.textContent = 'Check your browser downloads. If interrupted, click again for a new link.';
       window.location.assign(link.href);
